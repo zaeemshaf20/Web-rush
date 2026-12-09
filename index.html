@@ -281,9 +281,11 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
         <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you)</span></div></div>
         <div class="row kb"><div class="k"><kbd>E</kbd><kbd>F</kbd></div><div><b>Save</b> <span>a falling person when you are close</span></div></div>
         <div class="row kb"><div class="k"><kbd>→</kbd><kbd>←</kbd><kbd>↓</kbd></div><div><b>Hold → to run</b> <span>(Zip only moves when you do), ← to walk back, ↓ to dive</span></div></div>
+        <div class="row kb"><div class="k"><kbd>↑</kbd><kbd>↓</kbd></div><div><b>While swinging</b> <span>hold ↑ to climb your web and go higher, ↓ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
         <div class="row kb"><div class="k"><kbd>P</kbd><kbd>M</kbd><kbd>R</kbd></div><div><span>Pause · Mute · Restart</span></div></div>
         <div class="row tc"><div class="k"><kbd>Hold screen</kbd></div><div><b>Swing</b><span>, let go on the upswing for a PERFECT boost, tap on a roof to jump</span></div></div>
         <div class="row tc"><div class="k"><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></div><div><b>Hold ▶ to run</b><span> (Zip only moves when you do), ◀ to walk back, ▼ to dive</span></div></div>
+        <div class="row tc"><div class="k"><kbd>▲</kbd><kbd>▼</kbd></div><div><b>While swinging</b><span> hold ▲ to climb your web and go higher, ▼ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
         <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots</span></div></div>
         <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
       </div>
@@ -412,6 +414,7 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 104px);max
 .dash-btn.empty{filter:grayscale(.75) brightness(.75)}
 .pad{position:fixed;z-index:2;left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));display:none;gap:10px;align-items:flex-end;touch-action:none}
 .pad.show{display:flex}
+.pad-col{display:flex;flex-direction:column;gap:inherit}
 .pad-btn{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.32);background:rgba(14,16,52,.66);color:#fff;display:grid;place-items:center;touch-action:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .pad-btn svg{width:26px;height:26px}
 .pad-btn.on{background:rgba(47,243,224,.38);border-color:#2ff3e0;transform:translateY(2px)}
@@ -422,7 +425,8 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 104px);max
 <button class="dash-btn lil" id="dashBtn" type="button">Dash</button>
 <div class="pad" id="pad">
   <button class="pad-btn" type="button" data-k="l" aria-label="Walk back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4L6 12l10 8z" fill="currentColor"/></svg></button>
-  <button class="pad-btn" type="button" data-k="d" aria-label="Dive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 10 8-10z" fill="currentColor"/></svg></button>
+  <div class="pad-col"><button class="pad-btn" type="button" data-k="u" aria-label="Climb web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l8-10 8 10z" fill="currentColor"/></svg></button>
+  <button class="pad-btn" type="button" data-k="d" aria-label="Drop lower or dive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 10 8-10z" fill="currentColor"/></svg></button></div>
   <button class="pad-btn" type="button" data-k="r" aria-label="Run forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l10 8-10 8z" fill="currentColor"/></svg></button>
 </div>
 
@@ -477,7 +481,7 @@ let RM=false; try{ RM=matchMedia('(prefers-reduced-motion: reduce)').matches; }c
 
 // ---------- tuning ----------
 const BASE_H=600, MIN_W=660, STREET=560, ROOF_Y=350, ROOF_X=175;
-const G=1500, RANGE=420, MIN_L=70, REEL=55, MAX_SP=1650, R=14, START_X=95, STEP=1/120, TAU=Math.PI*2;
+const G=1500, RANGE=420, MIN_L=70, REEL=55, CLIMB=360, DROP=300, ASSIST=650, MAX_SP=1650, R=14, START_X=95, STEP=1/120, TAU=Math.PI*2;
 const DASH_SP=980, DASH_T=.24, SMASH_SP=640, COMBO_T=2.6, RUN=320, SAVE_R=115, AREA_LEN=800, RARE_LEN=520, RARE_CHANCE=.25;
 const MODES={
   easy:  {name:'Easy',  color:'#7dffb2',speed:.75,hearts:5,botAt:55,botRate:.5, botSpeed:.6,laserAt:450,laserChance:.12,shotSpeed:.7, gap:.86,dashRegen:1.6,score:1,  roofRate:1.35,pts:'normal points'},
@@ -643,7 +647,7 @@ let area=0,areaStart=0,areaPending=false,bossNum=0,bossesBeaten=0,bossWarned=fal
 let nextFX=0,metT=3,simT=0,perfStreak=0,perfects=0,evAt=Infinity,doubleT=0,rareFound=0;
 let wxI=0,wxT=30,wxKind=null,wind=0,boltT=5,bolt=null,bestProg=0,bestM=0,bestShown=false;
 let choiceKind='perk',choiceOpts=[],evDef=null;
-let held=false,keys={l:0,r:0,d:0},overReady=0,touchMode=false,muted=false,acc=0,last=performance.now(),shopOpen=false,shopTab='hero',OC=null;
+let held=false,keys={l:0,r:0,d:0,u:0},overReady=0,touchMode=false,muted=false,acc=0,last=performance.now(),shopOpen=false,shopTab='hero',OC=null;
 let mode='medium', GT='endless';
 let treats=0, treatBank=0, treatsBanked=0, shopKind='star'; const boosts={};
 let canSave=false, bankedRun=0, runBest0=0, saveT=0, codeOpen=false, askedPersist=false;
@@ -661,7 +665,7 @@ try{
 }catch(e){}
 const bl=k=>boosts[k]||0, rareLen=()=>RARE_LEN+150*bl('long');
 try{ touchMode=matchMedia('(pointer: coarse)').matches; }catch(e){}
-const hinted={}, memBest={};
+const hinted={}, memBest={}; let grabs=0;
 function saveShop(){ try{ localStorage.setItem('ss-bank',bank); localStorage.setItem('ss-owned',JSON.stringify([...owned])); localStorage.setItem('ss-outfit',JSON.stringify(outfit)); localStorage.setItem('ss-treats',treatBank); localStorage.setItem('ss-boosts',JSON.stringify(boosts)); }catch(e){} }
 function readNum(k){ try{ const v=+localStorage.getItem(k); if(v) return Math.max(v,memBest[k]||0); }catch(e){} return memBest[k]||0; }
 function writeMax(k,v){ if(!(v>readNum(k))) return; memBest[k]=v; try{ localStorage.setItem(k,String(v)); }catch(e){} }
@@ -840,7 +844,7 @@ function target(){
   }
   return best;
 }
-function attach(a){ const p=player; p.att=a; p.spinV=0; p.L=Math.max(MIN_L,Math.hypot(p.x-a.x,p.y-a.y)); sfx('grab'); burst(a.x,a.y,'#2ff3e0',8,160); }
+function attach(a){ const p=player; p.att=a; p.spinV=0; if(++grabs===4) hint('climb',touchMode?'Tip: while swinging, hold ▲ to climb higher and ▼ to drop lower':'Tip: while swinging, hold ↑ to climb higher and ↓ to drop lower'); p.L=Math.max(MIN_L,Math.hypot(p.x-a.x,p.y-a.y)); sfx('grab'); burst(a.x,a.y,'#2ff3e0',8,160); }
 function inSweet(p){
   const a=p.att; if(!a) return false;
   const th=Math.atan2(p.x-a.x,p.y-a.y), w=.12*perks.perfect;
@@ -1201,7 +1205,7 @@ function setGT(g){
   document.querySelectorAll('.gt-btn').forEach(b=>b.setAttribute('aria-checked',b.dataset.gt===g?'true':'false'));
   menuBest();
 }
-function clearKeys(){ keys.l=keys.r=keys.d=0; document.querySelectorAll('.pad-btn.on').forEach(b=>b.classList.remove('on')); }
+function clearKeys(){ keys.l=keys.r=keys.d=keys.u=0; document.querySelectorAll('.pad-btn.on').forEach(b=>b.classList.remove('on')); }
 function startGame(){
   shopOpen=false; $('shop').classList.remove('show');
   resetWorld(); newMission(); runBanked=false; bankedRun=0; treatsBanked=0; runBest0=getBest(); saveT=0; rollEvent();
@@ -1240,10 +1244,23 @@ function collide(dt){
   for(const b of blds){
     if(p.x+hw<b.x0||p.x-hw>b.x1||p.y+R<=b.top+.01) continue;
     if(p.y+R-p.vy*dt<=b.top+3&&p.vy>=0){ land(b,false); continue; }
-    if(p.y+R-b.top<62&&((p.vx>0&&p.x<b.x0+hw+24)||(p.vx<0&&p.x>b.x1-hw-24))){ land(b,true); continue; }
+    if(p.y+R-b.top<(p.att||Math.abs(p.vx)>480?86:62)&&((p.vx>0&&p.x<b.x0+hw+24)||(p.vx<0&&p.x>b.x1-hw-24))){ land(b,true); continue; }
     if(p.x<(b.x0+b.x1)/2){ p.x=b.x0-hw-.5; if(p.vx>0) p.vx=-p.vx*.25; } else { p.x=b.x1+hw+.5; if(p.vx<0) p.vx=-p.vx*.25; }
-    if(p.bonkT<=0){ p.bonkT=.45; pop(p.x,p.y-30,'Bonk!','#c9d2ff',.7); sfx('bonk'); doShake(.12); hint('wall','Bonk! Walls push you back. Aim for the rooftop or swing over it'); }
+    if(p.bonkT<=0){ p.bonkT=.45; pop(p.x,p.y-30,'Bonk!','#c9d2ff',.7); sfx('bonk'); doShake(.12); hint('wall',touchMode?'Bonk! While swinging, hold ▲ to climb your web and fly over walls':'Bonk! While swinging, hold ↑ to climb your web and fly over walls'); }
   }
+}
+// longest web that still swings you over the next rooftop instead of into its wall
+function ropeSafeL(p,a){
+  if(p.y<a.y-6) return 1e9;
+  const dir=p.vx>=0?1:-1, hw=R*.6; let lim=1e9;
+  for(const b of blds){
+    const ex=dir>0?b.x0-hw:b.x1+hw;
+    if(dir>0?ex<p.x-2:ex>p.x+2) continue;
+    const dx=Math.abs(ex-a.x); if(dx>=p.L) continue;
+    const h=b.top-R-14-a.y; if(h<=0) continue;
+    lim=Math.min(lim,Math.hypot(dx,h));
+  }
+  return lim;
 }
 function physics(dt){
   const p=player, th=theme(), maxSp=MAX_SP+160*perks.swing, reelBase=REEL*(1+.35*perks.swing);
@@ -1255,14 +1272,21 @@ function physics(dt){
     p.vy=0;
   } else {
     p.vx+=((keys.r-keys.l)*(p.att?260:440)+(p.att?0:wind))*dt;
-    p.vy+=(p.dashT>0?g*.2:g+(keys.d?1300:0))*dt;
+    p.vy+=(p.dashT>0?g*.2:g+(keys.d&&!p.att?1300:0))*dt;
   }
   p.x+=p.vx*dt; p.y+=p.vy*dt;
   if(p.att){
     const a=p.att, dx=p.x-a.x, dy=p.y-a.y, d=Math.hypot(dx,dy)||1, nx=dx/d, ny=dy/d;
-    if(d>=p.L-1&&p.L>MIN_L){
-      const reel=reelBase*(p.y>STREET-140?4:1), nL=Math.max(MIN_L,p.L-reel*dt), k=p.L/nL, vr=p.vx*nx+p.vy*ny;
-      p.vx=vr*nx+(p.vx-vr*nx)*k; p.vy=vr*ny+(p.vy-vr*ny)*k; p.L=nL;
+    const taut=d>=p.L-1, want=keys.u&&!keys.d?-1:keys.d&&!keys.u?1:0, safe=ropeSafeL(p,a);
+    let nL=p.L, soft=false;
+    if(want<0){ nL=p.L-CLIMB*dt; soft=true; }
+    else if(want>0) nL=Math.max(p.L,Math.min(p.L+DROP*dt,STREET-170-a.y,RANGE+40));
+    else if(taut) nL=p.L-reelBase*(p.y>STREET-140?4:1)*dt;
+    if(nL>safe){ nL=Math.max(safe,Math.min(nL,p.L-ASSIST*dt)); soft=true; }
+    nL=Math.max(MIN_L,nL);
+    if(nL!==p.L){
+      if(taut){ let k=p.L/nL; if(soft||k<1) k=Math.sqrt(k); const vr=p.vx*nx+p.vy*ny; p.vx=vr*nx+(p.vx-vr*nx)*k; p.vy=vr*ny+(p.vy-vr*ny)*k; }
+      p.L=nL;
     }
     if(d>p.L){ p.x=a.x+nx*p.L; p.y=a.y+ny*p.L; const vr=p.vx*nx+p.vy*ny; if(vr>0){ p.vx-=vr*nx; p.vy-=vr*ny; } }
   }
@@ -2631,7 +2655,7 @@ document.querySelectorAll('.pad-btn').forEach(b=>{
   const off=()=>{ keys[k]=0; b.classList.remove('on'); };
   b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('lostpointercapture',off);
 });
-const GRAB=new Set(['Space','ArrowUp','KeyW','Enter','NumpadEnter']), DASH=new Set(['ShiftLeft','ShiftRight','KeyX','KeyJ','KeyK']), SAVE=new Set(['KeyE','KeyF']);
+const GRAB=new Set(['Space','Enter','NumpadEnter']), DASH=new Set(['ShiftLeft','ShiftRight','KeyX','KeyJ','KeyK']), SAVE=new Set(['KeyE','KeyF']);
 const ORDER=['easy','medium','hard'];
 addEventListener('keydown',e=>{
   if(state==='choose'){ const k={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code]; if(k!=null){ e.preventDefault(); pickChoice(k); } return; }
@@ -2648,6 +2672,7 @@ addEventListener('keydown',e=>{
     case 'ArrowLeft': case 'KeyA': keys.l=1; e.preventDefault(); if(inMenu&&!e.repeat) setMode(ORDER[Math.max(0,ORDER.indexOf(mode)-1)]); break;
     case 'ArrowRight': case 'KeyD': keys.r=1; e.preventDefault(); if(inMenu&&!e.repeat) setMode(ORDER[Math.min(2,ORDER.indexOf(mode)+1)]); break;
     case 'ArrowDown': case 'KeyS': keys.d=1; e.preventDefault(); break;
+    case 'ArrowUp': case 'KeyW': keys.u=1; e.preventDefault(); break;
     case 'KeyP': case 'Escape': if(!e.repeat) togglePause(); break;
     case 'KeyM': if(!e.repeat) toggleMute(); break;
     case 'KeyR':
@@ -2661,6 +2686,7 @@ addEventListener('keyup',e=>{
     case 'ArrowLeft': case 'KeyA': keys.l=0; break;
     case 'ArrowRight': case 'KeyD': keys.r=0; break;
     case 'ArrowDown': case 'KeyS': keys.d=0; break;
+    case 'ArrowUp': case 'KeyW': keys.u=0; break;
   }
 });
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{ setMode(b.dataset.mode); b.blur(); }));
