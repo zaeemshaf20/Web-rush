@@ -2937,6 +2937,9 @@ if(!framed&&/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator){
 // install popup: shows by itself on phones the first time the link is opened (again after 3 days if dismissed)
 const UA=navigator.userAgent, isAndroid=/android/i.test(UA);
 const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|Bytedance|TikTok|Twitter|LinkedInApp|Pinterest|GSA\/|; wv\)/i.test(UA);
+const iosBrowser=!isIOS?'':/CriOS/.test(UA)?'Chrome':/FxiOS/.test(UA)?'Firefox':/EdgiOS/.test(UA)?'Edge':/OPiOS|OPT\//.test(UA)?'Opera':/DuckDuckGo|Ddg\//.test(UA)?'DuckDuckGo':/Version\/[\d.]+.*Safari\//.test(UA)?'Safari':'other';
+const iosOld=(()=>{ const m=UA.match(/OS (\d+)_(\d+)/); return !!m&&(+m[1]<16||(+m[1]===16&&+m[2]<4)); })();
+const andBrowser=!isAndroid?'':/SamsungBrowser/.test(UA)?'Samsung':/Firefox/.test(UA)?'Firefox':/EdgA/.test(UA)?'Edge':/OPR\//.test(UA)?'Opera':'Chrome';
 const ICO_SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const ICO_ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICO_DOTS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/><circle cx="12" cy="19" r="2.1" fill="currentColor"/></svg>';
@@ -2947,9 +2950,25 @@ function renderAsk(){
   const list=a=>a.map((s,i)=>`<li><b class="n">${i+1}</b><span>${s}</span></li>`).join('');
   let st='', note='';
   if(installEvt) st='';
-  else if(inApp){ st=list([`Tap ${ICO_DOTS} or <b>⋯</b> on this screen`,isIOS?'Choose <b>Open in Safari</b> (or Open in browser)':'Choose <b>Open in browser</b> (Chrome)']); note=isIOS?'This app can only make a bookmark. In Safari you get the real app with its icon.':'The install button is waiting for you there.'; }
-  else if(isIOS){ st=list([`Tap <b>Share</b> ${ICO_SHARE} (in Safari it can be under <b>⋯</b>)`,`Tap <b>Add to Home Screen</b> ${ICO_ADD} (not Add Bookmark)`,'If you see <b>Open as Web App</b>, keep it on, then tap <b>Add</b>']); note='Only works in Safari. Opened this from another app? Copy the link and paste it into Safari.'; }
-  else { st=list([`Tap ${ICO_DOTS} at the top right of Chrome`,'Tap <b>Install app</b> or <b>Add to Home screen</b>']); note='Not there? Tap Open in Chrome first.'; }
+  else if(inApp){ st=list([`Tap ${ICO_DOTS} or <b>⋯</b> on this screen`,isIOS?'Choose <b>Open in Safari</b> (or Open in browser)':'Choose <b>Open in browser</b>']); note=isIOS?'Apps like this can only make a bookmark. Safari, Chrome, Edge and Firefox make the real app.':'The install button is waiting for you there.'; }
+  else if(isIOS&&iosOld&&iosBrowser!=='Safari'){ st=list(['Tap <b>Copy link</b> below','Open <b>Safari</b> and paste the link at the top',`Tap <b>Share</b> ${ICO_SHARE}, then <b>Add to Home Screen</b> ${ICO_ADD}`]); note='On this iPhone only Safari can add apps. Updating iOS lets other browsers do it too.'; }
+  else if(isIOS){
+    const add=`Tap <b>Add to Home Screen</b> ${ICO_ADD} (not Add Bookmark)`, keep='If you see <b>Open as Web App</b>, keep it on, then tap <b>Add</b>';
+    st=list(iosBrowser==='Safari'?[`Tap <b>Share</b> ${ICO_SHARE} (it can be under <b>⋯</b>)`,add,keep]
+      :iosBrowser==='Chrome'?[`Tap <b>Share</b> ${ICO_SHARE} next to the address bar (or <b>⋯</b> then Share)`,add,keep]
+      :iosBrowser==='Edge'?[`Tap <b>⋯</b> at the bottom, then <b>Share</b> ${ICO_SHARE}`,add,keep]
+      :iosBrowser==='Firefox'?[`Tap the menu <b>☰</b>, then <b>Share</b> ${ICO_SHARE}`,add,keep]
+      :[`Find <b>Share</b> ${ICO_SHARE} in your browser's menu`,add,keep]);
+    note=iosBrowser==='other'?'Not there? Open this link in Safari, Chrome or Edge.':'No Add to Home Screen? Scroll down the Share list.';
+  }
+  else {
+    st=list(andBrowser==='Samsung'?['Tap the menu <b>☰</b> at the bottom right','Tap <b>Add page to</b>, then <b>Home screen</b>']
+      :andBrowser==='Firefox'?[`Tap the menu ${ICO_DOTS}`,'Tap <b>Add app to Home screen</b> (or Install)']
+      :andBrowser==='Edge'?['Tap <b>⋯</b> at the bottom','Tap <b>Add to phone</b>']
+      :andBrowser==='Opera'?[`Tap the menu ${ICO_DOTS}`,'Tap <b>Add to</b>, then <b>Home screen</b>']
+      :[`Tap ${ICO_DOTS} at the top right`,'Tap <b>Install app</b> or <b>Add to Home screen</b>']);
+    note='Any browser works. Can\'t find it? Try Chrome.';
+  }
   $('askGo').hidden=!installEvt; $('askSteps').innerHTML=st; $('askSteps').hidden=!st;
   $('askNote').textContent=note; $('askNote').hidden=!note;
   $('askCopy').hidden=!(!installEvt&&(inApp||isIOS)); $('askCopy').textContent='Copy link';
@@ -2974,7 +2993,7 @@ $('askGo').addEventListener('click',e=>{
 });
 $('askNo').addEventListener('click',e=>{ e.currentTarget.blur(); closeAsk(true); });
 $('askCopy').addEventListener('click',e=>{
-  const b=e.currentTarget, done=()=>{ b.textContent=isIOS?'Link copied! Paste it in Safari':'Link copied! Paste it in Chrome'; };
+  const b=e.currentTarget, done=()=>{ b.textContent=isIOS?'Link copied! Paste it in Safari or Chrome':'Link copied! Paste it in Chrome'; };
   try{ navigator.clipboard.writeText(location.href.split('#')[0]).then(done,()=>{ b.textContent=location.href.split('#')[0]; }); }catch(err){ b.textContent=location.href.split('#')[0]; }
 });
 document.addEventListener('gesturestart',e=>e.preventDefault());
