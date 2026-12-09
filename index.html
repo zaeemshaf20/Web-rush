@@ -290,7 +290,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <h2 class="title lil" id="ht">How to play</h2>
       <div class="ctrl">
       <div class="row kb"><div class="k"><kbd>Space</kbd><kbd>Click</kbd></div><div><b>Hold</b> <span>to swing,</span> <b>let go on the upswing</b> <span>for a PERFECT boost. Tap on a roof to jump</span></div></div>
-      <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you)</span></div></div>
+      <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you). Hold ← or → while you dash to pick a side</span></div></div>
       <div class="row kb"><div class="k"><kbd>C</kbd><kbd>Q</kbd></div><div><b>Flip</b> <span>to do your trick in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row kb"><div class="k"><kbd>E</kbd><kbd>F</kbd></div><div><b>Save</b> <span>a falling person when you are close</span></div></div>
       <div class="row kb"><div class="k"><kbd>→</kbd><kbd>←</kbd><kbd>↓</kbd></div><div><b>Hold → to run</b> <span>(Zip only moves when you do), ← to walk back, ↓ to dive</span></div></div>
@@ -299,7 +299,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="row tc"><div class="k"><kbd>Hold screen</kbd></div><div><b>Swing</b><span>, let go on the upswing for a PERFECT boost, tap on a roof to jump</span></div></div>
       <div class="row tc"><div class="k"><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></div><div><b>Hold ▶ to run</b><span> (Zip only moves when you do), ◀ to walk back, ▼ to dive</span></div></div>
       <div class="row tc"><div class="k"><kbd>▲</kbd><kbd>▼</kbd></div><div><b>While swinging</b><span> hold ▲ to climb your web and go higher, ▼ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
-      <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots</span></div></div>
+      <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots. Hold ◀ or ▶ while you dash to pick a side</span></div></div>
       <div class="row tc"><div class="k"><kbd>FLIP</kbd></div><div><b>Trick</b> <span>in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
     </div>
@@ -1027,7 +1027,7 @@ function resetWorld(){
   area=0; perks=noPerks();
   blds=[{x0:-900,x1:ROOF_X,top:ROOF_Y,s:7,start:true,landed:true}]; nextBX=650;
   count=0; addAnchor(330,170); nextX=330; gen(2200);
-  player={x:START_X,y:ROOF_Y-R,vx:0,vy:0,att:null,L:0,inv:0,miss:0,cool:0,dead:false,ground:blds[0],tilt:0,face:1,scarf:[],dashT:0,spin:0,spinV:0,spinBase:0,flips:0,shield:false,magnet:0,magnetMax:9,rocket:0,rocketMax:3.5,runPh:0,catchT:0,catchX:0,catchY:0,bonkT:0,float:0,inWin:false};
+  player={x:START_X,y:ROOF_Y-R,vx:0,vy:0,att:null,L:0,inv:0,miss:0,cool:0,dead:false,ground:blds[0],tilt:0,face:1,scarf:[],dashT:0,spin:0,spinV:0,spinBase:0,flips:0,shield:false,magnet:0,magnetMax:9,rocket:0,rocketMax:3.5,runPh:0,catchT:0,catchX:0,catchY:0,bonkT:0,bump:0,float:0,inWin:false};
   for(let i=0;i<9;i++) player.scarf.push({x:START_X-6-i*4.6,y:ROOF_Y-R-13+i*1.5});
   sk={x:START_X-34,y:ROOF_Y-50,tgt:null,kind:null,cd:0,face:1};
   meters=0;score=0;stars=0;treats=0;hearts=maxHearts=MODE.hearts+bl('heart')+(isHero('c-knight')?1:0);combo=0;comboT=0;mult=1;smashed=0;saved=0;botT=2.5;civT=5;hitstop=0;dashC=maxDash();shake=0;flash=0;
@@ -1142,11 +1142,12 @@ function endTrick(ok){
   burst(p.x,p.y,'',14,220,[T.col,'#ffffff','#ffd23f']); fxRings.push({x:p.x,y:p.y,r:8,life:.3,max:.3,c:T.col,w:3});
 }
 function airJump(){ const p=player; p.airJ=true; p.vy=Math.min(p.vy,-660); p.spinV=0; sfx('jump'); burst(p.x,p.y+R,'#e0283f',12,160); fxRings.push({x:p.x,y:p.y+R,r:6,life:.3,max:.3,c:'#ffffff',w:3}); pop(p.x,p.y-34,'DOUBLE JUMP!','#ff8aa0',.6); }
-function aimTarget(){
+function aimTarget(dir){ // dir: -1 back, 1 forward, 0 any side for boss spots (forward only for the rest)
   const p=player; let best=null, bd=1e9;
-  if(boss&&boss.alive) for(const s of boss.spots){ if(s.hp<=0) continue; const dx=s.wx-p.x, dy=s.wy-p.y, d=Math.hypot(dx,dy); if(d<380&&dx>-60&&d<bd){ bd=d; best={x:s.wx,y:s.wy,d,ref:s}; } }
+  const side=(dx,any)=>dir<0?dx<20:dir>0?dx>-20:(any||dx>-20);
+  if(boss&&boss.alive) for(const s of boss.spots){ if(s.hp<=0) continue; const dx=s.wx-p.x, dy=s.wy-p.y, d=Math.hypot(dx,dy); if(d<380&&side(dx,true)&&d<bd){ bd=d; best={x:s.wx,y:s.wy,d,ref:s}; } }
   if(best) return best;
-  const consider=(o,rg)=>{ const dx=o.x-p.x, dy=o.y-p.y, d=Math.hypot(dx,dy); if(d<rg&&dx>-20&&d<bd){ bd=d; best={x:o.x,y:o.y,d,ref:o}; } };
+  const consider=(o,rg)=>{ const dx=o.x-p.x, dy=o.y-p.y, d=Math.hypot(dx,dy); if(d<rg&&side(dx,false)&&d<bd){ bd=d; best={x:o.x,y:o.y,d,ref:o}; } };
   for(const b of bots) if(!b.dead) consider(b,240);
   for(const o of picks) if(!o.got&&(o.k==='crystal'||o.k==='pumpkin')) consider(o,240);
   for(const f of feats) if(f.type==='meteor'&&!f.dead) consider(f,280);
@@ -1160,7 +1161,7 @@ function dash(){
   let dx=keys.l&&!keys.r?-1:keys.r&&!keys.l?1:p.face, dy=keys.d?.55:-.32, dur=DASH_T;
   const sp=Math.max(DASH_SP,Math.hypot(p.vx,p.vy)*.95);
   p.dashTgt=null; p.dashAge=0; p.dashSpd=sp;
-  if(!keys.l&&!keys.r&&!keys.d){ const t=aimTarget(); if(t){ dx=t.x-p.x; dy=t.y-p.y; dur=clamp(t.d/sp+.06,DASH_T,.45); p.dashTgt=t.ref; } }
+  if(!keys.d){ const t=aimTarget(keys.l&&!keys.r?-1:keys.r&&!keys.l?1:0); if(t){ dx=t.x-p.x; dy=t.y-p.y; dur=clamp(t.d/sp+.06,DASH_T,.45); p.dashTgt=t.ref; } }
   const d=Math.hypot(dx,dy)||1; dx/=d; dy/=d;
   p.vx=dx*sp; p.vy=dy*sp; p.dashT=dur; p.face=dx>=0?1:-1;
   sfx('dash'); burst(p.x,p.y,'#ffd23f',12,220);
@@ -1372,7 +1373,7 @@ function drawSig(b){
 function hitSpot(b,s){
   const p=player, dmg=1+.5*perks.boss;
   s.hp-=dmg; s.cd=.3; b.flash=.12;
-  if(p.rocket<=0){ p.dashT=0; p.dashTgt=null; p.vx=-340; p.vy=-380; p.att=null; }
+  if(p.rocket<=0){ const back=p.x<s.wx?-1:1; p.dashT=0; p.dashTgt=null; p.vx=back*340; p.vy=-380; p.att=null; p.face=-back; }
   p.inv=Math.max(p.inv,.5); hitstop=Math.max(hitstop,.07); doShake(.3);
   dashC=Math.min(maxDash(),dashC+.5); sfx('bosshit'); burst(s.wx,s.wy,'',14,260,['#fff3a0','#ffd23f','#ff5c8a']);
   if(s.hp<=0){ addAction(100,'WEAK SPOT DOWN!','#ffd23f',s.wx,s.wy-26); burst(s.wx,s.wy,'',24,340,['#ffd23f','#ff7a1a','#ffffff']); sfx('smash'); }
@@ -1426,11 +1427,13 @@ function updateBoss(dt){
   } else if(b.sig){ /* special move running */ } else if(b.phase==='cruise'&&b.x<camX+W-20){ b.atkT-=dt; b.warn=b.atkT<.45?1:0; if(b.atkT<=0){ bossAttack(b); b.atkT=rnd(1.9,2.7)/Math.sqrt(botRateNow()); } } else b.warn=0;
   const strong=p.dashT>0||p.rocket>0;
   if(strong){ for(const s of b.spots){ if(s.hp<=0||s.cd>0) continue; const dx=s.wx-p.x, dy=s.wy-p.y; if(dx*dx+dy*dy<(R+s.r+9)*(R+s.r+9)){ hitSpot(b,s); return false; } } return false; }
+  const g=b.sig, ram=g&&((g.type==='charge'&&g.ph==='go')||(g.type==='burrow'&&g.ph==='erupt')||(g.type==='pound'&&g.ph==='slam')); // special moves where the boss itself is the attack
   for(const e of b.bodies){
     const ex=(p.x-e.x)/(e.rx+R), ey=(p.y-e.y)/(e.ry+R), q=ex*ex+ey*ey;
     if(q>=1) continue;
     const d=Math.hypot(p.x-e.x,p.y-e.y)||1, nx=(p.x-e.x)/d, ny=(p.y-e.y)/d;
-    if(p.inv<=0){ p.vx=nx*420-200; p.vy=ny*300-300; p.att=null; p.ground=null; pop(p.x,p.y-26,'Dash at the glowing spots!','#c9d2ff',.9); if(hurt('boss')) return true; }
+    if(ram&&p.inv<=0){ p.vx=nx*420-200; p.vy=ny*300-300; p.att=null; p.ground=null; if(hurt('boss')) return true; }
+    else if(!ram&&p.bump<=0){ p.bump=.6; p.vx=nx*380; p.vy=ny*300-180; p.ground=null; pop(p.x,p.y-26,'Bonk! Dash at the glowing spots','#c9d2ff',.9); sfx('pop'); }
     const s2=1/Math.sqrt(q); p.x=e.x+(p.x-e.x)*s2; p.y=e.y+(p.y-e.y)*s2;
     break;
   }
@@ -1723,7 +1726,7 @@ function update(dt){
   if(rare&&rare.hero&&!rare.hero.out&&meters-rare.startM>=rare.hero.at) spawnHeroOrb();
   if(rare&&meters-rare.startM>=rareLen()) exitRare();
   if(!rare&&(areaPending||(GT==='endless'&&meters-areaStart>=AREA_LEN))){ areaPending=false; enterArea(area+1); return; }
-  if(p.cool>0) p.cool-=dt; if(p.inv>0) p.inv-=dt; if(p.miss>0) p.miss-=dt; if(p.dashT>0) p.dashT-=dt; if(p.magnet>0) p.magnet-=dt; if(p.float>0) p.float-=dt; if(p.starPull>0) p.starPull-=dt; if(doubleT>0) doubleT-=dt;
+  if(p.cool>0) p.cool-=dt; if(p.inv>0) p.inv-=dt; if(p.miss>0) p.miss-=dt; if(p.dashT>0) p.dashT-=dt; if(p.bump>0) p.bump-=dt; if(p.magnet>0) p.magnet-=dt; if(p.float>0) p.float-=dt; if(p.starPull>0) p.starPull-=dt; if(doubleT>0) doubleT-=dt;
   dashC=Math.min(maxDash(),dashC+dt*(1+.3*perks.dash)*(isHero('c-pumpkin')?1.7:1)/MODE.dashRegen);
   if(comboT>0){ comboT-=dt; if(comboT<=0){ combo=0; mult=1; } }
   wxT-=dt; if(wxT<=0) setWeather(wxI+1,true);
