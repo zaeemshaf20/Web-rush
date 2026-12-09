@@ -300,7 +300,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots</span></div></div>
       <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
     </div>
-    <p class="hint">Every world is 800 m long and has its own tricks, weather and music. In Boss Rush you beat a boss to travel on. Each new world lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds. Stars you collect go to the shop for outfits and sidekicks.</p>
+    <p class="hint">Every world is 800 m long and has its own tricks, weather and music. In Boss Rush you beat a boss to travel on. Each new world lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds, and your first one unlocks a secret hero. Stars you collect go to the shop for outfits and sidekicks.</p>
     <div class="row2"><button class="sec-btn" id="howBack" type="button">Back to menu</button></div>
   </div>
 </div>
@@ -383,6 +383,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <div class="lbl" id="chArea">New world reached</div>
     <h2 class="title lil" id="chTitle">Sunset Desert</h2>
     <p class="sub" id="chSub">Pick one power-up. They stack every time you reach a new world!</p>
+    <p class="unlock" id="chUnlock" role="status" hidden></p>
     <div class="picks" id="picks"></div>
     <p class="hint">Press 1, 2 or 3, or tap a card</p>
   </div>
@@ -512,6 +513,12 @@ body{position:fixed;inset:0}
 /* how to play + daily reward */
 .how-card{width:min(620px,100%)}
 .how-card .ctrl{margin:14px auto 4px}
+.unlock{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 12px;padding:8px 14px;max-width:440px;border-radius:14px;border:2px solid rgba(201,164,255,.7);background:rgba(123,77,255,.2);color:#efe6ff;font-size:14px;line-height:1.3;text-align:left;box-shadow:0 0 26px -6px #c9a4ff}
+.unlock[hidden]{display:none}
+.unlock img{flex:none;border-radius:10px;background:rgba(255,255,255,.1)}
+.unlock b{color:#ffd23f}
+.item.locked i{filter:brightness(0) drop-shadow(0 0 4px rgba(201,164,255,.9))}
+.item.locked small{color:#c9a4ff}
 .daily-card{width:min(640px,100%)}
 .daily-card .sub{display:block;max-width:none}
 .mode-btn small span{white-space:nowrap}
@@ -647,7 +654,7 @@ const BOSSES=[
   {name:'Mothership',   rx:96,ry:28,ext:110,clr:44,spots:[[0,0,12],[0,0,12],[0,0,12],[0,0,12]]}
 ];
 const SHOP={
-  hero:[{id:'c-zip',name:'Zip',c:'hero',price:0,desc:'The original web runner. Wears your outfits'},{id:'c-ninja',name:'Shadow',c:'hero',price:400,desc:'A silent ninja with a flowing red headband'},{id:'c-tux',name:'Mr. Dapper',c:'hero',price:600,desc:'Top hat, bow tie, monocle and a very fancy tuxedo'},{id:'c-pirate',name:'Captain Coral',c:'hero',price:800,desc:'A swashbuckling pirate with an eye patch'},{id:'c-dino',name:'Dino Kid',c:'hero',price:1000,desc:'A comfy dinosaur costume, tail and all'},{id:'c-astro',name:'Astro',c:'hero',price:1400,desc:'Swings in a real space suit'},{id:'c-robo',name:'Bolt',c:'hero',price:1800,desc:'A friendly robot with a happy screen face'}],
+  hero:[{id:'c-zip',name:'Zip',c:'hero',price:0,desc:'The original web runner. Wears your outfits'},{id:'c-ninja',name:'Shadow',c:'hero',price:400,desc:'A silent ninja with a flowing red headband'},{id:'c-tux',name:'Mr. Dapper',c:'hero',price:600,desc:'Top hat, bow tie, monocle and a very fancy tuxedo'},{id:'c-pirate',name:'Captain Coral',c:'hero',price:800,desc:'A swashbuckling pirate with an eye patch'},{id:'c-dino',name:'Dino Kid',c:'hero',price:1000,desc:'A comfy dinosaur costume, tail and all'},{id:'c-astro',name:'Astro',c:'hero',price:1400,desc:'Swings in a real space suit'},{id:'c-robo',name:'Bolt',c:'hero',price:1800,desc:'A friendly robot with a happy screen face'},{id:'c-wizard',name:'Mystic Max',c:'hero',price:0,rare:true,desc:'A wizard with a starry hat and a sparkly magic trail',lockDesc:'A secret wizard. The only way to get him is to find a rare event in the sky!'}],
   hoodie:[{id:'h-orange',name:'Sunset',c:'#ff7a1a',price:0},{id:'h-mint',name:'Mint',c:'#3ddc97',price:200},{id:'h-sky',name:'Sky',c:'#4cc9f0',price:300},{id:'h-grape',name:'Grape',c:'#9b5de5',price:400},{id:'h-pink',name:'Bubblegum',c:'#ff5c8a',price:500},{id:'h-lemon',name:'Lemon',c:'#ffd23f',price:600},{id:'h-snow',name:'Snow',c:'#eef1ff',price:800},{id:'h-night',name:'Midnight',c:'#2e3370',price:1100},{id:'h-cotton',name:'Cotton Candy',c:'#ff9ad5',price:40,cur:'t'},{id:'h-pumpkin',name:'Pumpkin',c:'#ff8a1f',price:70,cur:'t'},{id:'h-cloud',name:'Cloud Prince',c:'#fff1c9',price:110,cur:'t',fx:'sparkle',desc:'Leaves golden sparkles'},{id:'h-ghost',name:'Ghost',c:'ghost',price:160,cur:'t',fx:'ghost',desc:'Spooky and see-through'},{id:'h-galaxy',name:'Galaxy',c:'galaxy',price:240,cur:'t',fx:'stars',desc:'Changes color and trails stardust'}],
   pants:[{id:'p-navy',name:'Navy',c:'#1f2560',price:0},{id:'p-char',name:'Charcoal',c:'#3a3a48',price:150},{id:'p-denim',name:'Denim',c:'#3a6ea5',price:250},{id:'p-forest',name:'Forest',c:'#2f6b3a',price:350},{id:'p-cherry',name:'Cherry',c:'#b8324a',price:450},{id:'p-sand',name:'Sand',c:'#c9a66b',price:550},{id:'p-white',name:'Cloud',c:'#e3e7ff',price:750},{id:'p-mint',name:'Mint Choc',c:'#4fc89a',price:30,cur:'t'},{id:'p-starry',name:'Starry Night',c:'#2a1f6e',price:60,cur:'t'}],
   scarf:[{id:'s-gold',name:'Gold',c:'#ffd23f',price:0},{id:'s-red',name:'Ruby',c:'#ff3c5a',price:200},{id:'s-teal',name:'Ocean',c:'#2ff3e0',price:300},{id:'s-pink',name:'Candy',c:'#ff7fb0',price:400},{id:'s-purple',name:'Violet',c:'#c9a4ff',price:500},{id:'s-white',name:'Snow',c:'#ffffff',price:650},{id:'s-rainbow',name:'Rainbow',c:'rainbow',price:1500},{id:'s-cane',name:'Candy Cane',c:'cane',price:35,cur:'t'},{id:'s-bat',name:'Bat Wing',c:'#5a3a8a',price:60,cur:'t'},{id:'s-sun',name:'Sunbeam',c:'#ffe58a',price:80,cur:'t'},{id:'s-nebula',name:'Nebula',c:'nebula',price:150,cur:'t',desc:'Shimmers blue to pink'}],
@@ -741,7 +748,7 @@ let sk=null,state='menu',player=null,anchors=[],picks=[],rings=[],bots=[],shots=
 let camX=0,camY=0,camDX=0,avgVX=0,shake=0,flash=0,time=0,nextX=0,nextBX=0,count=0,meters=0,score=0,stars=0,hearts=3,maxHearts=3,combo=0,comboT=0,mult=1;
 let smashed=0,saved=0,botT=0,civT=0,hitstop=0,dashC=3,mission=null,missionIdx=0,milestone=250,lastCause='',saveTarget=null;
 let area=0,areaStart=0,areaPending=false,bossNum=0,bossesBeaten=0,bossWarned=false,runBanked=true,perks=noPerks();
-let nextFX=0,metT=3,simT=0,perfStreak=0,perfects=0,evAt=Infinity,doubleT=0,rareFound=0;
+let nextFX=0,metT=3,simT=0,perfStreak=0,perfects=0,evAt=Infinity,doubleT=0,rareFound=0,heroNew=false;
 let wxI=0,wxT=30,wxKind=null,wind=0,boltT=5,bolt=null,bestProg=0,bestM=0,bestShown=false;
 let choiceKind='perk',choiceOpts=[],evDef=null;
 let held=false,keys={l:0,r:0,d:0,u:0},overReady=0,touchMode=false,muted=false,acc=0,last=performance.now(),shopOpen=false,shopTab='hero',OC=null;
@@ -1221,7 +1228,7 @@ function applyPerk(k){
   if(k==='shield') player.shield=true;
 }
 function showChoice(label,title,sub,opts,rareCard){
-  $('chArea').textContent=label; $('chTitle').textContent=title; $('chSub').textContent=sub;
+  $('chArea').textContent=label; $('chTitle').textContent=title; $('chSub').textContent=sub; $('chUnlock').hidden=true;
   $('chCard').classList.toggle('rare',!!rareCard);
   $('picks').innerHTML=opts.map((o,i)=>`<button class="pick-btn" type="button" data-i="${i}" style="--c:${o.col}">${ICONS[o.ic]||''}<div><b>${i+1}. ${o.name}</b><span>${o.desc}</span>${o.have!=null?`<small>You have: ${o.have}</small>`:''}</div></button>`).join('');
   show('choose'); uiVis();
@@ -1249,6 +1256,7 @@ function pickChoice(i){
 }
 function startEvent(){
   evDef=pick(EVENTS);
+  heroNew=false; if(!owned.has('c-wizard')){ owned.add('c-wizard'); saveShop(); heroNew=true; }
   ev={k:evDef.k,x:camX+W+160,y:camY+150,t:0,phase:'in'};
   toast(evDef.intro); sfx('rare');
 }
@@ -1256,6 +1264,7 @@ function openRareChoice(){
   state='choose'; choiceKind='rare'; held=false; ptrs.clear(); clearKeys(); musicStop();
   choiceOpts=evDef.opts;
   showChoice('Rare event!',evDef.name,'Something rare just showed up. What will you do?',choiceOpts,true);
+  if(heroNew){ const u=$('chUnlock'); u.innerHTML=`<img src="${HERO_ICON['c-wizard']}" width="44" height="44" alt=""><span><b>New secret hero: Mystic Max!</b> Pick him in the Star Shop's Heroes tab.</span>`; u.hidden=false; sfx('perfect'); }
 }
 function resolveEvent(a){
   const p=player, d=evDef;
@@ -2219,13 +2228,14 @@ const HERO_LOOK={
   'c-pirate':{body:'#f4f1e8',dk:'#c9c2ae',legs:'#2e2a3a',shoe:'#5a3418',arm:'#f4f1e8',glove:'#f1c49a',trail:'#d6283c',trailW:5.4,anchor:[-7,5]},
   'c-dino':{body:'#4fbf5a',dk:'#2f8f3c',legs:'#4fbf5a',shoe:'#2f8f3c',arm:'#4fbf5a',glove:'#43a84d',trail:'#4fbf5a',tail:true,anchor:[-8,8]},
   'c-astro':{body:'#eef1fa',dk:'#b3bcd4',legs:'#eef1fa',shoe:'#8d97b0',arm:'#eef1fa',glove:'#c9d2e8',trail:null},
-  'c-robo':{body:'#4c7bd9',dk:'#2f55a8',legs:'#9aa4bd',shoe:'#3a4258',arm:'#9aa4bd',glove:'#c3cbe0',trail:null}
+  'c-robo':{body:'#4c7bd9',dk:'#2f55a8',legs:'#9aa4bd',shoe:'#3a4258',arm:'#9aa4bd',glove:'#c3cbe0',trail:null},
+  'c-wizard':{body:'#5b3fc6',dk:'#3a2690',legs:'#3a2690',shoe:'#26175e',arm:'#5b3fc6',glove:'#f1c49a',trail:'nebula',trailW:6,sparkle:true,anchor:[-6,-6]}
 };
 const HERO_ICON={};
 function heroOutfit(id,o){
   const L=HERO_LOOK[id];
-  if(!L) return Object.assign(o,{hero:'c-zip',arm:o.hood,glove:o.line,anchor:[0,-7],trailW:6.5,tail:false});
-  return Object.assign(o,{hero:id,hood:L.body,hoodDk:L.dk,pants:L.legs,scarf:L.trail,fx:null,ghost:false,arm:L.arm,glove:L.glove,anchor:L.anchor||[0,-7],trailW:L.trailW||6.5,tail:!!L.tail});
+  if(!L) return Object.assign(o,{hero:'c-zip',arm:o.hood,glove:o.line,anchor:[0,-7],trailW:6.5,tail:false,sparkle:false});
+  return Object.assign(o,{hero:id,hood:L.body,hoodDk:L.dk,pants:L.legs,scarf:L.trail,fx:null,ghost:false,arm:L.arm,glove:L.glove,anchor:L.anchor||[0,-7],trailW:L.trailW||6.5,tail:!!L.tail,sparkle:!!L.sparkle});
 }
 function heroLegs(pose,ra,col,shoe,sz){
   let L1,L2;
@@ -2321,12 +2331,27 @@ function heroFigure(pose,ra,o){
     ctx.strokeStyle='#9aa4bd'; ctx.lineWidth=1.6; line(1,-27,1,-31.5);
     ctx.fillStyle=Math.sin(time*5)>0?'#ff3c5a':'#7a1a2a'; circle(1,-33,2.1);
     ctx.fillStyle='#8a93ab'; circle(-8,-19,1.7);
+  } else if(id==='c-wizard'){
+    ctx.fillStyle=L.body; ctx.beginPath(); ctx.moveTo(-7.5,-10); ctx.quadraticCurveTo(0,-13.5,7.5,-10); ctx.lineTo(11.5,12); ctx.quadraticCurveTo(0,15.5,-11.5,12); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#ffd23f'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-11,11.6); ctx.quadraticCurveTo(0,15,11,11.6); ctx.stroke();
+    ctx.fillStyle='#ffd23f'; starPath(-3.5,1,2.6,1.1,0); ctx.fill(); starPath(4.5,-5,1.9,.8,.3); ctx.fill(); starPath(5,7,1.6,.7,.6); ctx.fill();
+    ctx.fillStyle=SKIN; circle(3,-14,7.8);
+    ctx.fillStyle='#f4f5ff'; ctx.beginPath(); ctx.moveTo(-2.5,-13); ctx.quadraticCurveTo(-1.5,-3,4.5,1); ctx.quadraticCurveTo(10.5,-3.5,10.8,-12.5); ctx.quadraticCurveTo(4,-9.5,-2.5,-13); ctx.fill();
+    ctx.fillStyle='#e8a77e'; circle(9.6,-13.4,2);
+    ctx.fillStyle='#f4f5ff'; ctx.beginPath(); ctx.ellipse(6.6,-11.2,3.2,1.6,-.25,0,TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(10.6,-11.4,2.4,1.4,.3,0,TAU); ctx.fill();
+    ctx.fillStyle='#1b1f4d'; circle(6.4,-16,1.6); ctx.fillStyle='#ffffff'; circle(6.9,-16.5,.55);
+    ctx.strokeStyle='#f4f5ff'; ctx.lineWidth=1.8; line(4,-18.8,8.6,-18.2);
+    ctx.save(); ctx.fillStyle=L.body; ctx.beginPath(); ctx.moveTo(-7,-20.8); ctx.quadraticCurveTo(-1.5,-29,-7,-37.5); ctx.quadraticCurveTo(4,-31,11.5,-20.8); ctx.closePath(); ctx.fill(); ctx.clip();
+    ctx.fillStyle='#ffd23f'; ctx.fillRect(-9,-24.4,22,2.6); ctx.restore();
+    ctx.fillStyle=L.dk; ctx.beginPath(); ctx.ellipse(2.5,-20.6,12.5,2.8,0,0,TAU); ctx.fill();
+    ctx.fillStyle='#ffd23f'; starPath(2.2,-29,2.5,1.05,.2); ctx.fill(); circle(-2,-33,.9); circle(6,-26.6,.8);
+    ctx.fillStyle=`hsl(55,100%,${70+20*Math.sin(time*7)}%)`; circle(-7,-37.5,1.9);
   }
 }
 function makeHeroIcons(){
   const saved=ctx;
   for(const it of SHOP.hero){
-    const c=document.createElement('canvas'); c.width=c.height=72; ctx=c.getContext('2d'); ctx.setTransform(1.1,0,0,1.1,35,42);
+    const c=document.createElement('canvas'); c.width=c.height=72; ctx=c.getContext('2d'); if(it.id==='c-wizard') ctx.setTransform(1.02,0,0,1.02,35,45); else ctx.setTransform(1.1,0,0,1.1,35,42);
     heroFigure('stand',0,heroOutfit(it.id,{hood:'#ff7a1a',hoodDk:shade('#ff7a1a',.78),pants:'#1f2560',scarf:'#ffd23f',lineK:'#2ff3e0',line:'#2ff3e0',fx:null,ghost:false}));
     HERO_ICON[it.id]=c.toDataURL();
   }
@@ -2358,6 +2383,7 @@ function drawScarf(s,o){
   ctx.lineCap='round'; ctx.lineJoin='round';
   if(o.tail){ ctx.strokeStyle=o.scarf; for(let i=1;i<s.length;i++){ ctx.lineWidth=Math.max(2.5,10.5-i*1.2); line(s[i-1].x,s[i-1].y,s[i].x,s[i].y); } ctx.fillStyle='#ffb347'; for(let i=1;i<s.length-2;i+=2) circle(s[i].x,s[i].y-4.2+i*.3,Math.max(1,2-i*.2)); return; }
   const tk=(o.trailW||6.5)/6.5;
+  if(o.sparkle) for(let i=2;i<s.length;i+=2){ const tw=.5+.5*Math.sin(time*9+i*1.7); ctx.fillStyle=`rgba(255,246,176,${.35+.65*tw})`; starPath(s[i].x,s[i].y-3,1.5+2*tw,.7,time*2+i); ctx.fill(); }
   for(let i=1;i<s.length;i++){ ctx.strokeStyle=o.scarf==='rainbow'?rb(i*28):o.scarf==='cane'?(i%2?'#ffffff':'#ff3c5a'):o.scarf==='nebula'?`hsl(${250+60*Math.sin(time*2+i*.45)},95%,68%)`:o.scarf; ctx.lineWidth=(6.5-i*.55)*tk; line(s[i-1].x,s[i-1].y,s[i].x,s[i].y); }
 }
 function drawRope(hx,hy,ax,ay,o,sweet){
@@ -2717,9 +2743,9 @@ function renderShop(){
   }
   const money=T?treatBank:bank;
   $('items').innerHTML=SHOP[shopTab].filter(it=>T?it.cur==='t':it.cur!=='t').map(it=>{
-    const own=owned.has(it.id), on=outfit[shopTab]===it.id, poor=!own&&money<it.price;
+    const own=owned.has(it.id), on=outfit[shopTab]===it.id, locked=!!it.rare&&!own, poor=!own&&!locked&&money<it.price;
     const verb=shopTab==='hero'?(on?'Playing':'Tap to play'):shopTab==='sidekick'?(on?'With you':'Tap to pick'):(on?'Wearing':'Tap to wear');
-    return `<button class="item${on?' on':''}${own&&!on?' own':''}${poor?' poor':''}" type="button" data-id="${it.id}" style="--sw:${swatch(it)}"><i class="${it.c==='none'?'none':it.c==='sk'||it.c==='hero'?'skic':''}"></i><b>${it.name}</b>${it.desc?`<span class="desc">${it.desc}</span>`:''}<small class="${T?'t':''}">${on||own?verb:(T?'Treats ':'★ ')+it.price.toLocaleString()}</small></button>`;
+    return `<button class="item${on?' on':''}${own&&!on?' own':''}${poor?' poor':''}${locked?' locked':''}" type="button" data-id="${it.id}" style="--sw:${swatch(it)}"><i class="${it.c==='none'?'none':it.c==='sk'||it.c==='hero'?'skic':''}"></i><b>${it.name}</b>${it.desc?`<span class="desc">${locked?it.lockDesc:it.desc}</span>`:''}<small class="${T?'t':''}">${on||own?verb:locked?'Rare event only':(T?'Treats ':'★ ')+it.price.toLocaleString()}</small></button>`;
   }).join('');
 }
 function shakeEl(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); sfx('nope'); }
@@ -2735,6 +2761,7 @@ function buyItem(id,el){
   const it=findItem(shopTab,id); if(!it) return;
   const T=it.cur==='t';
   if(owned.has(id)){ outfit[shopTab]=id; sfx('equip'); }
+  else if(it.rare){ shakeEl(el); toast(`${it.name} can't be bought. Keep swinging! When a rare event shows up in the sky, he joins you.`); return; }
   else if((T?treatBank:bank)>=it.price){ if(T) treatBank-=it.price; else bank-=it.price; owned.add(id); outfit[shopTab]=id; sfx('buy'); toast(`You got ${it.name}!`); }
   else { shakeEl(el); toast(T?`You need ${(it.price-treatBank).toLocaleString()} more treats. Find a rare event and visit a secret world!`:`You need ${(it.price-bank).toLocaleString()} more stars. Play a run to collect them!`); return; }
   saveShop(); renderShop();
