@@ -223,15 +223,13 @@ setTimeout(hide,MAX+800);
 .mode-btn small{display:block;margin-top:3px;font:800 13px/1.2 Nunito,system-ui,sans-serif;color:var(--muted)}
 .mode-btn[aria-checked="true"]{border-color:var(--c);background:rgba(255,255,255,.12);color:var(--c);box-shadow:0 0 22px -4px var(--c);transform:translateY(-2px)}
 .row2{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.cta{font-size:21px;line-height:1;min-height:48px;padding:13px 32px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff9b45,#ff7a1a);color:#2a0f00;box-shadow:0 5px 0 #a8460a,0 12px 26px rgba(255,122,26,.35);cursor:pointer;animation:bob 1.5s ease-in-out infinite}
-.cta:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cta,.claim{font-size:21px;line-height:1;min-height:48px;padding:13px 32px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff9b45,#ff7a1a);color:#2a0f00;box-shadow:0 5px 0 #a8460a,0 12px 26px rgba(255,122,26,.35);cursor:pointer;animation:bob 1.5s ease-in-out infinite}
+.cta:focus-visible,.claim:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .sec-btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font:900 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}
 .sec-btn svg{width:16px;height:16px}
 .sec-btn.gold{border-color:rgba(255,210,63,.5);color:var(--gold)}
 .hint{color:var(--muted);font-size:13px;margin-top:10px}
-details.how{margin-top:10px;text-align:left;border-top:1px solid var(--line);padding-top:8px}
-details.how summary{cursor:pointer;font-weight:900;color:var(--muted);font-size:14px;text-align:center;min-height:32px;line-height:32px}
 .ctrl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;text-align:left;font-size:14px;margin:8px auto 6px;max-width:420px}
 .k{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
 kbd{font:800 13px/1 Nunito,system-ui,sans-serif;padding:5px 7px 4px;border-radius:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-bottom-width:3px;white-space:nowrap;color:var(--ink)}
@@ -249,48 +247,74 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
 @media (max-height:660px){.card{padding:12px 16px}.sub{display:none}.title{font-size:32px}.gtypes{margin:8px 0}.gt-btn span{font-size:13px;line-height:1.25}.big{font-size:40px;margin-top:4px}.res{margin:8px 0}.modes{margin-bottom:10px}.mode-btn{min-height:48px;font-size:17px}}
 </style>
 <div class="ov show" id="menu" role="dialog" aria-labelledby="mt">
-  <div class="card">
-    <h1 class="title lil" id="mt">Web Rush</h1>
-    <div class="gtypes" role="radiogroup" aria-label="Game mode">
-      <button class="gt-btn" type="button" role="radio" data-gt="endless" style="--c:#2ff3e0"><b>Endless</b><span>Swing as far as you can and chase the highest score. No bosses, and a brand-new world every 800 m.</span></button>
-      <button class="gt-btn" type="button" role="radio" data-gt="boss" style="--c:#ff5c8a"><b>Boss Rush</b><span>Every 800 m a giant robot boss attacks. Dash into its glowing weak spots, beat it and travel to the next world!</span></button>
-    </div>
-    <p class="mlabel">Difficulty</p>
-    <div class="modes" role="radiogroup" aria-label="Difficulty">
-      <button class="mode-btn" type="button" role="radio" data-mode="easy" style="--c:#7dffb2">Easy<small>Slow · 5 hearts</small></button>
-      <button class="mode-btn" type="button" role="radio" data-mode="medium" style="--c:#ffd23f">Medium<small>Normal · 3 hearts</small></button>
-      <button class="mode-btn" type="button" role="radio" data-mode="hard" style="--c:#ff5c8a">Hard<small>Very fast · 2 hearts</small></button>
-    </div>
-    <div class="row2">
-      <button class="cta lil" type="button">Play</button>
-      <button class="sec-btn gold" id="shopBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>Shop · <span class="bankN">0</span></button>
-      <button class="sec-btn candy" id="treatBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Treat Shop · <span class="treatN">0</span></button>
-    </div>
-    <p class="hint menuBest"></p>
-    <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
-    <button class="link-btn" id="codeBtn" type="button">Backup code</button>
-    <div class="install" id="installBox" hidden>
-      <button class="sec-btn" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button>
-      <button class="sec-btn" id="appBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 7.5v6m0 0l-2.6-2.6M12 13.5l2.6-2.6M8 21h8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="appBtnL">Install as app</span></button>
-      <p class="hint ios-hint" id="iosHint" hidden>To install: Tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> → Add to Home Screen</p>
-    </div>
-    <details class="how">
-      <summary>How to play</summary>
-      <div class="ctrl">
-        <div class="row kb"><div class="k"><kbd>Space</kbd><kbd>Click</kbd></div><div><b>Hold</b> <span>to swing,</span> <b>let go on the upswing</b> <span>for a PERFECT boost. Tap on a roof to jump</span></div></div>
-        <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you)</span></div></div>
-        <div class="row kb"><div class="k"><kbd>E</kbd><kbd>F</kbd></div><div><b>Save</b> <span>a falling person when you are close</span></div></div>
-        <div class="row kb"><div class="k"><kbd>→</kbd><kbd>←</kbd><kbd>↓</kbd></div><div><b>Hold → to run</b> <span>(Zip only moves when you do), ← to walk back, ↓ to dive</span></div></div>
-        <div class="row kb"><div class="k"><kbd>↑</kbd><kbd>↓</kbd></div><div><b>While swinging</b> <span>hold ↑ to climb your web and go higher, ↓ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
-        <div class="row kb"><div class="k"><kbd>P</kbd><kbd>M</kbd><kbd>R</kbd></div><div><span>Pause · Mute · Restart</span></div></div>
-        <div class="row tc"><div class="k"><kbd>Hold screen</kbd></div><div><b>Swing</b><span>, let go on the upswing for a PERFECT boost, tap on a roof to jump</span></div></div>
-        <div class="row tc"><div class="k"><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></div><div><b>Hold ▶ to run</b><span> (Zip only moves when you do), ◀ to walk back, ▼ to dive</span></div></div>
-        <div class="row tc"><div class="k"><kbd>▲</kbd><kbd>▼</kbd></div><div><b>While swinging</b><span> hold ▲ to climb your web and go higher, ▼ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
-        <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots</span></div></div>
-        <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
+  <div class="mscreen">
+    <div class="mtop">
+      <div class="mgroup">
+        <button class="pill gold" id="shopBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>Shop<span class="pn bankN">0</span></button>
+        <button class="pill candy" id="treatBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Treat Shop<span class="pn treatN">0</span></button>
       </div>
-      <p class="hint">Every world is 800 m long and has its own tricks, weather and music. In Boss Rush you beat a boss to travel on. Each new world lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds. Stars you collect go to the shop for outfits and sidekicks.</p>
-    </details>
+      <div class="mgroup">
+        <button class="pill daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Daily<i class="dot" id="dailyDot" hidden></i></button>
+        <button class="pill" id="howBtn" type="button" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="currentColor"/></svg><span class="pl">How to play</span></button>
+        <button class="pill" id="codeBtn" type="button" aria-label="Backup code"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.8" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12.1 12H21.5M18.2 12v3.6M21.5 12v3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="pl">Backup code</span></button>
+      </div>
+    </div>
+    <div class="mmain">
+      <div class="mleft">
+        <h1 class="title lil" id="mt">Web Rush</h1>
+        <p class="mtag">Swing, dash and save the city!</p>
+        <button class="cta lil" type="button">Play</button>
+        <p class="hint menuBest"></p>
+        <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
+        <div class="install" id="installBox" hidden>
+          <button class="sec-btn" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button>
+          <button class="sec-btn" id="appBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 7.5v6m0 0l-2.6-2.6M12 13.5l2.6-2.6M8 21h8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="appBtnL">Install as app</span></button>
+          <p class="hint ios-hint" id="iosHint" hidden>To install: Tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> → Add to Home Screen</p>
+        </div>
+      </div>
+      <div class="mright">
+        <p class="mlabel">Game mode</p>
+        <div class="gtypes" role="radiogroup" aria-label="Game mode">
+          <button class="gt-btn" type="button" role="radio" data-gt="endless" style="--c:#2ff3e0"><b>Endless</b><span>Swing as far as you can. A brand-new world every 800 m.</span></button>
+          <button class="gt-btn" type="button" role="radio" data-gt="boss" style="--c:#ff5c8a"><b>Boss Rush</b><span>Beat a giant robot boss every 800 m to reach the next world.</span></button>
+        </div>
+        <p class="mlabel">Difficulty</p>
+        <div class="modes" role="radiogroup" aria-label="Difficulty">
+          <button class="mode-btn" type="button" role="radio" data-mode="easy" style="--c:#7dffb2">Easy<small><span>Slow</span> · <span>5 hearts</span></small></button>
+          <button class="mode-btn" type="button" role="radio" data-mode="medium" style="--c:#ffd23f">Medium<small><span>Normal</span> · <span>3 hearts</span></small></button>
+          <button class="mode-btn" type="button" role="radio" data-mode="hard" style="--c:#ff5c8a">Hard<small><span>Very fast</span> · <span>2 hearts</span></small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="howOv" role="dialog" aria-labelledby="ht">
+  <div class="card how-card">
+    <h2 class="title lil" id="ht">How to play</h2>
+      <div class="ctrl">
+      <div class="row kb"><div class="k"><kbd>Space</kbd><kbd>Click</kbd></div><div><b>Hold</b> <span>to swing,</span> <b>let go on the upswing</b> <span>for a PERFECT boost. Tap on a roof to jump</span></div></div>
+      <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you)</span></div></div>
+      <div class="row kb"><div class="k"><kbd>E</kbd><kbd>F</kbd></div><div><b>Save</b> <span>a falling person when you are close</span></div></div>
+      <div class="row kb"><div class="k"><kbd>→</kbd><kbd>←</kbd><kbd>↓</kbd></div><div><b>Hold → to run</b> <span>(Zip only moves when you do), ← to walk back, ↓ to dive</span></div></div>
+      <div class="row kb"><div class="k"><kbd>↑</kbd><kbd>↓</kbd></div><div><b>While swinging</b> <span>hold ↑ to climb your web and go higher, ↓ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
+      <div class="row kb"><div class="k"><kbd>P</kbd><kbd>M</kbd><kbd>R</kbd></div><div><span>Pause · Mute · Restart</span></div></div>
+      <div class="row tc"><div class="k"><kbd>Hold screen</kbd></div><div><b>Swing</b><span>, let go on the upswing for a PERFECT boost, tap on a roof to jump</span></div></div>
+      <div class="row tc"><div class="k"><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></div><div><b>Hold ▶ to run</b><span> (Zip only moves when you do), ◀ to walk back, ▼ to dive</span></div></div>
+      <div class="row tc"><div class="k"><kbd>▲</kbd><kbd>▼</kbd></div><div><b>While swinging</b><span> hold ▲ to climb your web and go higher, ▼ to drop lower. Your web also lifts you over rooftops by itself</span></div></div>
+      <div class="row tc"><div class="k"><kbd>DASH</kbd></div><div><b>Smash</b> <span>bots, crystals and boss weak spots</span></div></div>
+      <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
+    </div>
+    <p class="hint">Every world is 800 m long and has its own tricks, weather and music. In Boss Rush you beat a boss to travel on. Each new world lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds. Stars you collect go to the shop for outfits and sidekicks.</p>
+    <div class="row2"><button class="sec-btn" id="howBack" type="button">Back to menu</button></div>
+  </div>
+</div>
+<div class="ov" id="dailyOv" role="dialog" aria-labelledby="dt">
+  <div class="card daily-card">
+    <h2 class="title lil" id="dt">Daily Reward</h2>
+    <p class="sub" id="dailySub"></p>
+    <div class="dstrip" id="dstrip" role="list" aria-label="Seven day rewards"></div>
+    <div class="row2"><button class="claim lil" id="dailyClaim" type="button">Claim</button><button class="sec-btn" id="dailyBack" type="button">Back to menu</button></div>
+    <p class="hint" id="dailyMsg" role="status"></p>
   </div>
 </div>
 <div class="ov" id="paused" role="dialog" aria-labelledby="pt">
@@ -432,6 +456,70 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 104px);max
 
 <style>
 body{position:fixed;inset:0}
+/* full-screen main menu */
+#menu{padding:0;background:linear-gradient(180deg,rgba(11,13,46,.5) 0%,rgba(11,13,46,.78) 50%,rgba(11,13,46,.93) 100%)}
+.mscreen{width:100%;height:100%;max-width:1200px;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mgroup{display:flex;gap:8px;align-items:center}
+.pill{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(14,16,52,.78);color:var(--ink);font:900 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pill svg{width:19px;height:19px;flex:none}
+.pill:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pill.gold{border-color:rgba(255,210,63,.5);color:var(--gold)}
+.pill.candy{border-color:rgba(255,143,198,.55);color:#ff9ad5}
+.pill .pn{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);font-size:14px}
+.pill .pl{display:none}
+.pill.daily.ready{border-color:rgba(47,243,224,.7);color:var(--teal);box-shadow:0 0 18px -4px var(--teal)}
+.pill .dot{position:absolute;top:3px;right:4px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #0b0d2e,0 0 10px var(--pink)}
+.pill .dot[hidden]{display:none}
+.mmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,60px);align-items:center;padding:14px 0 6px}
+.mleft{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+#menu .title{font-size:clamp(46px,7.5vw,88px)}
+.mtag{color:var(--muted);font-weight:800;font-size:clamp(14px,1.6vw,19px);margin:2px 0 14px}
+#menu .cta{font-size:clamp(24px,2.6vw,32px);min-height:60px;padding:16px clamp(48px,6vw,80px);border-radius:18px}
+#menu .menuBest{margin-top:14px}
+.mright{display:flex;flex-direction:column;background:rgba(14,16,52,.6);border:1px solid var(--line);border-radius:22px;padding:18px}
+#menu .gtypes{margin:0 0 16px}
+#menu .modes{margin:0}
+#menu .gt-btn span{display:block}
+#menu .mode-btn{min-height:60px}
+@media (min-width:1000px){.pill .pl{display:inline}}
+@media (max-width:720px) and (orientation:portrait){.mmain{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding-top:28px}.mtop{justify-content:center}}
+@media (max-height:500px){
+  .mscreen{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .pill{min-height:40px;padding:6px 12px;font-size:14px}
+  .mmain{padding:8px 0 2px;gap:22px}
+  #menu .title{font-size:clamp(40px,7vw,56px)}
+  .mtag{margin:0 0 10px;font-size:14px}
+  #menu .cta{min-height:52px;padding:12px 52px;font-size:24px}
+  #menu .menuBest{margin-top:10px;font-size:12px}
+  .mright{padding:12px 14px;border-radius:18px}
+  #menu .mlabel{margin-bottom:5px}
+  #menu .gtypes{gap:8px;margin-bottom:10px}
+  #menu .gt-btn{padding:8px 11px}
+  #menu .gt-btn b{font-size:19px}
+  #menu .gt-btn span{font-size:12px;line-height:1.3;margin-top:3px}
+  #menu .mode-btn{min-height:48px;font-size:16px}
+}
+/* how to play + daily reward */
+.how-card{width:min(620px,100%)}
+.how-card .ctrl{margin:14px auto 4px}
+.daily-card{width:min(640px,100%)}
+.daily-card .sub{display:block;max-width:none}
+.mode-btn small span{white-space:nowrap}
+.dstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.dday{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 3px 9px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);transition:transform .2s}
+.dday small{font:900 12px/1 Nunito,system-ui,sans-serif;color:var(--muted)}
+.dday svg{width:26px;height:26px}
+.dday b{font:400 19px/1 "Lilita One",Nunito,system-ui,sans-serif;color:var(--gold)}
+.dday.big{background:rgba(255,210,63,.12);border-color:rgba(255,210,63,.5)}
+.dday.big svg{width:32px;height:32px}
+.dday.got{opacity:.5}
+.dday.got::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:11px;border:solid var(--teal);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.dday.today{opacity:1;border-color:var(--teal);background:rgba(47,243,224,.13);box-shadow:0 0 24px -4px var(--teal);transform:translateY(-3px)}
+.dday.pop{animation:dpop .7s ease-out}
+@keyframes dpop{35%{transform:translateY(-6px) scale(1.18)}}
+@media (max-width:520px){.dstrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:500px){.daily-card .sub{margin:4px auto 8px}.dday{padding:7px 2px 6px}.dday svg{width:22px;height:22px}.dday.big svg{width:26px;height:26px}.dday b{font-size:17px}}
 .install{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px}
 .install[hidden],.install [hidden]{display:none}
 .ios-hint{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;color:#c9f5ff;font-weight:800}
@@ -481,7 +569,7 @@ let RM=false; try{ RM=matchMedia('(prefers-reduced-motion: reduce)').matches; }c
 
 // ---------- tuning ----------
 const BASE_H=600, MIN_W=660, STREET=560, ROOF_Y=350, ROOF_X=175;
-const G=1500, RANGE=420, MIN_L=70, REEL=55, CLIMB=360, DROP=300, ASSIST=650, MAX_SP=1650, R=14, START_X=95, STEP=1/120, TAU=Math.PI*2;
+const G=1500, RANGE=420, MIN_L=70, REEL=55, CLIMB=320, DROP=300, ASSIST=650, MAX_SP=1650, R=14, START_X=95, STEP=1/120, TAU=Math.PI*2;
 const DASH_SP=980, DASH_T=.24, SMASH_SP=640, COMBO_T=2.6, RUN=320, SAVE_R=115, AREA_LEN=800, RARE_LEN=520, RARE_CHANCE=.25;
 const MODES={
   easy:  {name:'Easy',  color:'#7dffb2',speed:.75,hearts:5,botAt:55,botRate:.5, botSpeed:.6,laserAt:450,laserChance:.12,shotSpeed:.7, gap:.86,dashRegen:1.6,score:1,  roofRate:1.35,pts:'normal points'},
@@ -667,6 +755,13 @@ const bl=k=>boosts[k]||0, rareLen=()=>RARE_LEN+150*bl('long');
 try{ touchMode=matchMedia('(pointer: coarse)').matches; }catch(e){}
 const hinted={}, memBest={}; let grabs=0;
 function saveShop(){ try{ localStorage.setItem('ss-bank',bank); localStorage.setItem('ss-owned',JSON.stringify([...owned])); localStorage.setItem('ss-outfit',JSON.stringify(outfit)); localStorage.setItem('ss-treats',treatBank); localStorage.setItem('ss-boosts',JSON.stringify(boosts)); }catch(e){} }
+// daily reward: a 7-day streak of stars, back to day 1 after a missed day
+const DAILY=[50,75,100,150,200,250,500];
+let daily={last:'',day:0}, dailyOpen=false, howOpen=false, dailyTick=0;
+try{ const d=JSON.parse(localStorage.getItem('ss-daily')||'null'); if(d&&typeof d.last==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.last)) daily={last:d.last,day:clamp(d.day|0,0,7)}; }catch(e){}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function dayGap(a,b){ const p=a.split('-').map(Number), q=b.split('-').map(Number); return Math.round((Date.UTC(q[0],q[1]-1,q[2])-Date.UTC(p[0],p[1]-1,p[2]))/864e5); }
+function dailyNext(){ if(!daily.last) return 1; const g=dayGap(daily.last,ymd(new Date())); return g<=0?0:g===1?daily.day%7+1:1; }
 function readNum(k){ try{ const v=+localStorage.getItem(k); if(v) return Math.max(v,memBest[k]||0); }catch(e){} return memBest[k]||0; }
 function writeMax(k,v){ if(!(v>readNum(k))) return; memBest[k]=v; try{ localStorage.setItem(k,String(v)); }catch(e){} }
 function getBestFor(g,m){ let v=readNum('ss-best-'+g+'-'+m); if(!v&&g==='endless') v=readNum('skyline-swing-best-'+m); return v; }
@@ -1280,7 +1375,7 @@ function physics(dt){
     const taut=d>=p.L-1, want=keys.u&&!keys.d?-1:keys.d&&!keys.u?1:0, safe=ropeSafeL(p,a);
     let nL=p.L, soft=false;
     if(want<0){ nL=p.L-CLIMB*dt; soft=true; }
-    else if(want>0) nL=Math.max(p.L,Math.min(p.L+DROP*dt,STREET-170-a.y,RANGE+40));
+    else if(want>0) nL=Math.max(p.L,Math.min(p.L+DROP*dt,STREET-R-60-a.y,RANGE+60));
     else if(taut) nL=p.L-reelBase*(p.y>STREET-140?4:1)*dt;
     if(nL>safe){ nL=Math.max(safe,Math.min(nL,p.L-ASSIST*dt)); soft=true; }
     nL=Math.max(MIN_L,nL);
@@ -2540,7 +2635,27 @@ function updateHud(force){
 }
 function renderMute(){ const b=$('muteBtn'); b.innerHTML=muted?ICON_MUTE:ICON_SOUND; b.setAttribute('aria-label',muted?'Unmute':'Mute'); }
 function toggleMute(){ muted=!muted; try{ localStorage.setItem('skyline-swing-muted',muted?'1':'0'); }catch(e){} renderMute(); }
-function menuBest(){ const b=getBest(); document.querySelectorAll('.menuBest').forEach(el=>el.textContent=`Press Space to play · ${MODE.name} gives ${MODE.pts}`+(b>0?` · Best ${b.toLocaleString()}`:'')); }
+function menuBest(){ const b=getBest(); document.querySelectorAll('.menuBest').forEach(el=>el.textContent=(touchMode?'':'Press Space to play · ')+`${MODE.name} gives ${MODE.pts}`+(b>0?` · Best ${b.toLocaleString()}`:'')); dailyDot(); }
+function dailyDot(){ const n=dailyNext()>0; $('dailyDot').hidden=!n; $('dailyBtn').classList.toggle('ready',n); $('dailyBtn').setAttribute('aria-label',n?'Daily reward ready to claim':'Daily reward'); }
+function untilTomorrow(){ const n=new Date(), m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1), min=Math.max(1,Math.ceil((m-n)/6e4)), h=Math.floor(min/60); return h?`${h}h ${min%60}m`:`${min}m`; }
+function renderDaily(popDay){
+  const n=dailyNext(), missed=n===1&&daily.day>0&&!!daily.last&&dayGap(daily.last,ymd(new Date()))>1;
+  const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>';
+  $('dstrip').innerHTML=DAILY.map((v,i)=>{ const d=i+1, got=n?d<n:d<=daily.day, now=d===n;
+    return `<div class="dday${got?' got':''}${now?' today':''}${d===7?' big':''}${d===popDay?' pop':''}" role="listitem" aria-label="Day ${d}: ${v} stars${got?', collected':now?', ready today':''}"><small>Day ${d}</small>${star}<b>${v}</b></div>`; }).join('');
+  $('dailySub').textContent=n?(missed?'You missed a day, so your streak started again. ':'')+`Day ${n}: ${DAILY[n-1]} stars are waiting for you!`:`You got today's stars. Come back tomorrow for Day ${daily.day%7+1}!`;
+  const c=$('dailyClaim'); c.hidden=!n; if(n) c.textContent=`Claim ${DAILY[n-1]} stars`;
+  $('dailyMsg').textContent=n?(n<7?'Come back every day. Day 7 gives 500 stars!':'Day 7 is the big one!'):`Next reward in ${untilTomorrow()}`;
+}
+function claimDaily(){
+  const n=dailyNext(); if(!n) return; const v=DAILY[n-1];
+  bank+=v; daily={last:ymd(new Date()),day:n}; try{ localStorage.setItem('ss-daily',JSON.stringify(daily)); }catch(e){}
+  saveShop(); updateBank(); sfx('perfect'); toast(`+${v} stars! You now have ${bank.toLocaleString()}`); renderDaily(n); dailyDot(); $('dailyBack').focus({preventScroll:true});
+}
+function openDaily(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen) return; dailyOpen=true; $('menu').classList.remove('show'); renderDaily(); $('dailyOv').classList.add('show'); clearInterval(dailyTick); dailyTick=setInterval(()=>{ if(dailyOpen) renderDaily(); },30000); }
+function closeDaily(){ if(!dailyOpen) return; dailyOpen=false; clearInterval(dailyTick); $('dailyOv').classList.remove('show'); show('menu'); menuBest(); updateBank(); }
+function openHow(){ if(state!=='menu'||shopOpen||codeOpen||dailyOpen) return; howOpen=true; $('menu').classList.remove('show'); $('howOv').classList.add('show'); $('howOv').querySelector('.card').scrollTop=0; $('howBack').focus({preventScroll:true}); }
+function closeHow(){ if(!howOpen) return; howOpen=false; $('howOv').classList.remove('show'); show('menu'); }
 function updateBank(){ document.querySelectorAll('.bankN').forEach(el=>el.textContent=bank.toLocaleString()); document.querySelectorAll('.treatN').forEach(el=>el.textContent=treatBank.toLocaleString()); }
 function codeSum(s){ let h=7; for(let i=0;i<s.length;i++) h=(Math.imul(h,31)+s.charCodeAt(i))|0; return (h>>>0).toString(36); }
 function makeCode(){
@@ -2620,7 +2735,7 @@ function buyItem(id,el){
 function press(kind){
   initAudio();
   if(kind==='touch'&&!touchMode){ touchMode=true; uiVis(); }
-  if(state==='menu'){ if(shopOpen||codeOpen) return; held=true; startGame(); return; }
+  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen) return; held=true; startGame(); return; }
   if(state==='over'){ if(performance.now()<overReady) return; held=true; startGame(); return; }
   if(state==='paused'){ resume(); return; }
   if(state!=='play') return;
@@ -2661,6 +2776,7 @@ addEventListener('keydown',e=>{
   if(state==='choose'){ const k={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code]; if(k!=null){ e.preventDefault(); pickChoice(k); } return; }
   if(shopOpen){ if(e.code==='Escape'){ closeShop(); } return; }
   if(codeOpen){ if(e.code==='Escape'){ e.preventDefault(); closeCode(); } return; }
+  if(howOpen||dailyOpen){ if(e.code==='Escape'){ e.preventDefault(); if(howOpen) closeHow(); else closeDaily(); } return; }
   if(GRAB.has(e.code)){ e.preventDefault(); if(!e.repeat) press('key'); return; }
   if(DASH.has(e.code)){ e.preventDefault(); if(!e.repeat){ initAudio(); dash(); } return; }
   if(SAVE.has(e.code)){ e.preventDefault(); if(!e.repeat) save(); return; }
@@ -2704,6 +2820,13 @@ $('pauseBtn').addEventListener('click',e=>{ togglePause(); e.currentTarget.blur(
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ pause(); bankRun(); } });
 addEventListener('pagehide',bankRun);
 $('codeBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openCode(); });
+$('howBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openHow(); });
+$('howBack').addEventListener('click',()=>closeHow());
+$('dailyBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openDaily(); });
+$('dailyClaim').addEventListener('click',()=>{ initAudio(); claimDaily(); });
+$('dailyBack').addEventListener('click',()=>closeDaily());
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&state==='menu') dailyDot(); });
+(function dailyOnStart(){ if(document.getElementById('splash')){ setTimeout(dailyOnStart,250); return; } if(dailyNext()>0) setTimeout(openDaily,400); })();
 $('codeBack').addEventListener('click',e=>{ e.currentTarget.blur(); closeCode(); });
 $('codeCopy').addEventListener('click',()=>{
   const t=$('codeOut');
