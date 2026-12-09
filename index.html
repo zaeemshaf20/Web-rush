@@ -248,17 +248,6 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
 </style>
 <div class="ov show" id="menu" role="dialog" aria-labelledby="mt">
   <div class="mscreen">
-    <div class="mtop">
-      <div class="mgroup">
-        <button class="pill gold" id="shopBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>Shop<span class="pn bankN">0</span></button>
-        <button class="pill candy" id="treatBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Treat Shop<span class="pn treatN">0</span></button>
-      </div>
-      <div class="mgroup">
-        <button class="pill daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Daily<i class="dot" id="dailyDot" hidden></i></button>
-        <button class="pill" id="howBtn" type="button" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="currentColor"/></svg><span class="pl">How to play</span></button>
-        <button class="pill" id="codeBtn" type="button" aria-label="Backup code"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.8" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12.1 12H21.5M18.2 12v3.6M21.5 12v3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="pl">Backup code</span></button>
-      </div>
-    </div>
     <div class="mmain">
       <div class="mleft">
         <h1 class="title lil" id="mt">Web Rush</h1>
@@ -283,6 +272,13 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
           <button class="mode-btn" type="button" role="radio" data-mode="easy" style="--c:#7dffb2">Easy<small><span>Slow</span> · <span>5 hearts</span></small></button>
           <button class="mode-btn" type="button" role="radio" data-mode="medium" style="--c:#ffd23f">Medium<small><span>Normal</span> · <span>3 hearts</span></small></button>
           <button class="mode-btn" type="button" role="radio" data-mode="hard" style="--c:#ff5c8a">Hard<small><span>Very fast</span> · <span>2 hearts</span></small></button>
+        </div>
+        <div class="mbtns">
+          <button class="mbtn gold" id="shopBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>Shop<span class="pn bankN">0</span></button>
+          <button class="mbtn candy" id="treatBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Treat Shop<span class="pn treatN">0</span></button>
+          <button class="mbtn tile daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Daily stars</span><i class="dot" id="dailyDot" hidden></i></button>
+          <button class="mbtn tile" id="howBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="currentColor"/></svg><span>How to play</span></button>
+          <button class="mbtn tile" id="codeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.8" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12.1 12H21.5M18.2 12v3.6M21.5 12v3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Backup code</span></button>
         </div>
       </div>
     </div>
@@ -459,18 +455,19 @@ body{position:fixed;inset:0}
 /* full-screen main menu */
 #menu{padding:0;background:linear-gradient(180deg,rgba(11,13,46,.5) 0%,rgba(11,13,46,.78) 50%,rgba(11,13,46,.93) 100%)}
 .mscreen{width:100%;height:100%;max-width:1200px;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
-.mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.mgroup{display:flex;gap:8px;align-items:center}
-.pill{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(14,16,52,.78);color:var(--ink);font:900 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.pill svg{width:19px;height:19px;flex:none}
-.pill:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.pill.gold{border-color:rgba(255,210,63,.5);color:var(--gold)}
-.pill.candy{border-color:rgba(255,143,198,.55);color:#ff9ad5}
-.pill .pn{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);font-size:14px}
-.pill .pl{display:none}
-.pill.daily.ready{border-color:rgba(47,243,224,.7);color:var(--teal);box-shadow:0 0 18px -4px var(--teal)}
-.pill .dot{position:absolute;top:3px;right:4px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #0b0d2e,0 0 10px var(--pink)}
-.pill .dot[hidden]{display:none}
+.mbtns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mbtn{position:relative;grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:900 16px/1.1 Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .12s}
+.mbtn:active{transform:translateY(2px)}
+.mbtn svg{width:21px;height:21px;flex:none}
+.mbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mbtn.gold{border-color:rgba(255,210,63,.6);background:rgba(255,210,63,.1);color:var(--gold)}
+.mbtn.candy{border-color:rgba(255,143,198,.6);background:rgba(255,92,138,.1);color:#ff9ad5}
+.mbtn .pn{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--ink);font-size:14px}
+.mbtn.tile{grid-column:span 2;flex-direction:column;gap:4px;min-height:58px;padding:7px 4px;font-size:13px}
+.mbtn.tile svg{width:22px;height:22px}
+.mbtn.daily.ready{border-color:var(--teal);background:rgba(47,243,224,.14);color:var(--teal);box-shadow:0 0 18px -4px var(--teal)}
+.mbtn .dot{position:absolute;top:5px;right:7px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #0b0d2e,0 0 10px var(--pink)}
+.mbtn .dot[hidden]{display:none}
 .mmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,60px);align-items:center;padding:14px 0 6px}
 .mleft{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 #menu .title{font-size:clamp(46px,7.5vw,88px)}
@@ -482,11 +479,14 @@ body{position:fixed;inset:0}
 #menu .modes{margin:0}
 #menu .gt-btn span{display:block}
 #menu .mode-btn{min-height:60px}
-@media (min-width:1000px){.pill .pl{display:inline}}
-@media (max-width:720px) and (orientation:portrait){.mmain{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding-top:28px}.mtop{justify-content:center}}
+@media (max-width:720px) and (orientation:portrait){.mmain{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding-top:28px}}
 @media (max-height:500px){
   .mscreen{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-  .pill{min-height:40px;padding:6px 12px;font-size:14px}
+  .mbtns{margin-top:10px;padding-top:10px;gap:6px}
+  .mbtn{min-height:42px;font-size:14px;padding:6px 8px}
+  .mbtn .pn{font-size:13px;padding:3px 7px}
+  .mbtn.tile{min-height:50px;font-size:12px;padding:5px 3px}
+  .mbtn svg{width:18px;height:18px}
   .mmain{padding:8px 0 2px;gap:22px}
   #menu .title{font-size:clamp(40px,7vw,56px)}
   .mtag{margin:0 0 10px;font-size:14px}
@@ -499,6 +499,15 @@ body{position:fixed;inset:0}
   #menu .gt-btn b{font-size:19px}
   #menu .gt-btn span{font-size:12px;line-height:1.3;margin-top:3px}
   #menu .mode-btn{min-height:48px;font-size:16px}
+}
+@media (max-height:400px){
+  .mscreen{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .mmain{padding:4px 0 0}
+  .mright{padding:10px 12px}
+  #menu .gt-btn span{font-size:11.5px;line-height:1.25}
+  .mbtns{margin-top:8px;padding-top:8px}
+  .mbtn{min-height:40px}
+  .mbtn.tile{min-height:46px;gap:2px}
 }
 /* how to play + daily reward */
 .how-card{width:min(620px,100%)}
