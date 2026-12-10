@@ -220,17 +220,7 @@ setTimeout(hide,MAX+800);
 .title{font-size:clamp(36px,8.5vw,50px);line-height:1.05;letter-spacing:.5px;color:var(--gold);text-shadow:0 4px 0 #b9460a,0 10px 30px rgba(255,122,26,.35);text-wrap:balance}
 .sub{color:var(--muted);margin:8px auto 12px;max-width:40ch;font-size:15px}
 .mlabel{font-size:13px;font-weight:900;color:var(--muted);text-align:left;margin:0 0 6px}
-.gtypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 12px}
-.gt-btn{text-align:left;padding:12px 12px 11px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;transition:transform .12s}
-.gt-btn b{display:block;font:400 23px/1.1 "Lilita One",Nunito,system-ui,sans-serif}
-.gt-btn span{display:block;margin-top:5px;font-size:13px;line-height:1.35;color:var(--muted)}
-.gt-btn[aria-checked="true"]{border-color:var(--c);background:rgba(255,255,255,.11);box-shadow:0 0 24px -6px var(--c);transform:translateY(-2px)}
-.gt-btn[aria-checked="true"] b{color:var(--c)}
 .gt-btn:focus-visible,.mode-btn:focus-visible,.tab:focus-visible,.item:focus-visible,.pick-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.mode-btn{min-height:54px;padding:7px 4px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:400 19px/1.1 "Lilita One",Nunito,system-ui,sans-serif;transition:transform .12s}
-.mode-btn small{display:block;margin-top:3px;font:800 13px/1.2 Nunito,system-ui,sans-serif;color:var(--muted)}
-.mode-btn[aria-checked="true"]{border-color:var(--c);background:rgba(255,255,255,.12);color:var(--c);box-shadow:0 0 22px -4px var(--c);transform:translateY(-2px)}
 .row2{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .cta,.claim{font-size:21px;line-height:1;min-height:48px;padding:13px 32px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff9b45,#ff7a1a);color:#2a0f00;box-shadow:0 5px 0 #a8460a,0 12px 26px rgba(255,122,26,.35);cursor:pointer;animation:bob 1.5s ease-in-out infinite}
 .cta:focus-visible,.claim:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -253,46 +243,60 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
 .res span{font-size:13px;color:var(--muted)}
 .best{font-weight:900;color:var(--gold);min-height:22px}
 .banked{font-weight:800;color:#ffe9a3;font-size:14px;margin:4px 0 12px}
-@media (max-height:660px){.card{padding:12px 16px}.sub{display:none}.title{font-size:32px}.gtypes{margin:8px 0}.gt-btn span{font-size:13px;line-height:1.25}.big{font-size:40px;margin-top:4px}.res{margin:8px 0}.modes{margin-bottom:10px}.mode-btn{min-height:48px;font-size:17px}}
+@media (max-height:660px){.card{padding:12px 16px}.sub{display:none}.title{font-size:32px}.big{font-size:40px;margin-top:4px}.res{margin:8px 0}}
 </style>
 <div class="ov show" id="menu" role="dialog" aria-labelledby="mt">
-  <div class="mscreen">
-    <div class="mmain">
-      <div class="mleft">
+  <canvas id="mHero" aria-hidden="true"></canvas>
+  <div class="hm">
+    <div class="hm-top">
+      <div class="hm-id">
         <h1 class="title lil" id="mt">Web Rush</h1>
         <p class="mtag">Swing, dash and save the city!</p>
-        <div class="mplay"><button class="cta lil" type="button">Play</button>
-        <div class="mpages"><button class="wpage-btn" id="worldsBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Worlds<span class="pn" id="worldsN">1/9</span></button><button class="wpage-btn boss" id="bossesBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.2c.2 3.4 1.6 5.2 3.9 6M19.8 3.2c-.2 3.4-1.6 5.2-3.9 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="14" r="7.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.3 12.2l2.6 1.3M15.7 12.2l-2.6 1.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8.8 17.2h6.4l-1 1.6-1.1-1.1-1.1 1.1-1.1-1.1-1.1 1.1z" fill="currentColor"/></svg>Bosses<span class="pn" id="bossesN">0/55</span></button></div></div>
         <p class="hint menuBest"></p>
-        <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
-        <div class="install" id="installBox" hidden>
+      </div>
+      <div class="hm-cur">
+        <button class="hm-pill gold" id="shopBtn" type="button" title="Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg><span class="hm-vh">Shop: </span><b class="bankN">0</b><i class="hm-plus" aria-hidden="true">+</i></button>
+        <button class="hm-pill candy" id="treatBtn" type="button" title="Treat Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="hm-vh">Treat Shop: </span><b class="treatN">0</b><i class="hm-plus" aria-hidden="true">+</i></button>
+      </div>
+      <div class="hm-sys">
+        <button class="hm-sq" id="howBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="currentColor"/></svg><span>Help</span></button>
+        <button class="hm-sq" id="codeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.8" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12.1 12H21.5M18.2 12v3.6M21.5 12v3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Backup</span></button>
+        <button class="hm-sq" id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Settings</span></button>
+      </div>
+    </div>
+    <div class="hm-left">
+      <button class="hm-tile daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Daily</span><i class="dot" id="dailyDot" hidden></i></button>
+      <button class="hm-tile quest" id="questBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.8" width="16" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.6 8.2l1.5 1.5 2.6-2.8M7.6 14.2l1.5 1.5 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8.6h3M14 14.6h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Quests</span><i class="dot" id="questDot" hidden></i></button>
+    </div>
+    <div class="hm-mid">
+      <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
+      <div class="install" id="installBox" hidden>
           <button class="sec-btn" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button>
           <button class="sec-btn" id="appBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 7.5v6m0 0l-2.6-2.6M12 13.5l2.6-2.6M8 21h8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="appBtnL">Install as app</span></button>
           <p class="hint ios-hint" id="iosHint" hidden>To install: Tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> → Add to Home Screen</p>
         </div>
-      </div>
-      <div class="mright">
-        <p class="mlabel">Game mode</p>
-        <div class="gtypes" role="radiogroup" aria-label="Game mode">
-          <button class="gt-btn" type="button" role="radio" data-gt="endless" style="--c:#2ff3e0"><b>Endless</b><span>Swing as far as you can. A new area every 800 m and 9 worlds to beat.</span><i class="gs">Swing as far as you can</i></button>
-          <button class="gt-btn" type="button" role="radio" data-gt="boss" style="--c:#ff5c8a"><b>Boss Rush</b><span>Beat a giant robot boss every 800 m to reach the next area.</span><i class="gs">Beat a boss every 800 m</i></button>
-        </div>
-        <p class="mlabel">Difficulty</p>
+    </div>
+    <div class="hm-right">
+      <button class="hm-side" id="worldsBtn" type="button"><span class="pn" id="worldsN">1/9</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><b>Worlds</b></button>
+      <button class="hm-side boss" id="bossesBtn" type="button"><span class="pn" id="bossesN">0/55</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.2c.2 3.4 1.6 5.2 3.9 6M19.8 3.2c-.2 3.4-1.6 5.2-3.9 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="14" r="7.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.3 12.2l2.6 1.3M15.7 12.2l-2.6 1.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8.8 17.2h6.4l-1 1.6-1.1-1.1-1.1 1.1-1.1-1.1-1.1 1.1z" fill="currentColor"/></svg><b>Bosses</b></button>
+    </div>
+    <div class="hm-bot">
+      <div class="hm-panel hm-diff">
+        <p class="hm-cap">Difficulty</p>
         <div class="modes" role="radiogroup" aria-label="Difficulty">
           <button class="mode-btn" type="button" role="radio" data-mode="easy" style="--c:#7dffb2">Easy<small><span>Slow</span> · <span>5 hearts</span></small></button>
           <button class="mode-btn" type="button" role="radio" data-mode="medium" style="--c:#ffd23f">Medium<small><span>Normal</span> · <span>3 hearts</span></small></button>
           <button class="mode-btn" type="button" role="radio" data-mode="hard" style="--c:#ff5c8a">Hard<small><span>Very fast</span> · <span>2 hearts</span></small></button>
         </div>
-        <div class="mbtns">
-          <button class="mbtn gold" id="shopBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg>Shop<span class="pn bankN">0</span></button>
-          <button class="mbtn candy" id="treatBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Treat Shop<span class="pn treatN">0</span></button>
-          <button class="mbtn tile daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Daily</span><i class="dot" id="dailyDot" hidden></i></button>
-          <button class="mbtn tile quest" id="questBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.8" width="16" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.6 8.2l1.5 1.5 2.6-2.8M7.6 14.2l1.5 1.5 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8.6h3M14 14.6h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Quests</span><i class="dot" id="questDot" hidden></i></button>
-          <button class="mbtn tile" id="howBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.35" fill="currentColor"/></svg><span>Help</span></button>
-          <button class="mbtn tile" id="codeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.8" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12.1 12H21.5M18.2 12v3.6M21.5 12v3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Backup</span></button>
-          <button class="mbtn tile" id="setBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Settings</span></button>
+      </div>
+      <div class="hm-panel hm-gt">
+        <p class="hm-cap">Game mode</p>
+        <div class="gtypes" role="radiogroup" aria-label="Game mode">
+          <button class="gt-btn" type="button" role="radio" data-gt="endless" style="--c:#2ff3e0"><b>Endless</b><span>Swing as far as you can. A new area every 800 m and 9 worlds to beat.</span><i class="gs">Swing as far as you can</i></button>
+          <button class="gt-btn" type="button" role="radio" data-gt="boss" style="--c:#ff5c8a"><b>Boss Rush</b><span>Beat a giant robot boss every 800 m to reach the next area.</span><i class="gs">Beat a boss every 800 m</i></button>
         </div>
       </div>
+      <button class="cta lil hm-play" type="button">Play</button>
     </div>
   </div>
 </div>
@@ -647,36 +651,108 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 160px);max
 
 <style>
 body{position:fixed;inset:0}
-/* full-screen main menu */
-#menu{padding:0;background:linear-gradient(180deg,rgba(11,13,46,.5) 0%,rgba(11,13,46,.78) 50%,rgba(11,13,46,.93) 100%)}
-.mscreen{width:100%;height:100%;max-width:1200px;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
-.mbtns{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.mbtn{position:relative;grid-column:span 5;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:900 16px/1.1 Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .12s}
-.mbtn:active{transform:translateY(2px)}
-.mbtn svg{width:21px;height:21px;flex:none}
-.mbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.mbtn.gold{border-color:rgba(255,210,63,.6);background:rgba(255,210,63,.1);color:var(--gold)}
-.mbtn.candy{border-color:rgba(255,143,198,.6);background:rgba(255,92,138,.1);color:#ff9ad5}
-.mbtn .pn{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--ink);font-size:14px}
-.mbtn.tile{grid-column:span 2;flex-direction:column;gap:4px;min-height:58px;padding:7px 3px;font-size:13px}
-.mbtn.tile span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:380px){.mbtn.tile{font-size:11.5px}}
-.mbtn.tile svg{width:22px;height:22px}
-.mbtn.quest.ready{border-color:#ffd23f;background:rgba(255,210,63,.13);color:#ffd23f;box-shadow:0 0 18px -4px #ffd23f}
-.mbtn.daily.ready{border-color:var(--teal);background:rgba(47,243,224,.14);color:var(--teal);box-shadow:0 0 18px -4px var(--teal)}
-.mbtn .dot{position:absolute;top:5px;right:7px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #0b0d2e,0 0 10px var(--pink)}
-.mbtn .dot[hidden]{display:none}
-.mmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,60px);align-items:center;padding:14px 0 6px}
-.mleft{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.mplay{display:flex;flex-direction:column;align-items:center;gap:12px}
-.wpage-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px 8px 14px;border-radius:14px;border:2px solid rgba(76,201,240,.65);background:rgba(76,201,240,.12);color:#8fe3ff;font:900 17px/1 Nunito,system-ui,sans-serif;cursor:pointer;transition:transform .08s}
-.wpage-btn svg{width:22px;height:22px;flex:none}
-.wpage-btn .pn{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--ink);font-size:14px}
-.wpage-btn:active{transform:translateY(2px)}
-.mpages{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.wpage-btn.boss{border-color:rgba(255,92,138,.75);background:rgba(255,92,138,.14);color:#ff9cbb}
-.wpage-btn.boss:focus-visible{outline-color:#ff5c8a}
-.wpage-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* home screen: game-lobby layout. Title card top left, stars and treats top middle,
+   help/backup/settings top right, daily and quests down the left, worlds and bosses
+   down the right, difficulty + game mode + a big Play button along the bottom,
+   and your hero swinging in the middle behind it all (drawn on #mHero) */
+#menu{padding:0;background:linear-gradient(180deg,rgba(11,13,46,.6) 0%,rgba(11,13,46,.22) 26%,rgba(11,13,46,.18) 58%,rgba(11,13,46,.84) 100%)}
+#mHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hm{--t:clamp(48px,15vmin,84px);--sq:clamp(42px,11.5vmin,62px);--pnl:linear-gradient(180deg,rgba(40,46,128,.94),rgba(22,25,80,.94));--edge:2px solid rgba(255,255,255,.17);--lift:0 4px 0 rgba(4,5,24,.6),0 10px 22px rgba(0,0,0,.25);
+  position:relative;z-index:1;width:100%;height:100%;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "left mid right" "bot bot bot";gap:clamp(8px,2.2vmin,18px) clamp(10px,2vw,24px);padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
+.hm button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* top bar */
+.hm-top{grid-area:top;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"id cur sys";align-items:start;gap:10px}
+.hm-id{grid-area:id;justify-self:start;display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:100%;padding:clamp(6px,1.4vmin,10px) clamp(14px,2.4vmin,20px) clamp(7px,1.5vmin,11px);border-radius:16px;background:var(--pnl);border:var(--edge);box-shadow:var(--lift)}
+#menu .title{font-size:clamp(28px,6vmin,46px);line-height:1;white-space:nowrap;letter-spacing:.5px;text-shadow:0 3px 0 #b9460a,0 8px 20px rgba(255,122,26,.3)}
+.mtag{margin:3px 0 0;color:var(--muted);font-weight:800;font-size:clamp(12px,2vmin,15px);line-height:1.25}
+#menu .menuBest{margin:3px 0 0;color:#ffe9a3;font-weight:800;font-size:clamp(11px,1.8vmin,13px);line-height:1.25}
+.hm-cur{grid-area:cur;justify-self:center;display:flex;gap:clamp(14px,2.4vw,26px);padding:4px 0 0 12px}
+.hm-pill{position:relative;display:flex;align-items:center;gap:6px;height:clamp(34px,8.6vmin,46px);min-width:clamp(92px,17vmin,140px);padding:0 14px 0 0;border-radius:12px;border:2px solid rgba(0,0,0,.55);background:rgba(8,10,34,.82);color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 3px 0 rgba(4,5,24,.5);transition:transform .1s}
+.hm-pill svg{flex:none;width:clamp(30px,7.6vmin,42px);height:clamp(30px,7.6vmin,42px);margin-left:-14px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+.hm-pill b{font:400 clamp(17px,4.4vmin,26px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.3px;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.hm-plus{position:absolute;left:-12px;bottom:-8px;width:20px;height:20px;border-radius:7px;background:#3fd15a;border:2px solid #0d3a18;color:#fff;font:900 17px/15px Nunito,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.hm-pill:active{transform:translateY(2px)}
+.hm-sys{grid-area:sys;justify-self:end;display:flex;gap:clamp(6px,1.2vw,10px)}
+.hm-sq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:var(--sq);height:var(--sq);padding:4px 7px;border-radius:14px;background:var(--pnl);border:var(--edge);box-shadow:var(--lift);color:var(--ink);transition:transform .1s}
+.hm-sq svg{width:calc(var(--sq)*.44);height:calc(var(--sq)*.44);flex:none}
+.hm-sq span{white-space:nowrap;font:400 clamp(9.5px,2vmin,12px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.hm-sq:active,.hm-tile:active,.hm-side:active{transform:translateY(2px)}
+/* side columns */
+.hm-left,.hm-right{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3.4vmin,22px)}
+.hm-left{grid-area:left;align-items:flex-start}
+.hm-right{grid-area:right;align-items:flex-end}
+.hm-tile,.hm-side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--t);border-radius:16px;background:var(--pnl);border:var(--edge);box-shadow:var(--lift);color:var(--ink);transition:transform .1s}
+.hm-tile{width:var(--t);padding:4px 2px}
+.hm-tile svg{width:46%;height:46%;flex:none}
+.hm-tile span,.hm-side b{font:400 clamp(12px,2.9vmin,17px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.hm-tile.daily svg{color:var(--teal)}
+.hm-tile.quest svg{color:var(--gold)}
+.hm-tile.daily.ready{border-color:var(--teal);box-shadow:var(--lift),0 0 22px -4px var(--teal)}
+.hm-tile.quest.ready{border-color:var(--gold);box-shadow:var(--lift),0 0 22px -4px var(--gold)}
+.hm-tile .dot{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:8px;background:#ff3c5a;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 12px rgba(255,60,90,.7)}
+.hm-tile .dot::after{content:"!";display:block;color:#fff;font:900 15px/18px Nunito,system-ui,sans-serif;text-align:center}
+.hm-tile .dot[hidden]{display:none}
+.hm-side{width:calc(var(--t)*1.7);padding:5px 8px 7px}
+.hm-side svg{width:42%;height:42%;flex:none;color:#8fe3ff}
+.hm-side.boss svg{color:#ff9cbb}
+.hm-side .pn{position:absolute;top:-9px;left:-9px;min-width:24px;padding:4px 7px 3px;border-radius:8px;background:#ff3c5a;border:2px solid #fff;color:#fff;font:400 13px/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.hm-side:not(.boss) .pn{background:#1f7fd6}
+/* middle: the swinging hero is drawn behind this space; only rare notes sit here */
+.hm-mid{grid-area:mid;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-height:0;text-align:center}
+.hm-mid .hint{margin:0;max-width:46ch;padding:6px 12px;border-radius:12px;background:rgba(11,13,46,.82);font-size:12.5px;line-height:1.35}
+.hm-mid .install{margin:0}
+/* bottom bar */
+.hm-bot{grid-area:bot;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(8px,1.6vw,18px);align-items:stretch}
+.hm-panel{display:flex;flex-direction:column;gap:5px;min-width:0;padding:6px 8px 8px;border-radius:16px;background:var(--pnl);border:var(--edge);box-shadow:var(--lift)}
+.hm-gt{background:linear-gradient(180deg,rgba(43,99,217,.96),rgba(27,58,153,.96));border-color:rgba(143,227,255,.5)}
+.hm-cap{padding-left:4px;text-align:left;color:#ffe9a3;font:400 clamp(11.5px,2.6vmin,15px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#menu .modes,#menu .gtypes{flex:1;display:grid;gap:6px}
+#menu .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#menu .gtypes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode-btn,.gt-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:clamp(36px,9.6vmin,56px);padding:4px 3px;border-radius:11px;border:2px solid rgba(0,0,0,.4);background:rgba(8,10,34,.55);color:var(--ink);font:400 clamp(15px,3.8vmin,21px)/1 "Lilita One",Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .1s}
+.gt-btn b{font:inherit;white-space:nowrap}
+.gt-btn span{display:none}
+.mode-btn small,.gt-btn .gs{display:block;max-width:100%;font:800 clamp(10px,2.2vmin,12px)/1.15 Nunito,system-ui,sans-serif;font-style:normal;color:var(--muted)}
+.mode-btn[aria-checked="true"],.gt-btn[aria-checked="true"]{background:var(--c);border-color:rgba(255,255,255,.75);color:#14163f;box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 20px -4px var(--c);transform:translateY(-1px)}
+.mode-btn[aria-checked="true"] small,.gt-btn[aria-checked="true"] .gs{color:rgba(20,22,63,.78)}
+.mode-btn:active,.gt-btn:active{transform:translateY(2px)}
+#menu .hm-play{display:flex;align-items:center;justify-content:center;min-height:0;height:100%;padding:0 12px;border-radius:18px;border:3px solid #3a2200;background:linear-gradient(180deg,#fff27a 0%,#ffd23f 46%,#ffb020 100%);color:#2a1600;font-size:clamp(32px,9vmin,60px);letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 2px 0 rgba(255,255,255,.45);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(185,110,0,.4),0 6px 0 #6b3f00,0 14px 30px rgba(255,180,40,.35)}
+#menu .hm-play:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(185,110,0,.4),0 3px 0 #6b3f00}
+/* short screens */
+@media (max-height:430px){.mtag{display:none}.mode-btn small{font-size:0}.mode-btn small span:first-child{display:none}.mode-btn small span:last-child{font-size:clamp(10px,2.2vmin,12px)}}
+@media (max-height:430px) and (max-width:760px){.gt-btn .gs{display:none}}
+@media (max-height:340px){.hm-tile .dot{width:19px;height:19px;top:-6px;right:-6px}.hm-tile .dot::after{font-size:13px;line-height:15px}}
+/* narrow landscape phones: icon-only top-right buttons (labels stay for screen readers) */
+@media (orientation:landscape) and (max-width:700px){.hm-bot{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr)}}
+@media (orientation:landscape) and (max-width:640px){.hm-sq{padding:4px}.hm-sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hm-sq svg{width:calc(var(--sq)*.5);height:calc(var(--sq)*.5)}.hm-pill{min-width:84px}.hm-cur{gap:16px}}
+/* phones held upright: tiles move into one row under the hero, panels stack */
+@media (orientation:portrait){
+  .hm{--t:clamp(50px,14.5vw,72px);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "mid mid" "left right" "bot bot"}
+  .hm{--sq:clamp(42px,12vw,54px)}
+  .hm-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id sys" "cur cur";row-gap:14px}
+  .hm-id{justify-self:stretch}
+  #menu .title{font-size:clamp(26px,8.4vw,40px)}
+  .hm-sys{align-self:stretch;align-items:center}
+  .hm-cur{gap:30px}
+  .hm-pill{min-width:clamp(96px,30vw,140px)}
+  .hm-left,.hm-right{flex-direction:row;align-items:flex-end;gap:10px}
+  .hm-left{justify-content:flex-start}
+  .hm-right{justify-content:flex-end}
+  .hm-side{width:calc(var(--t)*1.55)}
+  .hm-bot{grid-template-columns:minmax(0,1fr);gap:10px}
+  #menu .hm-play{height:auto;min-height:clamp(60px,9vh,84px)}
+}
+@media (orientation:portrait) and (max-width:370px){.hm{--sq:40px}.hm-sys{gap:6px}.hm-sq{padding:4px}.hm-sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hm-sq svg{width:20px;height:20px}#menu .title{font-size:27px}}
+/* short upright phones: keep room for the hero */
+@media (orientation:portrait) and (max-height:700px){
+  .mtag{display:none}
+  .mode-btn small,.gt-btn .gs{display:none}
+  .mode-btn,.gt-btn{min-height:38px}
+  .hm-bot{gap:8px}
+  #menu .hm-play{min-height:56px;font-size:clamp(30px,10vw,44px)}
+}
 .wl-card{width:min(660px,100%);display:flex;flex-direction:column;overflow:hidden}
 .wl-card .sub{margin-bottom:10px}
 .wtabs{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}
@@ -729,50 +805,8 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .wrow.locked h3{opacity:.8}
 .wrow .wnote{grid-column:1/-1;font:800 12.5px/1.2 Nunito,system-ui,sans-serif;color:#ffd23f}
 .wrow.here{border-color:var(--c)}
-@media (max-height:500px){.wl-card{padding:10px 14px 8px}.wl-card .title{font-size:24px;margin:0}.wl-card .sub{margin:2px auto 6px;font-size:13px}.wlist{gap:6px;margin-bottom:6px}.wrow{padding:6px 10px 6px 15px;gap:4px 8px}.wrow h3{font-size:17px}.wrow h3 small{font-size:13.5px}.wrow .wgo{min-height:32px;padding:5px 14px}.wl-card .sec-btn{min-height:38px;padding:8px 16px}.mplay{gap:8px}.wpage-btn{min-height:40px;font-size:15px}}
-@media (max-width:720px) and (orientation:portrait){.mplay{gap:10px}.mpages{flex-wrap:nowrap;width:100%;max-width:420px}.mpages .wpage-btn{flex:1 1 0;min-width:0;border-radius:18px;padding:8px 10px}}
-@media (max-width:360px) and (orientation:portrait){.mplay .wpage-btn .pn{display:none}}
+@media (max-height:500px){.wl-card{padding:10px 14px 8px}.wl-card .title{font-size:24px;margin:0}.wl-card .sub{margin:2px auto 6px;font-size:13px}.wlist{gap:6px;margin-bottom:6px}.wrow{padding:6px 10px 6px 15px;gap:4px 8px}.wrow h3{font-size:17px}.wrow h3 small{font-size:13.5px}.wrow .wgo{min-height:32px;padding:5px 14px}.wl-card .sec-btn{min-height:38px;padding:8px 16px}}
 @media (max-width:420px){.wrow{padding:8px 9px 8px 14px}.wrow h3{font-size:17px}.wrow h3 small{display:block;margin:2px 0 0;font-size:14px}.wrow .wa span{font-size:11.5px;padding:2px 7px 2px 6px}.wrow .wb{font-size:11.5px}}
-#menu .title{font-size:clamp(46px,7.5vw,88px)}
-.mtag{color:var(--muted);font-weight:800;font-size:clamp(14px,1.6vw,19px);margin:2px 0 14px}
-#menu .cta{font-size:clamp(24px,2.6vw,32px);min-height:60px;padding:16px clamp(48px,6vw,80px);border-radius:18px}
-#menu .menuBest{margin-top:14px}
-.mright{display:flex;flex-direction:column;background:rgba(14,16,52,.6);border:1px solid var(--line);border-radius:22px;padding:18px}
-#menu .gtypes{margin:0 0 16px}
-#menu .modes{margin:0}
-#menu .gt-btn span{display:block}
-#menu .mode-btn{min-height:60px}
-@media (max-width:720px) and (orientation:portrait){.mmain{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding-top:28px}}
-@media (max-height:500px){
-  .mscreen{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-  .mbtns{margin-top:10px;padding-top:10px;gap:6px}
-  .mbtn{min-height:42px;font-size:14px;padding:6px 8px}
-  .mbtn .pn{font-size:13px;padding:3px 7px}
-  .mbtn.tile{min-height:50px;font-size:12px;padding:5px 3px}
-  .mbtn svg{width:18px;height:18px}
-  .mmain{padding:8px 0 2px;gap:22px}
-  #menu .title{font-size:clamp(40px,7vw,56px)}
-  .mtag{margin:0 0 10px;font-size:14px}
-  #menu .cta{min-height:52px;padding:12px 52px;font-size:24px}
-  #menu .menuBest{margin-top:10px;font-size:12px}
-  .mright{padding:12px 14px;border-radius:18px}
-  #menu .mlabel{margin-bottom:5px}
-  #menu .gtypes{gap:8px;margin-bottom:10px}
-  #menu .gt-btn{padding:8px 11px}
-  #menu .gt-btn b{font-size:19px}
-  #menu .gt-btn span{font-size:12px;line-height:1.3;margin-top:3px}
-  #menu .mode-btn{min-height:48px;font-size:16px}
-}
-@media (max-height:400px){
-  .mscreen{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
-  .mmain{padding:4px 0 0}
-  .mright{padding:10px 12px}
-  #menu .gt-btn span{font-size:11.5px;line-height:1.25}
-  .mbtns{margin-top:8px;padding-top:8px}
-  .mbtn{min-height:40px}
-  .mbtn.tile{min-height:46px;gap:2px}
-}
-#menu .gt-btn .gs{display:none}
 @media (max-height:600px){
   #over .card{padding:12px 16px 10px}
   #over .title{font-size:30px}
@@ -826,69 +860,6 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   .quest-card .row2{margin-top:4px}
   .quest-card .sec-btn{min-height:34px;padding:6px 16px}
 }
-/* short landscape phones: everything on one screen, no scrolling */
-@media (max-height:370px) and (orientation:landscape){
-  #menu .mlabel{display:none}
-  #menu .gtypes{margin-bottom:8px}
-  .mbtns{margin-top:7px;padding-top:7px}
-}
-@media (max-height:330px) and (orientation:landscape){
-  #menu .gt-btn{padding:6px 10px}
-  #menu .gt-btn b{font-size:17px}
-  #menu .gt-btn span{display:none}
-  #menu .gt-btn .gs{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.25}
-  .mbtn.tile{font-size:11px}
-  #menu .mode-btn{min-height:40px;font-size:15px}
-  .mbtn{min-height:36px}
-  .mbtn.tile{min-height:42px;padding:4px 2px}
-  .mbtn.tile svg{width:16px;height:16px}
-  #menu .title{font-size:40px}
-  #menu .cta{min-height:46px;padding:10px 44px;font-size:22px}
-}
-/* phones held upright: fit the menu on one screen */
-@media (orientation:portrait) and (max-width:720px) and (max-height:780px){
-  .mmain{padding-top:4px;gap:12px}
-  #menu .title{font-size:clamp(40px,13vw,58px)}
-  .mtag{margin:0 0 8px;font-size:14px}
-  #menu .cta{min-height:52px;padding:12px 52px;font-size:24px}
-  #menu .menuBest{margin-top:6px}
-  .install{margin-top:0}
-  .mright{padding:12px;border-radius:18px}
-  #menu .mlabel{margin-bottom:5px}
-  #menu .gtypes{gap:8px;margin-bottom:10px}
-  #menu .gt-btn{padding:8px 11px}
-  #menu .gt-btn b{font-size:19px}
-  #menu .gt-btn span{font-size:12px;line-height:1.3;margin-top:3px}
-  #menu .mode-btn{min-height:48px;font-size:16px}
-  .mbtns{margin-top:10px;padding-top:10px;gap:6px}
-  .mbtn{min-height:44px;font-size:15px;padding:6px 8px}
-  .mbtn.tile{min-height:52px;font-size:12px;padding:5px 2px}
-  .mbtn svg{width:19px;height:19px}
-  .mplay{gap:8px}
-  .mpages .wpage-btn{min-height:42px;font-size:16px}
-  #menu .ios-hint{margin-top:2px}
-  .mbtns{margin-top:8px;padding-top:8px}
-  #menu .gtypes{margin-bottom:8px}
-}
-@media (orientation:portrait) and (max-width:720px) and (max-height:640px){
-  #menu .mlabel{display:none}
-  #menu .title{font-size:clamp(36px,11vw,46px)}
-  .mtag{display:none}
-  #menu .cta{min-height:48px;padding:10px 48px;font-size:22px}
-  #menu .gt-btn span{display:none}
-  #menu .gt-btn .gs{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.25}
-  #menu .mode-btn{min-height:44px;font-size:15px}
-  .mbtn{min-height:40px}
-  .mbtn.tile{min-height:46px}
-}
-@media (max-width:400px){.mbtn.tile{font-size:11.5px;padding-left:1px;padding-right:1px;letter-spacing:-.1px}}
-@media (max-width:359px){
-  .mbtn.gold>svg,.mbtn.candy>svg{display:none}
-  .mbtn{font-size:13px;gap:5px;padding:6px 5px}
-  .mbtn .pn{font-size:12px;padding:3px 6px}
-  .mbtn.tile{font-size:10.5px;padding:4px 1px}
-}
-@media (max-width:339px){.mbtn.tile{font-size:9.5px}}
 /* world picker */
 .world-card{width:min(760px,100%)}
 .world-card .sub{margin:2px auto 10px}
@@ -1003,12 +974,6 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   body .toast,body.touch .toast{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);max-width:calc(100vw - 420px);font-size:13px;padding:7px 12px}
   .card{width:min(720px,100%);padding:10px 16px}
   .title{font-size:28px}
-  .gtypes{margin:6px 0 8px}
-  .gt-btn{padding:8px 12px}
-  .gt-btn b{font-size:20px}
-  .gt-btn span{display:none}
-  .modes{margin-bottom:8px}
-  .mode-btn{min-height:44px;font-size:16px}
   .cta{min-height:44px;padding:10px 26px;font-size:19px}
   .hint{margin-top:6px}
   #preview{height:90px;margin:6px 0}
@@ -5107,8 +5072,8 @@ function draw(){
     else if(s.col==='bubble'){ ctx.fillStyle='rgba(255,92,170,.35)'; circle(s.x,s.y,8); ctx.strokeStyle='#ffd0ea'; ctx.lineWidth=2.4; ring(s.x,s.y,8); ctx.fillStyle='#fff'; circle(s.x-3,s.y-3,2); }
     else { circle(s.x,s.y,s.big?8:4.5); if(s.col==='bomb'){ ctx.fillStyle='#ffd23f'; circle(s.x+4,s.y-6,2.5); } else if(s.col==='lava'){ ctx.fillStyle='#ff7a1a'; circle(s.x-2,s.y-2,3.5); } }
   }
-  drawPlayer(OC);
-  if(sk&&skDef()){ const bob=sk.tgt?0:Math.sin(time*4)*2.5; if(sk.tgt) glow(GL.white,sk.x,sk.y,16,.35); drawSidekick(outfit.sidekick,sk.x,sk.y+bob,sk.face,time); }
+  if(state!=='menu') drawPlayer(OC);
+  if(sk&&skDef()&&state!=='menu'){ const bob=sk.tgt?0:Math.sin(time*4)*2.5; if(sk.tgt) glow(GL.white,sk.x,sk.y,16,.35); drawSidekick(outfit.sidekick,sk.x,sk.y+bob,sk.face,time); }
   for(const q of parts){ ctx.globalAlpha=Math.min(1,q.life*2); ctx.fillStyle=q.c; ctx.fillRect(q.x-q.s/2,q.y-q.s/2,q.s,q.s); }
   ctx.globalAlpha=1;
   for(const r of fxRings){ ctx.globalAlpha=Math.max(0,r.life/r.max); ctx.strokeStyle=r.c; ctx.lineWidth=r.w; ring(r.x,r.y,r.r); }
@@ -5146,7 +5111,12 @@ function drawPreview(){
     ctx.font='900 11px Nunito, system-ui, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,.75)'; ctx.fillText(findItem('trick',id).name,px,12);
     ctx=mainCtx; return;
   }
-  const hx=112, hy=30, a=Math.sin(time*1.6)*.55, Lr=48, px=hx-Math.sin(a)*Lr, py=hy+Math.cos(a)*Lr, t=clamp(Math.atan2(hx-px,-(hy-py)),-1.3,1.3);
+  swingHero(112,30,Math.sin(time*1.6)*.55,o);
+  ctx=mainCtx;
+}
+// your hero hanging from a hook and swinging (shop preview and home screen); hook at hx,hy, a = swing angle
+function swingHero(hx,hy,a,o){
+  const Lr=48, px=hx-Math.sin(a)*Lr, py=hy+Math.cos(a)*Lr, t=clamp(Math.atan2(hx-px,-(hy-py)),-1.3,1.3);
   drawAnchor({x:hx,y:hy,bx:hx,ph:0},false);
   const an=o.anchor||[0,-7], nx=px+an[0]*Math.cos(t)-an[1]*Math.sin(t), ny=py+an[0]*Math.sin(t)+an[1]*Math.cos(t), sc2=[];
   for(let i=0;i<9;i++) sc2.push({x:nx-i*4.6,y:ny+i*1.3+Math.sin(time*9+i*.8)*1.6});
@@ -5157,6 +5127,22 @@ function drawPreview(){
   ctx.strokeStyle=o.arm||o.hood; ctx.lineWidth=4.5; line(shx,shy,hdx,hdy);
   ctx.fillStyle=o.glove||o.line; circle(hdx,hdy,3.4);
   if(skDef()) drawSidekick(outfit.sidekick,px-36,py-26+Math.sin(time*3)*3,1,time);
+}
+// home screen: your hero swings big in the middle, behind the buttons
+const mhc=$('mHero'), mhx=mhc.getContext('2d');
+function drawMenuHero(){
+  const m=$('menu'); if(!m.classList.contains('show')) return;
+  const cw=mhc.clientWidth, ch=mhc.clientHeight, w=Math.round(cw*dpr), h=Math.round(ch*dpr);
+  if(!w||!h) return;
+  if(mhc.width!==w||mhc.height!==h){ mhc.width=w; mhc.height=h; }
+  const mr=mhc.getBoundingClientRect(), r=document.querySelector('.hm-mid').getBoundingClientRect();
+  const span=Math.max(70,r.height+20), s=Math.max(.7,Math.min(span/82,r.width/100,4.2));
+  const cx=(r.left-mr.left+r.width/2)/s, top=(r.top-mr.top-10)/s;
+  ctx=mhx; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,w,h);
+  ctx.setTransform(s*dpr,0,0,s*dpr,0,0);
+  const o=calcOutfit(), hx=cx, hy=top+8, g=ctx.createRadialGradient(hx,hy+44,4,hx,hy+44,62);
+  g.addColorStop(0,'rgba(47,243,224,.16)'); g.addColorStop(1,'rgba(47,243,224,0)'); ctx.fillStyle=g; ctx.fillRect(hx-70,hy-20,140,130);
+  swingHero(hx,hy,Math.sin(time*1.7)*.62,o);
   ctx=mainCtx;
 }
 
@@ -5931,6 +5917,7 @@ function frame(now){
   if(state==='cine') cineUpdate(dt);
   if(state!=='menu') updateHud();
   if(state==='cine'&&cine) cineDraw(); else draw();
+  if(state==='menu') drawMenuHero();
   if(shopOpen) drawPreview();
   requestAnimationFrame(frame);
 }
