@@ -260,7 +260,8 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="mleft">
         <h1 class="title lil" id="mt">Web Rush</h1>
         <p class="mtag">Swing, dash and save the city!</p>
-        <button class="cta lil" type="button">Play</button>
+        <div class="mplay"><button class="cta lil" type="button">Play</button>
+        <button class="wpage-btn" id="worldsBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Worlds<span class="pn" id="worldsN">1/9</span></button></div>
         <p class="hint menuBest"></p>
         <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
         <div class="install" id="installBox" hidden>
@@ -300,6 +301,14 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <p class="sub" id="wSub">Start in any world you have reached.</p>
     <div class="wgrid" id="wgrid"></div>
     <div class="row2"><button class="sec-btn" id="worldBack" type="button">Back to menu</button></div>
+  </div>
+</div>
+<div class="ov" id="worldsOv" role="dialog" aria-labelledby="wlt">
+  <div class="card wl-card">
+    <h2 class="title lil" id="wlt">Worlds</h2>
+    <p class="sub" id="wlSub"></p>
+    <div class="wlist" id="wlist" role="list"></div>
+    <div class="row2"><button class="sec-btn" id="worldsBack" type="button">Back to menu</button></div>
   </div>
 </div>
 <div class="ov" id="howOv" role="dialog" aria-labelledby="ht">
@@ -556,6 +565,38 @@ body{position:fixed;inset:0}
 .mbtn .dot[hidden]{display:none}
 .mmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,60px);align-items:center;padding:14px 0 6px}
 .mleft{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.mplay{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wpage-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px 8px 14px;border-radius:14px;border:2px solid rgba(76,201,240,.65);background:rgba(76,201,240,.12);color:#8fe3ff;font:900 17px/1 Nunito,system-ui,sans-serif;cursor:pointer;transition:transform .08s}
+.wpage-btn svg{width:22px;height:22px;flex:none}
+.wpage-btn .pn{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--ink);font-size:14px}
+.wpage-btn:active{transform:translateY(2px)}
+.wpage-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wl-card{width:min(660px,100%);display:flex;flex-direction:column;overflow:hidden}
+.wl-card .sub{margin-bottom:10px}
+.wlist{display:flex;flex-direction:column;gap:8px;margin:0 -6px 12px;padding:2px 6px;text-align:left;overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain;touch-action:pan-y}
+.wrow{position:relative;flex:none;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 12px 10px 17px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);overflow:hidden}
+.wrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.wrow h3{margin:0;font:400 20px/1.05 "Lilita One",Nunito,system-ui,sans-serif;color:var(--c);min-width:0}
+.wrow h3 small{display:inline-block;margin-left:7px;font:900 15px/1.1 Nunito,system-ui,sans-serif;color:var(--ink)}
+.wrow .wa{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
+.wrow .wa span{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(255,255,255,.08);font:800 12.5px/1.25 Nunito,system-ui,sans-serif;color:var(--ink)}
+.wrow .wa i{width:9px;height:9px;border-radius:50%;background:var(--a);flex:none}
+.wrow .wb{grid-column:1/-1;font:700 12.5px/1.35 Nunito,system-ui,sans-serif;color:var(--muted)}
+.wrow .wb b{color:var(--ink);font-weight:900}
+.wrow .wgo{min-height:38px;padding:7px 18px;border-radius:12px;border:0;background:var(--c);color:#0b0d2e;font:900 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.wrow .wgo:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.wrow .wgo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrow .wlock{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.25);font:900 13px/1 Nunito,system-ui,sans-serif;color:var(--muted)}
+.wrow .wlock svg{width:14px;height:14px}
+.wrow.locked{background:rgba(255,255,255,.025)}
+.wrow.locked::before{opacity:.45}
+.wrow.locked h3{opacity:.8}
+.wrow .wnote{grid-column:1/-1;font:800 12.5px/1.2 Nunito,system-ui,sans-serif;color:#ffd23f}
+.wrow.here{border-color:var(--c)}
+@media (max-height:500px){.wl-card{padding:10px 14px 8px}.wl-card .title{font-size:24px;margin:0}.wl-card .sub{margin:2px auto 6px;font-size:13px}.wlist{gap:6px;margin-bottom:6px}.wrow{padding:6px 10px 6px 15px;gap:4px 8px}.wrow h3{font-size:17px}.wrow h3 small{font-size:13.5px}.wrow .wgo{min-height:32px;padding:5px 14px}.wl-card .sec-btn{min-height:38px;padding:8px 16px}.mplay{gap:8px}.wpage-btn{min-height:40px;font-size:15px}}
+@media (max-width:720px) and (orientation:portrait){.mplay{flex-direction:row;align-items:stretch;gap:10px}#menu .mplay .cta{padding-left:30px;padding-right:30px}.mplay .wpage-btn{border-radius:18px;padding:8px 14px 8px 12px}}
+@media (max-width:360px) and (orientation:portrait){.mplay .wpage-btn .pn{display:none}#menu .mplay .cta{padding-left:24px;padding-right:24px}}
+@media (max-width:420px){.wrow{padding:8px 9px 8px 14px}.wrow h3{font-size:17px}.wrow h3 small{display:block;margin:2px 0 0;font-size:14px}.wrow .wa span{font-size:11.5px;padding:2px 7px 2px 6px}.wrow .wb{font-size:11.5px}}
 #menu .title{font-size:clamp(46px,7.5vw,88px)}
 .mtag{color:var(--muted);font-weight:800;font-size:clamp(14px,1.6vw,19px);margin:2px 0 14px}
 #menu .cta{font-size:clamp(24px,2.6vw,32px);min-height:60px;padding:16px clamp(48px,6vw,80px);border-radius:18px}
@@ -1125,7 +1166,7 @@ function buzz(pat){ if(SET.vib&&canVib&&touchMode) try{ navigator.vibrate(pat); 
 function saveShop(){ try{ localStorage.setItem('ss-bank',bank); localStorage.setItem('ss-owned',JSON.stringify([...owned])); localStorage.setItem('ss-outfit',JSON.stringify(outfit)); localStorage.setItem('ss-treats',treatBank); localStorage.setItem('ss-boosts',JSON.stringify(boosts)); }catch(e){} }
 // daily reward: a 7-day streak of stars, back to day 1 after a missed day
 const DAILY=[50,75,100,150,200,250,500];
-let daily={last:'',day:0}, dailyOpen=false, howOpen=false, dailyTick=0;
+let daily={last:'',day:0}, dailyOpen=false, howOpen=false, dailyTick=0, worldsOpen=false;
 try{ const d=JSON.parse(localStorage.getItem('ss-daily')||'null'); if(d&&typeof d.last==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.last)) daily={last:d.last,day:clamp(d.day|0,0,7)}; }catch(e){}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function dayGap(a,b){ const p=a.split('-').map(Number), q=b.split('-').map(Number); return Math.round((Date.UTC(q[0],q[1]-1,q[2])-Date.UTC(p[0],p[1]-1,p[2]))/864e5); }
@@ -4597,7 +4638,7 @@ function musicTick(){
 }
 
 // ---------- HUD and menus ----------
-function show(id){ for(const o of ['menu','paused','over','choose']) $(o).classList.toggle('show',o===id); const dim=id==='menu'; $('hud').classList.toggle('dim',dim); $('center').classList.toggle('dim',dim); $('trip').classList.toggle('dim',dim); }
+function show(id){ for(const o of ['menu','paused','over','choose']) $(o).classList.toggle('show',o===id); if(id==='menu') renderWorldsBtn(); const dim=id==='menu'; $('hud').classList.toggle('dim',dim); $('center').classList.toggle('dim',dim); $('trip').classList.toggle('dim',dim); }
 function uiVis(){ const pl=touchMode&&state==='play'; $('dashBtn').classList.toggle('show',pl); $('flipBtn').classList.toggle('show',pl); $('pad').classList.toggle('show',pl); document.body.classList.toggle('touch',touchMode); if(state!=='play') $('saveBtn').classList.remove('show'); saveShown=false; }
 function buildTrip(){ const w=curA().w, WD=WORLDS[w], NA=WD.n, g=AREAS.slice(WD.a0,WD.a0+NA).map((a,i)=>`${a.trip} ${(i/NA*100).toFixed(3)}% ${((i+1)/NA*100).toFixed(3)}%`).join(','); $('tripBase').style.background=$('tripFill').style.background=`linear-gradient(90deg,${g})`; $('trip').style.setProperty('--n',NA); $('tripW').textContent=`World ${w+1} · ${WD.name}`; tripKey=''; }
 let hudKey='', comboShown=false, saveShown=false, perkKey='', tripKey='';
@@ -4683,10 +4724,10 @@ function claimDaily(){
   bank+=v; daily={last:ymd(new Date()),day:n}; try{ localStorage.setItem('ss-daily',JSON.stringify(daily)); }catch(e){}
   saveShop(); updateBank(); sfx('perfect'); toast(`+${v} stars! You now have ${bank.toLocaleString()}`); renderDaily(n); dailyDot(); $('dailyBack').focus({preventScroll:true});
 }
-function openDaily(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen) return; dailyOpen=true; $('menu').classList.remove('show'); renderDaily(); $('dailyOv').classList.add('show'); clearInterval(dailyTick); dailyTick=setInterval(()=>{ if(dailyOpen) renderDaily(); },30000); }
+function openDaily(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen) return; dailyOpen=true; $('menu').classList.remove('show'); renderDaily(); $('dailyOv').classList.add('show'); clearInterval(dailyTick); dailyTick=setInterval(()=>{ if(dailyOpen) renderDaily(); },30000); }
 function closeDaily(){ if(!dailyOpen) return; dailyOpen=false; clearInterval(dailyTick); $('dailyOv').classList.remove('show'); show('menu'); menuBest(); updateBank(); }
 function openWorlds(){
-  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen) return;
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldsOpen) return;
   worldOpen=true; $('menu').classList.remove('show');
   $('wgrid').innerHTML=WORLDS.map((W2,i)=>{ const ok=i<=reach, dots=AREAS.slice(W2.a0,W2.a0+W2.n).map(a=>`<i style="background:${ok?a.trip:'rgba(255,255,255,.18)'}"></i>`).join('');
     return `<button class="wbtn" type="button" data-w="${i}" style="--c:${W2.c}"${ok?'':' disabled'}><b>World ${i+1}</b><span>${ok?W2.name:'Locked'}</span><span class="wd">${dots}</span></button>`; }).join('');
@@ -4695,7 +4736,25 @@ function openWorlds(){
 }
 function closeWorlds(){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); show('menu'); }
 function pickWorld(w){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); initAudio(); startGame(w); }
-function openHow(){ if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen) return; howOpen=true; $('menu').classList.remove('show'); $('howOv').classList.add('show'); $('howOv').querySelector('.card').scrollTop=0; $('howBack').focus({preventScroll:true}); }
+// ---------- Worlds page: every world, its areas and its bosses ----------
+function renderWorldsBtn(){ const e=$('worldsN'); if(e) e.textContent=(Math.min(reach,WORLDS.length-1)+1)+'/'+WORLDS.length; }
+function openWorldList(){
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldOpen||worldsOpen||askOpen) return;
+  worldsOpen=true; $('menu').classList.remove('show');
+  const top=Math.min(reach,WORLDS.length-1);
+  $('wlist').innerHTML=WORLDS.map((W2,i)=>{ const ok=i<=reach, A=AREAS.slice(W2.a0,W2.a0+W2.n), bs=A.map((a,j)=>BOSSES[i>0?W2.a0+j:W2.boss[j%W2.boss.length]].name);
+    return `<div class="wrow${ok?'':' locked'}${i===top&&i>0?' here':''}" role="listitem" style="--c:${W2.c}"><h3>World ${i+1}<small>${W2.name}</small></h3>`+
+      (ok?`<button class="wgo" type="button" data-w="${i}" aria-label="Play World ${i+1}: ${W2.name}">Play</button>`:`<span class="wlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Locked</span>`)+
+      `<div class="wa">${A.map(a=>`<span style="--a:${a.trip}"><i></i>${a.name}</span>`).join('')}</div><div class="wb"><b>Bosses:</b> ${bs.join(' · ')}</div>`+
+      (ok?'':`<div class="wnote">Reach World ${i+1} in a run to unlock it</div>`)+'</div>'; }).join('');
+  $('wlSub').textContent=`${top+1} of ${WORLDS.length} worlds unlocked · Plays in ${GT==='boss'?'Boss Rush':'Endless'} · ${MODE.name}`;
+  $('worldsOv').classList.add('show'); $('wlist').scrollTop=0;
+  const row=$('wlist').children[top]; if(row&&top>1) $('wlist').scrollTop=row.offsetTop-$('wlist').offsetTop-8;
+  const go=$('wlist').querySelector(`[data-w="${top}"]`); if(go) go.focus({preventScroll:true});
+}
+function closeWorldList(){ if(!worldsOpen) return; worldsOpen=false; $('worldsOv').classList.remove('show'); show('menu'); }
+function playWorldList(w){ if(!worldsOpen||w>reach) return; worldsOpen=false; $('worldsOv').classList.remove('show'); initAudio(); startGame(w); }
+function openHow(){ if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||worldsOpen) return; howOpen=true; $('menu').classList.remove('show'); $('howOv').classList.add('show'); $('howOv').querySelector('.card').scrollTop=0; $('howBack').focus({preventScroll:true}); }
 function closeHow(){ if(!howOpen) return; howOpen=false; $('howOv').classList.remove('show'); show('menu'); }
 const QIC={star:'<path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/>',
   bot:'<rect x="5" y="7" width="14" height="11" rx="3.5" fill="#ff5c8a"/><circle cx="9.5" cy="12.5" r="1.8" fill="#fff"/><circle cx="14.5" cy="12.5" r="1.8" fill="#fff"/><path d="M12 7V3.5" stroke="#ff5c8a" stroke-width="2"/><circle cx="12" cy="3" r="1.6" fill="#ff5c8a"/>',
@@ -4729,7 +4788,7 @@ function claimQuest(i){
   bank+=v; qSave(); saveShop(); updateBank(); sfx('perfect'); toast(`+${v.toLocaleString()} stars! You now have ${bank.toLocaleString()}`); renderQuests(); questDot();
 }
 function questDot(){ const n=qReady(); $('questDot').hidden=!n; $('questBtn').classList.toggle('ready',n); $('questBtn').setAttribute('aria-label',n?'Quests: rewards ready to claim':'Quests'); }
-function openQuests(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen) return; questOpen=true; $('menu').classList.remove('show'); questTab=!qTabReady('d')&&qTabReady('m')?'m':'d'; renderQuests(); $('questOv').classList.add('show'); $('questBack').focus({preventScroll:true}); $('questOv').querySelector('.card').scrollTop=0; }
+function openQuests(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen) return; questOpen=true; $('menu').classList.remove('show'); questTab=!qTabReady('d')&&qTabReady('m')?'m':'d'; renderQuests(); $('questOv').classList.add('show'); $('questBack').focus({preventScroll:true}); $('questOv').querySelector('.card').scrollTop=0; }
 function closeQuests(){ if(!questOpen) return; questOpen=false; $('questOv').classList.remove('show'); show('menu'); menuBest(); updateBank(); }
 function updateBank(){ document.querySelectorAll('.bankN').forEach(el=>el.textContent=bank.toLocaleString()); document.querySelectorAll('.treatN').forEach(el=>el.textContent=treatBank.toLocaleString()); }
 function codeSum(s){ let h=7; for(let i=0;i<s.length;i++) h=(Math.imul(h,31)+s.charCodeAt(i))|0; return (h>>>0).toString(36); }
@@ -4814,7 +4873,7 @@ function press(kind){
   initAudio();
   if(setOpen) return;
   if(kind==='touch'&&!touchMode){ touchMode=true; uiVis(); }
-  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldOpen) return; if(reach>0){ openWorlds(); return; } held=true; startGame(0); return; }
+  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldOpen||worldsOpen) return; if(reach>0){ openWorlds(); return; } held=true; startGame(0); return; }
   if(state==='over'){ if(performance.now()<overReady) return; held=true; startGame(runW); return; }
   if(state==='paused'){ resume(); return; }
   if(state!=='play') return;
@@ -4861,6 +4920,7 @@ addEventListener('keydown',e=>{
   if(shopOpen){ if(e.code==='Escape'){ closeShop(); } return; }
   if(codeOpen){ if(e.code==='Escape'){ e.preventDefault(); closeCode(); } return; }
   if(worldOpen){ if(e.code==='Escape'){ e.preventDefault(); closeWorlds(); } return; }
+  if(worldsOpen){ if(e.code==='Escape'){ e.preventDefault(); closeWorldList(); } return; }
   if(howOpen||dailyOpen||questOpen){ if(e.code==='Escape'){ e.preventDefault(); if(howOpen) closeHow(); else if(questOpen) closeQuests(); else closeDaily(); } return; }
   if(GRAB.has(e.code)){ e.preventDefault(); if(!e.repeat) press('key'); return; }
   if(DASH.has(e.code)){ e.preventDefault(); if(!e.repeat){ initAudio(); dash(); } return; }
@@ -4917,7 +4977,7 @@ function renderSet(){
   $('vibNote').hidden=canVib;
 }
 function openSet(){
-  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen) return; setFrom='menu'; $('menu').classList.remove('show'); }
+  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldsOpen) return; setFrom='menu'; $('menu').classList.remove('show'); }
   else if(state==='paused'){ setFrom='paused'; $('paused').classList.remove('show'); }
   else return;
   setOpen=true; renderSet(); $('setOv').classList.add('show'); $('setOv').querySelector('.card').scrollTop=0;
@@ -4941,6 +5001,9 @@ $('setOv').addEventListener('click',e=>{
 $('howBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openHow(); });
 $('howBack').addEventListener('click',()=>closeHow());
 $('worldBack').addEventListener('click',()=>closeWorlds());
+$('worldsBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openWorldList(); });
+$('worldsBack').addEventListener('click',()=>closeWorldList());
+$('wlist').addEventListener('click',e=>{ const b=e.target.closest('.wgo'); if(b) playWorldList(+b.dataset.w); });
 $('wgrid').addEventListener('click',e=>{ const b=e.target.closest('.wbtn'); if(b&&!b.disabled) pickWorld(+b.dataset.w); });
 $('dailyBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openDaily(); });
 $('questBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openQuests(); });
@@ -5034,7 +5097,7 @@ function openAsk(){ askOpen=true; askDone=true; held=false; clearKeys(); renderA
 function closeAsk(snooze){ if(snooze) snoozeAsk(); if(!askOpen) return; askOpen=false; $('askOv').hidden=true; }
 setInterval(()=>{
   if(askDone||framed||!(isIOS||isAndroid)||installed()||askSnoozed()) return;
-  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||howOpen||questOpen) return;
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||howOpen||questOpen||worldsOpen) return;
   if(document.getElementById('splash')) return;
   const now=performance.now(); if(!askT0) askT0=now;
   if(now-askT0<1000||(isAndroid&&!inApp&&!installEvt&&now<4000)) return;
@@ -5108,7 +5171,7 @@ function frame(now){
   if(shopOpen) drawPreview();
   requestAnimationFrame(frame);
 }
-reach=Math.min(WORLDS.length-1,readNum('ss-reach')|0);
+reach=Math.min(WORLDS.length-1,readNum('ss-reach')|0); renderWorldsBtn();
 makeSkIcons(); makeHeroIcons(); makeTrickIcons(); buildTrip(); resize(); resetWorld(); renderMute(); setMode(mode); setGT(GT); updateBank(); updateHud(true); uiVis(); renderInstall();
 $('saveWarn').hidden=canSave;
 requestAnimationFrame(frame);
