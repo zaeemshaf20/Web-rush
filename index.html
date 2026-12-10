@@ -1687,7 +1687,7 @@ function twDrawScreen(){
 
 // ---------- very rare sky events: each one brings a super boss ----------
 const PHEN_CHANCE=1/300;
-const CINE_TEST=true; // true = test mode: every game starts at the last area of a world, and the world boss comes fast and breaks in one hit per weak spot, so the world-end movie shows up quickly
+const CINE_TEST=false; // true = test mode: every game starts at the last area of a world, and the world boss comes fast and breaks in one hit per weak spot, so the world-end movie shows up quickly
 const PHEN_TEST=false; // true = test mode: a sky event starts right away in every game (cycles all 3)
 function phenTest(){ if(!PHEN_TEST||tutOn()) return; let n=0; try{ n=(+localStorage.getItem('ss-phentest')||0); localStorage.setItem('ss-phentest',String(n+1)); }catch(e){} phenRoll(n%3); }
 const PHEN=[
