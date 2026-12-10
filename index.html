@@ -262,7 +262,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
         <h1 class="title lil" id="mt">Web Rush</h1>
         <p class="mtag">Swing, dash and save the city!</p>
         <div class="mplay"><button class="cta lil" type="button">Play</button>
-        <button class="wpage-btn" id="worldsBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Worlds<span class="pn" id="worldsN">1/9</span></button></div>
+        <div class="mpages"><button class="wpage-btn" id="worldsBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Worlds<span class="pn" id="worldsN">1/9</span></button><button class="wpage-btn boss" id="bossesBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.2c.2 3.4 1.6 5.2 3.9 6M19.8 3.2c-.2 3.4-1.6 5.2-3.9 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="14" r="7.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.3 12.2l2.6 1.3M15.7 12.2l-2.6 1.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8.8 17.2h6.4l-1 1.6-1.1-1.1-1.1 1.1-1.1-1.1-1.1 1.1z" fill="currentColor"/></svg>Bosses<span class="pn" id="bossesN">0/55</span></button></div></div>
         <p class="hint menuBest"></p>
         <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
         <div class="install" id="installBox" hidden>
@@ -340,7 +340,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="row tc"><div class="k"><kbd>FLIP</kbd></div><div><b>Trick</b> <span>in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
     </div>
-    <p class="hint">There are 9 worlds, each with 6 areas (World 1 has 7). Every area is 800 m long and has its own twist (like falling coconuts, blinking hooks or laser gates), weather and music. Once you reach a new world, you can start there next time. In Boss Rush you beat a boss to travel on. In Endless, a world boss waits at the end of every world. Every boss you beat goes into the Bosses tab on the Worlds page. Each new area lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds, and once in a long while a secret hero hides there. Every hero has their own power. Check Quests for daily and monthly star rewards. Stars you collect go to the shop for outfits and sidekicks.</p>
+    <p class="hint">There are 9 worlds, each with 6 areas (World 1 has 7). Every area is 800 m long and has its own twist (like falling coconuts, blinking hooks or laser gates), weather and music. Once you reach a new world, you can start there next time. In Boss Rush you beat a boss to travel on. In Endless, a world boss waits at the end of every world. Every boss you beat goes into your collection: tap Bosses on the menu to see it. Each new area lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds, and once in a long while a secret hero hides there. Every hero has their own power. Check Quests for daily and monthly star rewards. Stars you collect go to the shop for outfits and sidekicks.</p>
     <div class="row2"><button class="sec-btn" id="howTut" type="button">Play the tutorial</button><button class="sec-btn" id="howBack" type="button">Back to menu</button></div>
   </div>
 </div>
@@ -626,6 +626,9 @@ body{position:fixed;inset:0}
 .wpage-btn svg{width:22px;height:22px;flex:none}
 .wpage-btn .pn{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--ink);font-size:14px}
 .wpage-btn:active{transform:translateY(2px)}
+.mpages{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wpage-btn.boss{border-color:rgba(255,92,138,.75);background:rgba(255,92,138,.14);color:#ff9cbb}
+.wpage-btn.boss:focus-visible{outline-color:#ff5c8a}
 .wpage-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .wl-card{width:min(660px,100%);display:flex;flex-direction:column;overflow:hidden}
 .wl-card .sub{margin-bottom:10px}
@@ -673,8 +676,8 @@ body{position:fixed;inset:0}
 .wrow .wnote{grid-column:1/-1;font:800 12.5px/1.2 Nunito,system-ui,sans-serif;color:#ffd23f}
 .wrow.here{border-color:var(--c)}
 @media (max-height:500px){.wl-card{padding:10px 14px 8px}.wl-card .title{font-size:24px;margin:0}.wl-card .sub{margin:2px auto 6px;font-size:13px}.wlist{gap:6px;margin-bottom:6px}.wrow{padding:6px 10px 6px 15px;gap:4px 8px}.wrow h3{font-size:17px}.wrow h3 small{font-size:13.5px}.wrow .wgo{min-height:32px;padding:5px 14px}.wl-card .sec-btn{min-height:38px;padding:8px 16px}.mplay{gap:8px}.wpage-btn{min-height:40px;font-size:15px}}
-@media (max-width:720px) and (orientation:portrait){.mplay{flex-direction:row;align-items:stretch;gap:10px}#menu .mplay .cta{padding-left:30px;padding-right:30px}.mplay .wpage-btn{border-radius:18px;padding:8px 14px 8px 12px}}
-@media (max-width:360px) and (orientation:portrait){.mplay .wpage-btn .pn{display:none}#menu .mplay .cta{padding-left:24px;padding-right:24px}}
+@media (max-width:720px) and (orientation:portrait){.mplay{gap:10px}.mpages{flex-wrap:nowrap;width:100%;max-width:420px}.mpages .wpage-btn{flex:1 1 0;min-width:0;border-radius:18px;padding:8px 10px}}
+@media (max-width:360px) and (orientation:portrait){.mplay .wpage-btn .pn{display:none}}
 @media (max-width:420px){.wrow{padding:8px 9px 8px 14px}.wrow h3{font-size:17px}.wrow h3 small{display:block;margin:2px 0 0;font-size:14px}.wrow .wa span{font-size:11.5px;padding:2px 7px 2px 6px}.wrow .wb{font-size:11.5px}}
 #menu .title{font-size:clamp(46px,7.5vw,88px)}
 .mtag{color:var(--muted);font-weight:800;font-size:clamp(14px,1.6vw,19px);margin:2px 0 14px}
@@ -806,6 +809,11 @@ body{position:fixed;inset:0}
   .mbtn{min-height:44px;font-size:15px;padding:6px 8px}
   .mbtn.tile{min-height:52px;font-size:12px;padding:5px 2px}
   .mbtn svg{width:19px;height:19px}
+  .mplay{gap:8px}
+  .mpages .wpage-btn{min-height:42px;font-size:16px}
+  #menu .ios-hint{margin-top:2px}
+  .mbtns{margin-top:8px;padding-top:8px}
+  #menu .gtypes{margin-bottom:8px}
 }
 @media (orientation:portrait) and (max-width:720px) and (max-height:640px){
   #menu .mlabel{display:none}
@@ -5135,7 +5143,7 @@ function openWorlds(){
 function closeWorlds(){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); show('menu'); }
 function pickWorld(w){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); initAudio(); startGame(w); }
 // ---------- Worlds page: every world, its areas and its bosses ----------
-function renderWorldsBtn(){ const e=$('worldsN'); if(e) e.textContent=(Math.min(reach,WORLDS.length-1)+1)+'/'+WORLDS.length; }
+function renderWorldsBtn(){ const e=$('worldsN'); if(e) e.textContent=(Math.min(reach,WORLDS.length-1)+1)+'/'+WORLDS.length; const b=$('bossesN'); if(b) b.textContent=[...bossesWon].filter(k=>k<55).length+'/55'; }
 let wlTab='w';
 function openWorldList(tab){
   if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldOpen||worldsOpen||askOpen) return;
@@ -5454,6 +5462,7 @@ $('howTut').addEventListener('click',()=>{ initAudio(); closeHow(); tutForce=tru
 $('tutSkip').addEventListener('click',e=>{ e.currentTarget.blur(); tutSkip(); });
 $('worldBack').addEventListener('click',()=>closeWorlds());
 $('worldsBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openWorldList(); });
+$('bossesBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openWorldList('b'); });
 $('worldsBack').addEventListener('click',()=>closeWorldList());
 $('wlist').addEventListener('click',e=>{ const b=e.target.closest('.wgo'); if(b) playWorldList(+b.dataset.w); });
 $('wtabW').addEventListener('click',e=>{ e.currentTarget.blur(); setWlTab('w'); });
