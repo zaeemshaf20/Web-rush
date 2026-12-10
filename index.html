@@ -1589,6 +1589,8 @@ function twDrawScreen(){
 
 // ---------- very rare sky events: each one brings a super boss ----------
 const PHEN_CHANCE=1/300;
+const PHEN_TEST=true; // TEMP for testing: a sky event starts right away in every game (cycles all 3). Set to false to go back to very rare.
+function phenTest(){ if(!PHEN_TEST||tutOn()) return; let n=0; try{ n=(+localStorage.getItem('ss-phentest')||0); localStorage.setItem('ss-phentest',String(n+1)); }catch(e){} phenRoll(n%3); }
 const PHEN=[
   {n:'Blood Moon',boss:55,c:'#ff3c5a',badge:'b-moon',bn:'Blood Moon Badge',omen:'The moon is turning red... A BLOOD MOON is rising! Something is coming!'},
   {n:'Solar Eclipse',boss:56,c:'#ffd23f',badge:'b-eclipse',bn:'Eclipse Badge',omen:'The sun is going dark... A SOLAR ECLIPSE! Something is coming!'},
@@ -3237,9 +3239,9 @@ function startGame(w){
   state='play'; acc=0; last=performance.now();
   const tag=$('modeTag'); tag.textContent=(GT==='boss'?'Boss · ':'')+MODE.name; tag.style.setProperty('--c',MODE.color);
   buildTrip();
-  if(w>0){ tut=null; tutShow(false); buildTicks(); updateHud(true); uiVis(); sfx('start'); enterArea(runA0,true); return; }
+  if(w>0){ tut=null; tutShow(false); buildTicks(); updateHud(true); uiVis(); sfx('start'); enterArea(runA0,true); phenTest(); return; }
   buildTicks(); show(null); updateHud(true); uiVis();
-  tut=null; if(tutForce||tutNew()) tutStart(); else { tutShow(false); twAnnounce(); } tutForce=false;
+  tut=null; if(tutForce||tutNew()) tutStart(); else { tutShow(false); twAnnounce(); } tutForce=false; phenTest();
   if(held){ const t=target(); if(t) attach(t); }
   sfx('start'); musicStart();
   hint('start',touchMode?'Push the joystick right to run. Hold the screen to swing and let go on the upswing for a PERFECT boost':'Hold → to run. Hold Space or the mouse to swing and let go on the upswing for a PERFECT boost');
