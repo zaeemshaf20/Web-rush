@@ -1589,7 +1589,7 @@ function twDrawScreen(){
 
 // ---------- very rare sky events: each one brings a super boss ----------
 const PHEN_CHANCE=1/300;
-const PHEN_TEST=true; // TEMP for testing: a sky event starts right away in every game (cycles all 3). Set to false to go back to very rare.
+const PHEN_TEST=false; // true = test mode: a sky event starts right away in every game (cycles all 3)
 function phenTest(){ if(!PHEN_TEST||tutOn()) return; let n=0; try{ n=(+localStorage.getItem('ss-phentest')||0); localStorage.setItem('ss-phentest',String(n+1)); }catch(e){} phenRoll(n%3); }
 const PHEN=[
   {n:'Blood Moon',boss:55,c:'#ff3c5a',badge:'b-moon',bn:'Blood Moon Badge',omen:'The moon is turning red... A BLOOD MOON is rising! Something is coming!'},
