@@ -279,6 +279,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <div class="hm-right">
       <button class="hm-side" id="worldsBtn" type="button"><span class="pn" id="worldsN">1/9</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><b>Worlds</b></button>
       <button class="hm-side boss" id="bossesBtn" type="button"><span class="pn" id="bossesN">0/55</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.2c.2 3.4 1.6 5.2 3.9 6M19.8 3.2c-.2 3.4-1.6 5.2-3.9 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="14" r="7.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.3 12.2l2.6 1.3M15.7 12.2l-2.6 1.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8.8 17.2h6.4l-1 1.6-1.1-1.1-1.1 1.1-1.1-1.1-1.1 1.1z" fill="currentColor"/></svg><b>Bosses</b></button>
+      <button class="hm-side inv" id="invBtn" type="button"><span class="pn" id="invN">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8v1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.4" y="6.2" width="15.2" height="14.8" rx="4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8.2 13.2h7.6v4.4H8.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 13.2v1.9" stroke="currentColor" stroke-width="1.9"/></svg><b>Inventory</b></button>
     </div>
     <div class="hm-bot">
       <div class="hm-panel hm-diff">
@@ -317,6 +318,15 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <div class="row2"><button class="sec-btn" id="worldsBack" type="button">Back to menu</button></div>
   </div>
 </div>
+<div class="ov" id="invOv" role="dialog" aria-labelledby="invT">
+  <div class="card inv-card">
+    <div class="inv-head"><h2 class="title lil" id="invT">Inventory</h2><div class="inv-bank" id="invBank"></div></div>
+    <p class="sub" id="invSub"></p>
+    <div class="itabs" role="tablist" aria-label="Inventory tabs" id="invTabs"></div>
+    <div class="ilist" id="invList"></div>
+    <div class="row2"><button class="sec-btn" id="invShop" type="button">Go to shop</button><button class="sec-btn" id="invBack" type="button">Back to menu</button></div>
+  </div>
+</div>
 <div class="ov chest-ov" id="chestOv" role="dialog" aria-labelledby="chTitle2">
   <div class="card chest-card">
     <div class="lbl" id="chLbl">Super boss defeated!</div>
@@ -344,7 +354,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="row tc"><div class="k"><kbd>FLIP</kbd></div><div><b>Trick</b> <span>in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
     </div>
-    <p class="hint">There are 9 worlds, each with 6 areas (World 1 has 7). Every area is 800 m long and has its own twist (like falling coconuts, blinking hooks or laser gates), weather and music. Once you reach a new world, you can start there next time. In Boss Rush you beat a boss to travel on. In Endless, a world boss waits at the end of every world, and beating it plays a little movie before the next world. Every boss you beat goes into your collection: tap Bosses on the menu to see it, and tap a boss to fight it again for a best time. Each new area lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds, and once in a long while a secret hero hides there. Every hero has their own power, and heroes level up as you play with them (up to Level 5), which makes their power stronger. Check Quests for daily and monthly star rewards. Stars you collect go to the shop for outfits and sidekicks.</p>
+    <p class="hint">There are 9 worlds, each with 6 areas (World 1 has 7). Every area is 800 m long and has its own twist (like falling coconuts, blinking hooks or laser gates), weather and music. Once you reach a new world, you can start there next time. In Boss Rush you beat a boss to travel on. In Endless, a world boss waits at the end of every world, and beating it plays a little movie before the next world. Every boss you beat goes into your collection: tap Bosses on the menu to see it, and tap a boss to fight it again for a best time. Each new area lets you pick one of three random power-ups, and they stack. Keep an eye on the sky: rare events can open secret worlds, and once in a long while a secret hero hides there. Every hero has their own power, and heroes level up as you play with them (up to Level 5), which makes their power stronger. Check Quests for daily and monthly star rewards. Stars you collect go to the shop for outfits and sidekicks. Tap Inventory on the menu to see everything you own, sorted into tabs, and tap a hero, trick, outfit, line or sidekick there to use it.</p>
     <div class="row2"><button class="sec-btn" id="howTut" type="button">Play the tutorial</button><button class="sec-btn" id="howBack" type="button">Back to menu</button></div>
   </div>
 </div>
@@ -698,7 +708,9 @@ body{position:fixed;inset:0}
 .hm-side svg{width:42%;height:42%;flex:none;color:#8fe3ff}
 .hm-side.boss svg{color:#ff9cbb}
 .hm-side .pn{position:absolute;top:-9px;left:-9px;min-width:24px;padding:4px 7px 3px;border-radius:8px;background:#ff3c5a;border:2px solid #fff;color:#fff;font:400 13px/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 2px 0 rgba(0,0,0,.45)}
-.hm-side:not(.boss) .pn{background:#1f7fd6}
+.hm-side.inv svg{color:#9dffc4}
+.hm-side:not(.boss):not(.inv) .pn{background:#1f7fd6}
+.hm-side.inv .pn{background:#16a35a}
 /* middle: the swinging hero is drawn behind this space; only rare notes sit here */
 .hm-mid{grid-area:mid;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-height:0;text-align:center}
 .hm-mid .hint{margin:0;max-width:46ch;padding:6px 12px;border-radius:12px;background:rgba(11,13,46,.82);font-size:12.5px;line-height:1.35}
@@ -724,6 +736,17 @@ body{position:fixed;inset:0}
 @media (max-height:430px){.mtag{display:none}.mode-btn small{font-size:0}.mode-btn small span:first-child{display:none}.mode-btn small span:last-child{font-size:clamp(10px,2.2vmin,12px)}}
 @media (max-height:430px) and (max-width:760px){.gt-btn .gs{display:none}}
 @media (max-height:340px){.hm-tile .dot{width:19px;height:19px;top:-6px;right:-6px}.hm-tile .dot::after{font-size:13px;line-height:15px}}
+/* sideways phones: side tiles shrink with the screen height so three fit down the right */
+@media (orientation:landscape){.hm{--t:clamp(40px,min(15vmin,calc((100vh - 200px)/3.5)),84px)}}
+@media (orientation:landscape) and (max-height:340px){
+  .hm-left,.hm-right{gap:7px}
+  .hm-tile,.hm-side{flex-direction:row;justify-content:flex-start;gap:7px;width:auto;min-width:124px;height:32px;padding:3px 8px 3px 9px}
+  .hm-left .hm-tile{min-width:108px}
+  .hm-tile svg,.hm-side svg{width:19px;height:19px}
+  .hm-tile span,.hm-side b{font-size:13px}
+  .hm-tile .dot{top:-7px;right:-7px}
+  .hm-side .pn{position:static;order:3;margin-left:auto;min-width:0;padding:3px 6px 2px;font-size:11px;border-width:1.5px}
+}
 /* narrow landscape phones: icon-only top-right buttons (labels stay for screen readers) */
 @media (orientation:landscape) and (max-width:700px){.hm-bot{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr)}}
 @media (orientation:landscape) and (max-width:640px){.hm-sq{padding:4px}.hm-sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hm-sq svg{width:calc(var(--sq)*.5);height:calc(var(--sq)*.5)}.hm-pill{min-width:84px}.hm-cur{gap:16px}}
@@ -740,7 +763,9 @@ body{position:fixed;inset:0}
   .hm-left,.hm-right{flex-direction:row;align-items:flex-end;gap:10px}
   .hm-left{justify-content:flex-start}
   .hm-right{justify-content:flex-end}
-  .hm-side{width:calc(var(--t)*1.55)}
+  .hm-left,.hm-right{gap:6px}
+  .hm-tile,.hm-side{width:calc((100vw - 56px)/5);padding:4px 2px}
+  .hm-tile span,.hm-side b{font-size:min(14px,calc((100vw - 56px)/26.5 - 2px));letter-spacing:0}
   .hm-bot{grid-template-columns:minmax(0,1fr);gap:10px}
   #menu .hm-play{height:auto;min-height:clamp(60px,9vh,84px)}
 }
@@ -753,6 +778,42 @@ body{position:fixed;inset:0}
   .hm-bot{gap:8px}
   #menu .hm-play{min-height:56px;font-size:clamp(30px,10vw,44px)}
 }
+.inv-card{width:min(720px,100%);display:flex;flex-direction:column;overflow:hidden}
+.inv-head{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+.inv-head .title{margin:0}
+.inv-bank{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.28);font:900 15px/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.inv-bank svg{width:18px;height:18px;flex:none}
+.inv-bank span+svg{margin-left:8px}
+.inv-bank span.t{color:#ff9ad5}
+.inv-card .sub{margin:4px auto 8px}
+.itabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.itab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:44px;padding:5px 2px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font:900 13px/1.1 Nunito,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.itab span{font-size:11.5px;font-weight:800;opacity:.85}
+.itab[aria-selected="true"]{background:#7dffb2;border-color:#7dffb2;color:#05261a}
+.itab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ilist{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 -6px 10px;padding:2px 6px;overscroll-behavior:contain;touch-action:pan-y;text-align:left}
+.isec+.isec{margin-top:12px}
+.isec h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:900 15px/1.2 Nunito,system-ui,sans-serif}
+.isec h3 span{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted);font-size:12px}
+.isec h4{margin:8px 0 5px;font:900 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.items.igrid{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px;padding:2px}
+.igrid .item{padding:8px 5px 9px;gap:4px;border-radius:12px}
+.igrid .item b{font-size:13px;line-height:1.15}
+.igrid .item .pow{font-size:11px;padding:2px 5px}
+.igrid .item .desc{font-size:11.5px;line-height:1.2}
+.igrid .item small{font-size:12px}
+.igrid .item i.skic{width:40px;height:40px}
+.igrid .item .itag{font-size:10.5px;padding:2px 6px}
+.inote,.iempty{margin:0 0 6px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:var(--muted);text-align:center}
+.iempty{padding:12px 10px;border:1.5px dashed var(--line);border-radius:14px}
+.item .itag{padding:2px 8px;border-radius:999px;background:rgba(201,164,255,.2);color:#d9c2ff;font-size:11px;font-weight:900}
+.item.ist{cursor:default}
+@media (max-width:560px){.itabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:360px){.itab{font-size:12px}}
+@media (max-height:500px){.inv-card{padding:10px 14px 8px}.inv-head{margin-bottom:6px}.inv-card .title{font-size:24px;line-height:1.1}.inv-bank{padding:4px 10px;font-size:13px}.inv-card .sub{margin:2px auto 6px;font-size:13px}.itabs{margin-bottom:6px}.itab{min-height:38px;padding:3px 2px}.ilist{margin-bottom:6px}.inv-card .sec-btn{min-height:40px}}
+@media (max-height:360px){.inv-card .sub{display:none}}
+.inv-card .row2{flex-wrap:nowrap}
+@media (max-width:360px){.inv-card .sec-btn{padding:0 12px;font-size:14px}}
 .wl-card{width:min(660px,100%);display:flex;flex-direction:column;overflow:hidden}
 .wl-card .sub{margin-bottom:10px}
 .wtabs{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}
@@ -1152,7 +1213,7 @@ const SHOP={
   pants:[{id:'p-navy',name:'Navy',c:'#1f2560',price:0},{id:'p-char',name:'Charcoal',c:'#3a3a48',price:150},{id:'p-denim',name:'Denim',c:'#3a6ea5',price:250},{id:'p-forest',name:'Forest',c:'#2f6b3a',price:350},{id:'p-cherry',name:'Cherry',c:'#b8324a',price:450},{id:'p-sand',name:'Sand',c:'#c9a66b',price:550},{id:'p-white',name:'Cloud',c:'#e3e7ff',price:750},{id:'p-mint',name:'Mint Choc',c:'#4fc89a',price:30,cur:'t'},{id:'p-starry',name:'Starry Night',c:'#2a1f6e',price:60,cur:'t'}],
   scarf:[{id:'s-gold',name:'Gold',c:'#ffd23f',price:0},{id:'s-red',name:'Ruby',c:'#ff3c5a',price:200},{id:'s-teal',name:'Ocean',c:'#2ff3e0',price:300},{id:'s-pink',name:'Candy',c:'#ff7fb0',price:400},{id:'s-purple',name:'Violet',c:'#c9a4ff',price:500},{id:'s-white',name:'Snow',c:'#ffffff',price:650},{id:'s-rainbow',name:'Rainbow',c:'rainbow',price:1500},{id:'s-cane',name:'Candy Cane',c:'cane',price:35,cur:'t'},{id:'s-bat',name:'Bat Wing',c:'#5a3a8a',price:60,cur:'t'},{id:'s-sun',name:'Sunbeam',c:'#ffe58a',price:80,cur:'t'},{id:'s-nebula',name:'Nebula',c:'nebula',price:150,cur:'t',desc:'Shimmers blue to pink'}],
   line:[{id:'l-teal',name:'Classic',c:'#2ff3e0',price:0},{id:'l-gold',name:'Gold',c:'#ffd23f',price:250},{id:'l-pink',name:'Hot pink',c:'#ff5c8a',price:350},{id:'l-lime',name:'Lime',c:'#a6ff4d',price:450},{id:'l-violet',name:'Violet',c:'#c9a4ff',price:550},{id:'l-white',name:'Laser',c:'#ffffff',price:750},{id:'l-rainbow',name:'Rainbow',c:'rainbow',price:1800},{id:'l-licorice',name:'Licorice',c:'#e0115f',price:35,cur:'t'},{id:'l-ghostfire',name:'Ghost Fire',c:'#9dff6a',price:70,cur:'t'},{id:'l-cane',name:'Candy Cane',c:'cane',price:100,cur:'t',desc:'Striped and spinning'},{id:'l-stardust',name:'Stardust',c:'stardust',price:180,cur:'t',desc:'Sparkles run along it'}],
-  sidekick:[{id:'k-none',name:'None',c:'none',price:0,desc:'Fly solo'},{id:'k-buzz',name:'Buzz',c:'sk',price:1000,desc:'Grabs nearby stars'},{id:'k-pip',name:'Pip',c:'sk',price:2000,desc:'Saves falling people and grabs stars'},{id:'k-mochi',name:'Mochi',c:'sk',price:3000,desc:'Saves people faster and grabs far-away stars'},{id:'k-boo',name:'Boo',c:'sk',price:300,cur:'t',desc:'A friendly ghost. Saves people and grabs stars'},{id:'k-comet',name:'Comet',c:'sk',price:600,cur:'t',desc:'The fastest helper. Grabs stars from very far away'}]
+  sidekick:[{id:'k-none',name:'None',c:'none',price:0,desc:'Fly solo'},{id:'k-buzz',name:'Buzz',c:'sk',price:2500,desc:'Grabs nearby stars'},{id:'k-pip',name:'Pip',c:'sk',price:5000,desc:'Saves falling people and grabs stars'},{id:'k-mochi',name:'Mochi',c:'sk',price:10000,desc:'Saves people faster and grabs far-away stars'},{id:'k-boo',name:'Boo',c:'sk',price:700,cur:'t',desc:'A friendly ghost. Saves people and grabs stars'},{id:'k-comet',name:'Comet',c:'sk',price:1400,cur:'t',desc:'The fastest helper. Grabs stars from very far away'}]
 };
 const SK={'k-buzz':{name:'Buzz',starR:170,save:0,speed:760},'k-pip':{name:'Pip',starR:140,save:7,speed:820},'k-mochi':{name:'Mochi',starR:230,save:4,speed:980},'k-boo':{name:'Boo',starR:210,save:5,speed:900},'k-comet':{name:'Comet',starR:320,save:3.5,speed:1180}};
 const CANDY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
@@ -1877,7 +1938,7 @@ function openChest(P,loot,had){
   const it=loot.it, item=it?`<div class="loot-i"><i style="--sw:${swatch(it)}"${it.c==='sk'?' class="skic"':''}></i><div><b>${it.name}</b><span>A new ${SLOTN[loot.sl]||'item'}! Put it on in the Treat Shop</span></div></div>`
     :loot.boost?`<div class="loot-i"><i style="--sw:radial-gradient(circle,#fff3a0,#ffd23f 60%,#c48a00)"></i><div><b>${loot.boost.name} level ${bl(loot.boost.id)}</b><span>A free Treat Shop boost!</span></div></div>`
     :`<div class="loot-i"><i style="--sw:radial-gradient(circle,#ffd0ea,#ff8fc6)"></i><div><b>+${loot.treats} treats</b><span>You already own everything in the Treat Shop!</span></div></div>`;
-  $('chLoot').innerHTML=item+`<div class="loot-i badge"><span class="bsvg">${badgeSvg(P.badge)}</span><div><b>${P.bn}</b><span>${had?'You already had this badge, so here are +100 treats!':'A brand new badge! See it on the Bosses page'}</span></div></div><div class="loot-i"><i style="--sw:radial-gradient(circle,#fff3a0,#ffd23f 60%,#c48a00)"></i><div><b>+500 stars</b><span>For beating a super boss</span></div></div>`;
+  $('chLoot').innerHTML=item+`<div class="loot-i badge"><span class="bsvg">${badgeSvg(P.badge)}</span><div><b>${P.bn}</b><span>${had?'You already had this badge, so here are +100 treats!':'A brand new badge! See it in your Inventory and on the Bosses page'}</span></div></div><div class="loot-i"><i style="--sw:radial-gradient(circle,#fff3a0,#ffd23f 60%,#c48a00)"></i><div><b>+500 stars</b><span>For beating a super boss</span></div></div>`;
   el.classList.remove('open'); el.classList.add('show'); void el.offsetWidth; setTimeout(()=>{ el.classList.add('open'); sfx('perfect'); },650);
   setTimeout(()=>$('chestGo').focus({preventScroll:true}),700);
 }
@@ -5407,10 +5468,10 @@ function claimDaily(){
   bank+=v; daily={last:ymd(new Date()),day:n}; try{ localStorage.setItem('ss-daily',JSON.stringify(daily)); }catch(e){}
   saveShop(); updateBank(); sfx('perfect'); toast(`+${v} stars! You now have ${bank.toLocaleString()}`); renderDaily(n); dailyDot(); $('dailyBack').focus({preventScroll:true});
 }
-function openDaily(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen) return; dailyOpen=true; $('menu').classList.remove('show'); renderDaily(); $('dailyOv').classList.add('show'); clearInterval(dailyTick); dailyTick=setInterval(()=>{ if(dailyOpen) renderDaily(); },30000); }
+function openDaily(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen||invOpen) return; dailyOpen=true; $('menu').classList.remove('show'); renderDaily(); $('dailyOv').classList.add('show'); clearInterval(dailyTick); dailyTick=setInterval(()=>{ if(dailyOpen) renderDaily(); },30000); }
 function closeDaily(){ if(!dailyOpen) return; dailyOpen=false; clearInterval(dailyTick); $('dailyOv').classList.remove('show'); show('menu'); menuBest(); updateBank(); }
 function openWorlds(){
-  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldsOpen) return;
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldsOpen||invOpen) return;
   worldOpen=true; $('menu').classList.remove('show');
   $('wgrid').innerHTML=WORLDS.map((W2,i)=>{ const ok=i<=reach, dots=AREAS.slice(W2.a0,W2.a0+W2.n).map(a=>`<i style="background:${ok?a.trip:'rgba(255,255,255,.18)'}"></i>`).join('');
     return `<button class="wbtn" type="button" data-w="${i}" style="--c:${W2.c}"${ok?'':' disabled'}><b>World ${i+1}</b><span>${ok?W2.name:'Locked'}</span><span class="wd">${dots}</span></button>`; }).join('');
@@ -5420,10 +5481,67 @@ function openWorlds(){
 function closeWorlds(){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); show('menu'); }
 function pickWorld(w){ if(!worldOpen) return; worldOpen=false; $('worldOv').classList.remove('show'); initAudio(); startGame(w); }
 // ---------- Worlds page: every world, its areas and its bosses ----------
-function renderWorldsBtn(){ const e=$('worldsN'); if(e) e.textContent=(Math.min(reach,WORLDS.length-1)+1)+'/'+WORLDS.length; const b=$('bossesN'); if(b) b.textContent=[...bossesWon].filter(k=>k<55).length+'/55'; }
+// ---------- inventory ----------
+let invOpen=false, invTab='all';
+const INV_TABS=[['all','All'],['hero','Heroes'],['trick','Tricks'],['clothes','Clothes'],['line','Lines'],['sidekick','Sidekicks'],['boost','Boosts'],['badge','Badges']];
+const INV_SLOTS=['hero','trick','hoodie','pants','scarf','line','sidekick'], CLOTHES=[['hoodie','Hoodies'],['pants','Pants'],['scarf','Scarves']];
+const invOwned=slot=>SHOP[slot].filter(it=>it.c!=='none'&&owned.has(it.id));
+function invCounts(){
+  const c={hero:invOwned('hero').length,trick:invOwned('trick').length,clothes:CLOTHES.reduce((n,[k])=>n+invOwned(k).length,0),line:invOwned('line').length,sidekick:invOwned('sidekick').length,boost:BOOSTS.filter(b=>bl(b.id)>0).length,badge:PHEN.filter(P=>badges.has(P.badge)).length};
+  c.all=c.hero+c.trick+c.clothes+c.line+c.sidekick+c.boost+c.badge; return c;
+}
+const invTotal=()=>INV_SLOTS.reduce((n,k)=>n+SHOP[k].filter(it=>it.c!=='none').length,0)+BOOSTS.length+PHEN.length;
+function invVerb(slot,on){ return slot==='hero'?(on?'Playing':'Tap to play'):slot==='trick'||slot==='line'?(on?'Using':'Tap to use'):slot==='sidekick'?(on?'With you':'Tap to pick'):(on?'Wearing':'Tap to wear'); }
+function invCard(slot,it){
+  const on=outfit[slot]===it.id, pw=t=>`<span class="pow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BOLT_D}"/></svg>${t}</span>`;
+  const extra=slot==='hero'?(it.pow?pw(heroPow(it.id,heroLv(it.id))):'')+heroLvHtml(it.id):it.pow?pw(it.pow):it.desc&&it.c!=='none'?`<span class="desc">${it.desc}</span>`:'';
+  return `<button class="item${on?' on':' own'}" type="button" data-slot="${slot}" data-id="${it.id}" aria-pressed="${on}" style="--sw:${swatch(it)}"><i class="${it.c==='none'?'none':it.c==='sk'||it.c==='hero'||it.c==='trick'?'skic':''}"></i><b>${it.c==='none'?'No sidekick':it.name}</b>${it.rare?'<span class="itag">Secret hero</span>':''}${extra}<small>${it.c==='none'?(on?'Flying solo':'Tap to fly solo'):invVerb(slot,on)}</small></button>`;
+}
+function invBoost(b){
+  const lv=bl(b.id), mx=lv>=b.max, ic=b.ic||(b.id==='sweet'?CANDY_SVG:b.id==='guard'?ICONS.shield:ICONS.heart); let pips=''; for(let i=0;i<b.max;i++) pips+=`<em class="${i<lv?'on':''}"></em>`;
+  return `<div class="item ist${mx?' maxed':''}" role="listitem"><span class="bic">${ic}</span><b>${b.name}</b><span class="desc">${b.desc}</span><span class="lv" aria-label="Level ${lv} of ${b.max}">${pips}</span><small class="t">${mx?'Maxed':`Level ${lv} of ${b.max}`}</small></div>`;
+}
+function invBadge(P){ return `<div class="item ist" role="listitem"><span class="bic">${badgeSvg(P.badge,true)}</span><b>${P.bn}</b><span class="desc">Won by beating the ${P.n} super boss</span><small style="color:${P.c}">Earned</small></div>`; }
+const INV_EMPTY={sidekick:'No sidekicks yet. Buy one in the Shop and it flies with you, grabbing stars.',boost:'No boosts yet. Get them in the Treat Shop with treats from secret worlds.',badge:'No badges yet. Beat a super boss during a very rare sky event to win one.'};
+function invSec(title,n,body,key,note){ return `<section class="isec">${title?`<h3>${title}<span>${n}</span></h3>`:''}${note?`<p class="inote">${note}</p>`:''}${body||`<p class="iempty">${INV_EMPTY[key]||'Nothing here yet.'}</p>`}</section>`; }
+const invGrid=(cards,role)=>cards?`<div class="items igrid"${role?' role="list"':''}>${cards}</div>`:'';
+function renderInv(){
+  const C=invCounts(), all=invTab==='all', want=k=>all||invTab===k, L=$('invList'), st=L.scrollTop;
+  $('invTabs').innerHTML=INV_TABS.map(([k,n])=>`<button class="itab" type="button" role="tab" data-it="${k}" aria-selected="${k===invTab}">${n}<span>${C[k]}</span></button>`).join('');
+  $('invSub').textContent=`You own ${C.all} of ${invTotal()} things.${invTab==='boost'||invTab==='badge'?'':' Tap one to use it.'}`;
+  $('invBank').innerHTML=`${STAR_SVG}<span>${bank.toLocaleString()}</span>${CANDY_SVG}<span class="t">${treatBank.toLocaleString()}</span>`;
+  $('invBank').setAttribute('aria-label',`${bank} stars and ${treatBank} treats`);
+  const S=[];
+  if(want('hero')) S.push(invSec(all&&'Heroes',C.hero,invGrid(invOwned('hero').map(it=>invCard('hero',it)).join('')),'hero'));
+  if(want('trick')) S.push(invSec(all&&'Tricks',C.trick,invGrid(invOwned('trick').map(it=>invCard('trick',it)).join('')),'trick'));
+  if(want('clothes')) S.push(invSec(all&&'Clothes',C.clothes,CLOTHES.map(([k,n])=>{ const cs=invOwned(k).map(it=>invCard(k,it)).join(''); return cs?`<h4>${n}</h4>`+invGrid(cs):''; }).join(''),'clothes',outfit.hero!=='c-zip'?'Clothes show on Zip. Pick Zip in Heroes to wear them.':''));
+  if(want('line')) S.push(invSec(all&&'Lines',C.line,invGrid(invOwned('line').map(it=>invCard('line',it)).join('')),'line'));
+  if(want('sidekick')){ const ks=invOwned('sidekick'); S.push(invSec(all&&'Sidekicks',C.sidekick,ks.length?invGrid(ks.map(it=>invCard('sidekick',it)).join('')+invCard('sidekick',SHOP.sidekick.find(it=>it.c==='none'))):'','sidekick')); }
+  if(want('boost')) S.push(invSec(all&&'Boosts',C.boost,invGrid(BOOSTS.filter(b=>bl(b.id)>0).map(invBoost).join(''),1),'boost'));
+  if(want('badge')) S.push(invSec(all&&'Badges',C.badge,invGrid(PHEN.filter(P=>badges.has(P.badge)).map(invBadge).join(''),1),'badge'));
+  L.innerHTML=S.join(''); L.scrollTop=st;
+}
+function openInv(tab){
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldOpen||worldsOpen||askOpen||invOpen) return;
+  invOpen=true; if(tab) invTab=tab; $('menu').classList.remove('show'); $('invOv').classList.add('show'); $('invList').scrollTop=0; renderInv();
+}
+function closeInv(){ if(!invOpen) return; invOpen=false; $('invOv').classList.remove('show'); show('menu'); }
+function setInvTab(t){ if(!invOpen||invTab===t) return; invTab=t; $('invList').scrollTop=0; renderInv(); const b=$('invTabs').querySelector(`[data-it="${t}"]`); if(b) b.focus({preventScroll:true}); }
+function invUse(slot,id){
+  const it=findItem(slot,id); if(!invOpen||!it||(!owned.has(id)&&it.c!=='none')) return;
+  if(outfit[slot]===id){ sfx('nope'); return; }
+  outfit[slot]=id; saveShop(); sfx('equip');
+  toast(slot==='hero'?`You are playing as ${it.name} now!`:slot==='trick'?`${it.name} is your trick now! ${touchMode?'Tap FLIP':'Press C'} in the air to do it`:slot==='sidekick'?(it.c==='none'?'Flying solo now!':`${it.name} is flying with you now!`):slot==='line'?`Your web line is ${it.name} now!`:`You are wearing ${it.name} now!`);
+  renderInv(); const b=$('invList').querySelector(`[data-slot="${slot}"][data-id="${id}"]`); if(b) b.focus({preventScroll:true});
+}
+function invToShop(){
+  const t={hero:'hero',trick:'trick',clothes:'hoodie',line:'line',sidekick:'sidekick',boost:'boost'}[invTab]||'hero';
+  invOpen=false; $('invOv').classList.remove('show'); shopTab=t; openShop(t==='boost'?'treat':'star');
+}
+function renderWorldsBtn(){ const e=$('worldsN'); if(e) e.textContent=(Math.min(reach,WORLDS.length-1)+1)+'/'+WORLDS.length; const b=$('bossesN'); if(b) b.textContent=[...bossesWon].filter(k=>k<55).length+'/55'; const iv=$('invN'); if(iv) iv.textContent=invCounts().all; }
 let wlTab='w';
 function openWorldList(tab){
-  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldOpen||worldsOpen||askOpen) return;
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||howOpen||worldOpen||worldsOpen||invOpen||askOpen) return;
   worldsOpen=true; $('menu').classList.remove('show'); wlTab=tab==='b'?'b':'w';
   $('worldsOv').classList.add('show'); renderWl();
 }
@@ -5478,7 +5596,7 @@ function renderBossList(){
 function rematchFromList(k){ if(!worldsOpen||!bossesWon.has(k)) return; worldsOpen=false; $('worldsOv').classList.remove('show'); initAudio(); startRematch(k); }
 function closeWorldList(){ if(!worldsOpen) return; worldsOpen=false; $('worldsOv').classList.remove('show'); show('menu'); }
 function playWorldList(w){ if(!worldsOpen||w>reach) return; worldsOpen=false; $('worldsOv').classList.remove('show'); initAudio(); startGame(w); }
-function openHow(){ if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||worldsOpen) return; howOpen=true; $('menu').classList.remove('show'); $('howOv').classList.add('show'); $('howOv').querySelector('.card').scrollTop=0; $('howBack').focus({preventScroll:true}); }
+function openHow(){ if(state!=='menu'||shopOpen||codeOpen||dailyOpen||questOpen||worldsOpen||invOpen) return; howOpen=true; $('menu').classList.remove('show'); $('howOv').classList.add('show'); $('howOv').querySelector('.card').scrollTop=0; $('howBack').focus({preventScroll:true}); }
 function closeHow(){ if(!howOpen) return; howOpen=false; $('howOv').classList.remove('show'); show('menu'); }
 const QIC={star:'<path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/>',
   bot:'<rect x="5" y="7" width="14" height="11" rx="3.5" fill="#ff5c8a"/><circle cx="9.5" cy="12.5" r="1.8" fill="#fff"/><circle cx="14.5" cy="12.5" r="1.8" fill="#fff"/><path d="M12 7V3.5" stroke="#ff5c8a" stroke-width="2"/><circle cx="12" cy="3" r="1.6" fill="#ff5c8a"/>',
@@ -5512,7 +5630,7 @@ function claimQuest(i){
   bank+=v; qSave(); saveShop(); updateBank(); sfx('perfect'); toast(`+${v.toLocaleString()} stars! You now have ${bank.toLocaleString()}`); renderQuests(); questDot();
 }
 function questDot(){ const n=qReady(); $('questDot').hidden=!n; $('questBtn').classList.toggle('ready',n); $('questBtn').setAttribute('aria-label',n?'Quests: rewards ready to claim':'Quests'); }
-function openQuests(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen) return; questOpen=true; $('menu').classList.remove('show'); questTab=!qTabReady('d')&&qTabReady('m')?'m':'d'; renderQuests(); $('questOv').classList.add('show'); $('questBack').focus({preventScroll:true}); $('questOv').querySelector('.card').scrollTop=0; }
+function openQuests(){ if(state!=='menu'||shopOpen||codeOpen||howOpen||dailyOpen||questOpen||askOpen||worldsOpen||invOpen) return; questOpen=true; $('menu').classList.remove('show'); questTab=!qTabReady('d')&&qTabReady('m')?'m':'d'; renderQuests(); $('questOv').classList.add('show'); $('questBack').focus({preventScroll:true}); $('questOv').querySelector('.card').scrollTop=0; }
 function closeQuests(){ if(!questOpen) return; questOpen=false; $('questOv').classList.remove('show'); show('menu'); menuBest(); updateBank(); }
 function updateBank(){ document.querySelectorAll('.bankN').forEach(el=>el.textContent=bank.toLocaleString()); document.querySelectorAll('.treatN').forEach(el=>el.textContent=treatBank.toLocaleString()); }
 function codeSum(s){ let h=7; for(let i=0;i<s.length;i++) h=(Math.imul(h,31)+s.charCodeAt(i))|0; return (h>>>0).toString(36); }
@@ -5601,7 +5719,7 @@ function press(kind){
   initAudio();
   if(setOpen) return;
   if(kind==='touch'&&!touchMode){ touchMode=true; uiVis(); }
-  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldOpen||worldsOpen) return; if(reach>0){ openWorlds(); return; } held=true; startGame(0); return; }
+  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldOpen||worldsOpen||invOpen) return; if(reach>0){ openWorlds(); return; } held=true; startGame(0); return; }
   if(state==='over'){ if(performance.now()<overReady) return; held=true; restartRun(); return; }
   if(state==='paused'){ resume(); return; }
   if(state!=='play') return;
@@ -5662,6 +5780,7 @@ addEventListener('keydown',e=>{
   if(codeOpen){ if(e.code==='Escape'){ e.preventDefault(); closeCode(); } return; }
   if(worldOpen){ if(e.code==='Escape'){ e.preventDefault(); closeWorlds(); } return; }
   if(worldsOpen){ if(e.code==='Escape'){ e.preventDefault(); closeWorldList(); } return; }
+  if(invOpen){ if(e.code==='Escape'){ e.preventDefault(); closeInv(); } else if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&e.target&&e.target.classList&&e.target.classList.contains('itab')){ e.preventDefault(); const i=INV_TABS.findIndex(t=>t[0]===invTab), j=(i+(e.code==='ArrowRight'?1:-1)+INV_TABS.length)%INV_TABS.length; setInvTab(INV_TABS[j][0]); } return; }
   if(howOpen||dailyOpen||questOpen){ if(e.code==='Escape'){ e.preventDefault(); if(howOpen) closeHow(); else if(questOpen) closeQuests(); else closeDaily(); } return; }
   if(GRAB.has(e.code)){ e.preventDefault(); if(!e.repeat) press('key'); return; }
   if(DASH.has(e.code)){ e.preventDefault(); if(!e.repeat){ initAudio(); dash(); } return; }
@@ -5718,7 +5837,7 @@ function renderSet(){
   $('vibNote').hidden=canVib;
 }
 function openSet(){
-  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldsOpen) return; setFrom='menu'; $('menu').classList.remove('show'); }
+  if(state==='menu'){ if(shopOpen||codeOpen||howOpen||dailyOpen||questOpen||worldsOpen||invOpen) return; setFrom='menu'; $('menu').classList.remove('show'); }
   else if(state==='paused'){ setFrom='paused'; $('paused').classList.remove('show'); }
   else return;
   setOpen=true; renderSet(); $('setOv').classList.add('show'); $('setOv').querySelector('.card').scrollTop=0;
@@ -5747,6 +5866,11 @@ $('tutSkip').addEventListener('click',e=>{ e.currentTarget.blur(); tutSkip(); })
 $('worldBack').addEventListener('click',()=>closeWorlds());
 $('worldsBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openWorldList(); });
 $('bossesBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openWorldList('b'); });
+$('invBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openInv(); });
+$('invTabs').addEventListener('click',e=>{ const t=e.target.closest('.itab'); if(t){ initAudio(); setInvTab(t.dataset.it); } });
+$('invList').addEventListener('click',e=>{ const b=e.target.closest('button.item'); if(b){ initAudio(); invUse(b.dataset.slot,b.dataset.id); } });
+$('invBack').addEventListener('click',()=>closeInv());
+$('invShop').addEventListener('click',()=>{ initAudio(); invToShop(); });
 $('worldsBack').addEventListener('click',()=>closeWorldList());
 $('cine').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); initAudio(); if(e.target.closest('#cineSkip')) cineEnd(); else cineNext(); });
 $('wlist').addEventListener('click',e=>{ const b=e.target.closest('.wgo'); if(b){ playWorldList(+b.dataset.w); return; } const r=e.target.closest('[data-rk]'); if(r) rematchFromList(+r.dataset.rk); });
@@ -5845,7 +5969,7 @@ function openAsk(){ askOpen=true; askDone=true; held=false; clearKeys(); renderA
 function closeAsk(snooze){ if(snooze) snoozeAsk(); if(!askOpen) return; askOpen=false; $('askOv').hidden=true; }
 setInterval(()=>{
   if(askDone||framed||!(isIOS||isAndroid)||installed()||askSnoozed()) return;
-  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||howOpen||questOpen||worldsOpen) return;
+  if(state!=='menu'||shopOpen||codeOpen||dailyOpen||howOpen||questOpen||worldsOpen||invOpen) return;
   if(document.getElementById('splash')) return;
   const now=performance.now(); if(!askT0) askT0=now;
   if(now-askT0<1000||(isAndroid&&!inApp&&!installEvt&&now<4000)) return;
