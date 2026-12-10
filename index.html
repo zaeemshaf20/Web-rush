@@ -1687,6 +1687,7 @@ function twDrawScreen(){
 
 // ---------- very rare sky events: each one brings a super boss ----------
 const PHEN_CHANCE=1/300;
+const CINE_TEST=true; // true = test mode: every game starts at the last area of a world, and the world boss comes fast and breaks in one hit per weak spot, so the world-end movie shows up quickly
 const PHEN_TEST=false; // true = test mode: a sky event starts right away in every game (cycles all 3)
 function phenTest(){ if(!PHEN_TEST||tutOn()) return; let n=0; try{ n=(+localStorage.getItem('ss-phentest')||0); localStorage.setItem('ss-phentest',String(n+1)); }catch(e){} phenRoll(n%3); }
 const PHEN=[
@@ -3049,7 +3050,7 @@ function nbDrawSig(b,g){
 
 // ---------- bosses ----------
 function spawnBoss(kf,sup){
-  const A=curA(), WB=WORLDS[A.w].boss, k=kf!=null?kf:A.w>0?Math.min(area,AREAS.length-1):WB[A.wi%WB.length], tpl=BOSSES[k], hp=sup?6:2+Math.floor(dl()*.5);
+  const A=curA(), WB=WORLDS[A.w].boss, k=kf!=null?kf:A.w>0?Math.min(area,AREAS.length-1):WB[A.wi%WB.length], tpl=BOSSES[k], hp=sup?6:(CINE_TEST&&!rm)?1:2+Math.floor(dl()*.5);
   const spots=tpl.spots.map(s=>({ox:s[0],oy:s[1],r:s[2],hp,max:hp,cd:0,wx:0,wy:0}));
   boss={k,name:tpl.name,rx:tpl.rx,ry:tpl.ry,ext:tpl.ext,clr:tpl.clr,x:camX+W+260,y:200,t:0,phase:'cruise',phT:4,atkT:2.6,atkN:0,warn:0,flash:0,spots,bodies:[],segs:[],alive:true,dying:0,num:bossNum+1,laser:null,ly:200,sup:!!sup};
   bossNum++; bossWarned=false; layoutBoss(boss);
@@ -3403,8 +3404,10 @@ function setReach(w){ w=Math.min(WORLDS.length-1,Math.floor(w)||0); if(w>reach){
 function enterArea(ai,start){
   if(!start&&!cinePass&&cineWanted(ai)){ startCine(ai); return; }
   if(ai>=AREAS.length){ winRun(); return; }
-  const A=AREAS[ai], WD=WORLDS[A.w], nw=!!start||A.wi===0;
-  area=ai; areaStart=meters; qAdd('world',ai-runA0+1); state='choose'; held=false; ptrs.clear(); clearKeys();
+  let jumped=false;
+  if(CINE_TEST&&!rm&&!tutOn()&&AREAS[ai].wi===0){ const J=WORLDS[AREAS[ai].w]; if(J.n>1){ ai=J.a0+J.n-1; jumped=true; } }
+  const A=AREAS[ai], WD=WORLDS[A.w], nw=!!start||A.wi===0||jumped;
+  area=ai; areaStart=jumped?meters-AREA_LEN+120:meters; qAdd('world',ai-runA0+1); state='choose'; held=false; ptrs.clear(); clearKeys();
   if(nw){ setReach(A.w); buildTrip(); }
   doFlash(nw?.9:.7); sfx(nw&&!start?'mission':'area'); musicStop(); initCars(); redecorate(); setWeather(0,false); rollEvent(); twReset();
   if(phen&&phen.st==='wait') phen=null; if(!start&&!phen) phenRoll();
@@ -3415,6 +3418,7 @@ function enterArea(ai,start){
   if(start){ lbl=`World ${A.w+1}: ${WD.name}`; sub='Pick a power-up to start with. More come in every new area!'; }
   else if(nw){ lbl=(GT==='boss'?'Boss beaten! ':'World boss beaten! ')+`World ${A.w} complete!`; ttl=`World ${A.w+1}: ${WD.name}`; sub=`First stop: ${A.name}. Pick one of these power-ups. They stack!`; }
   else lbl=(GT==='boss'?'Boss beaten! ':'')+`Area ${A.wi+1} of ${WD.n}`;
+  if(jumped) sub='Test mode: you start at the last area of this world. The world boss is coming fast!';
   showChoice(lbl,ttl,sub,choiceOpts,false);
   const T=TWIST[ai]; if(T){ const el=$('chTw'); el.hidden=false; el.style.setProperty('--tc',TWK[T[0]].c); el.innerHTML=`<b>Twist: ${T[1]}</b> · ${twDesc(ai)}`; }
   buildTicks();
@@ -3527,7 +3531,7 @@ function startGame(w){
   state='play'; acc=0; last=performance.now();
   const tag=$('modeTag'); tag.textContent=(GT==='boss'?'Boss · ':'')+MODE.name; tag.style.setProperty('--c',MODE.color);
   buildTrip();
-  if(w>0){ tut=null; tutShow(false); buildTicks(); updateHud(true); uiVis(); sfx('start'); enterArea(runA0,true); phenTest(); return; }
+  if(w>0||(CINE_TEST&&!tutForce)){ tutForce=false; tut=null; tutShow(false); buildTicks(); updateHud(true); uiVis(); sfx('start'); enterArea(runA0,true); phenTest(); return; }
   buildTicks(); show(null); updateHud(true); uiVis();
   tut=null; if(tutForce||tutNew()) tutStart(); else { tutShow(false); twAnnounce(); } tutForce=false; phenTest();
   if(held){ const t=target(); if(t) attach(t); }
