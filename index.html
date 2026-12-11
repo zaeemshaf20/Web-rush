@@ -399,6 +399,18 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <p class="hint" id="overTip"></p>
   </div>
 </div>
+<div class="ov" id="chance" role="alertdialog" aria-labelledby="chT" aria-describedby="chSub">
+  <div class="card ch-card" tabindex="-1">
+    <div class="ch-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#ff5c8a"/><path d="M7 8.2c-1 .2-1.8 1.1-1.9 2.2" stroke="#ffd0dc" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <h2 class="title lil" id="chT">Second chance?</h2>
+    <p class="ch-sub" id="chSub">Keep going right where you are, with full hearts.</p>
+    <button class="cta lil ch-yes" id="chYes" type="button">Keep going <span class="ch-cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg><b id="chCost">1,000</b></span></button>
+    <i class="ch-bar" aria-hidden="true"><em id="chBar"></em></i>
+    <button class="sec-btn ch-no" id="chNo" type="button">No thanks</button>
+    <p class="hint ch-have" id="chHave"></p>
+    <p class="hint ch-keys">Press <kbd>Y</kbd> to keep going or <kbd>N</kbd> to stop</p>
+  </div>
+</div>
 
 <style>
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
@@ -501,6 +513,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="set-row"><span class="sl">Screen shake</span><div class="seg" role="radiogroup" aria-label="Screen shake"><button type="button" role="radio" data-shake="1">Normal</button><button type="button" role="radio" data-shake="0.4">Less</button><button type="button" role="radio" data-shake="0">Off</button></div></div>
       <div class="set-row"><span class="sl">Vibration</span><div class="seg" role="radiogroup" aria-label="Vibration"><button type="button" role="radio" data-vib="1">On</button><button type="button" role="radio" data-vib="0">Off</button></div><p class="set-note" id="vibNote" hidden>This browser doesn't let games vibrate the phone (iPhones never do).</p></div>
       <div class="set-row"><span class="sl">Tips</span><div class="seg" role="radiogroup" aria-label="Tips"><button type="button" role="radio" data-tips="1">On</button><button type="button" role="radio" data-tips="0">Off</button></div></div>
+      <div class="set-row"><span class="sl">Battery saver</span><div class="seg" role="radiogroup" aria-label="Battery saver"><button type="button" role="radio" data-eco="1">On</button><button type="button" role="radio" data-eco="0">Off</button></div><p class="set-note eco-note">Simpler graphics and fewer sparkles. Uses less battery and runs smoother on older phones.</p></div>
     </div>
     <div class="row2"><button class="cta lil" id="setBack" type="button">Done</button></div>
   </div>
@@ -521,7 +534,32 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
 @media (max-width:420px){.set-row{grid-template-columns:92px minmax(0,1fr) auto}.set-row .sl{font-size:14px}}
 @media (max-height:520px){.set-list{gap:5px;margin:6px 0}.set-row{padding:5px 10px}.seg button{min-height:32px}.set-card .title{font-size:26px}}
 @media (max-height:430px){.set-card{padding:10px 14px}.set-card .title{font-size:22px;margin:0}.set-list{gap:4px;margin:4px 0 6px}.set-row{padding:3px 10px;border-radius:12px}.set-row input[type=range]{height:24px}.seg button{min-height:30px}.set-card .row2{margin-top:4px}.set-card .row2 .cta{min-height:40px}}
+@media (max-height:600px){.eco-note{display:none}}
+@media (max-height:340px){.set-card .title{display:none}.set-row{padding:2px 10px}.seg button{min-height:28px}.set-row input[type=range]{height:20px}}
 @media (max-height:310px){.set-card .title{display:none}}
+/* second chance popup */
+.ch-card{width:min(400px,100%);padding:18px 20px 14px;background:rgba(22,18,58,.96);border:2px solid rgba(255,92,138,.6);box-shadow:0 0 50px -8px rgba(255,92,138,.6),0 24px 70px rgba(0,0,0,.5);animation:chIn .25s ease-out}
+.ch-card:focus{outline:none}
+@keyframes chIn{from{transform:scale(.85);opacity:0}}
+.ch-ic{width:58px;height:58px;margin:0 auto 4px;animation:chBeat .8s ease-in-out infinite}
+.ch-ic svg{width:100%;height:100%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+@keyframes chBeat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.14)}40%{transform:scale(.96)}}
+.ch-card .title{font-size:clamp(30px,7.5vw,42px)}
+.ch-sub{color:var(--ink);font-weight:800;font-size:15px;margin:6px auto 12px;max-width:32ch}
+.ch-yes{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 auto}
+.ch-cost{display:inline-flex;align-items:center;gap:4px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(42,15,0,.82);color:var(--gold);font-size:18px}
+.ch-cost svg{width:18px;height:18px}
+.ch-bar{display:block;height:6px;margin:12px 4px 10px;border-radius:9px;background:rgba(255,255,255,.13);overflow:hidden}
+.ch-bar em{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#ff5c8a,#ffd23f)}
+.ch-no{margin:0 auto}
+.ch-have{margin-top:8px}
+.ch-keys{margin-top:4px}
+body.touch .ch-keys{display:none}
+#chance.wait .ch-yes,#chance.wait .ch-no{pointer-events:none;opacity:.6;animation:none}
+@media (prefers-reduced-motion:reduce){.ch-ic,.ch-card{animation:none}}
+@media (max-height:430px){.ch-card{padding:10px 16px 8px}.ch-ic{width:38px;height:38px;margin-bottom:0}.ch-card .title{font-size:26px}.ch-sub{margin:2px auto 8px;font-size:14px}.ch-bar{margin:8px 4px 6px}.ch-yes{min-height:42px;padding:8px 20px}.ch-no{min-height:38px;padding:6px 16px}.ch-have{margin-top:4px}.ch-keys{display:none}}
+@media (max-height:320px){.ch-ic{display:none}}
+@media (orientation:landscape) and (max-height:500px){#chance .ch-card{width:min(440px,100%)}}
 @media (max-width:440px){.set-row{grid-template-columns:84px minmax(0,1fr) auto;padding-left:10px;padding-right:10px}.set-row .sl{font-size:14px;line-height:1.15}.seg{gap:5px}.seg button{font-size:13px;padding:0 2px}}
 </style>
 <div class="ov" id="codeOv" role="dialog" aria-labelledby="ct">
@@ -1031,6 +1069,16 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   body.bossfight .bossbar span{flex:0 1 auto;min-width:0;max-width:52%;overflow:hidden;text-overflow:ellipsis}
   body.bossfight .bossbar .bar{flex:1 1 auto;margin-top:0;height:10px}
 }
+/* upright phones in a boss fight: the boss health bar moves to the very top, next to pause.
+   Score, mission and area box hide; hearts and dashes stay in the corner */
+@media (orientation:portrait){
+  body.bossfight .trip,body.bossfight #areaBox,body.bossfight .hud>div:first-child,body.bossfight .perks{display:none}
+  body.bossfight .hud{justify-content:flex-end;padding-top:max(6px,env(safe-area-inset-top))}
+  body.bossfight .center{top:max(6px,env(safe-area-inset-top))!important;left:max(14px,env(safe-area-inset-left));transform:none;width:calc(100vw - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right)) - 106px)}
+  body.bossfight .bossbar.show{min-height:44px;padding:5px 10px 7px;font-size:13px;line-height:1.2}
+  body.bossfight .bossbar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.bossfight .toast{top:calc(max(6px,env(safe-area-inset-top)) + 116px);bottom:auto}
+}
 @media (orientation:landscape) and (max-height:500px){
   .trip{top:max(4px,env(safe-area-inset-top))}
   .hud{padding-top:calc(max(4px,env(safe-area-inset-top)) + 26px)}
@@ -1321,6 +1369,7 @@ let dpr=1,sc=1,W=1000,VH=600,skyGrads=[],vign=null,skyDots=[];
 let sk=null,state='menu',player=null,anchors=[],picks=[],rings=[],bots=[],shots=[],civs=[],parts=[],texts=[],cars=[],ghosts=[],blds=[],feats=[],fxRings=[],boss=null,ev=null,rare=null,haz=[];
 let camX=0,camY=0,camDX=0,avgVX=0,shake=0,flash=0,time=0,nextX=0,nextBX=0,count=0,meters=0,score=0,stars=0,hearts=3,maxHearts=3,combo=0,comboT=0,mult=1;
 let smashed=0,saved=0,botT=0,civT=0,hitstop=0,dashC=3,mission=null,missionIdx=0,milestone=250,lastCause='',saveTarget=null;
+let chanceN=0,chanceSpent=0,chanceT=0,chanceReady=0;
 let runW=0,runA0=0,won=false,worldOpen=false,reach=0,area=0,areaStart=0,areaPending=false,bossNum=0,bossesBeaten=0,bossWarned=false,runBanked=true,perks=noPerks();
 let nextFX=0,metT=3,simT=0,perfStreak=0,perfects=0,evAt=Infinity,doubleT=0,rareFound=0,heroNew=false;
 let wxI=0,wxT=30,wxKind=null,wind=0,boltT=5,bolt=null,bestProg=0,bestM=0,bestShown=false;
@@ -1344,7 +1393,7 @@ try{
 const bl=k=>boosts[k]||0, rareLen=()=>RARE_LEN+150*bl('long');
 try{ touchMode=matchMedia('(pointer: coarse)').matches; }catch(e){}
 const hinted={}, memBest={}; let grabs=0;
-const SET={mus:1,sfx:1,vib:true,shake:1,tips:true};
+const SET={mus:1,sfx:1,vib:true,shake:1,tips:true,eco:false};
 try{ const o=JSON.parse(localStorage.getItem('ss-set')||'{}'); for(const k in SET) if(k in o) SET[k]=o[k]; }catch(e){}
 function saveSet(){ try{ localStorage.setItem('ss-set',JSON.stringify(SET)); }catch(e){} }
 let tipSeen={}; try{ tipSeen=JSON.parse(localStorage.getItem('ss-tips')||'{}')||{}; }catch(e){}
@@ -1455,7 +1504,7 @@ const botSpdNow=()=>MODE.botSpeed*(1+.1*dl());
 const comboTime=()=>COMBO_T*(1+.5*perks.combo)*(isHero('c-zip')?1.4+.1*hL():1);
 
 function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=SET.eco?1:Math.min(window.devicePixelRatio||1,2);
   const cw=innerWidth, ch=innerHeight;
   cv.width=Math.max(1,Math.round(cw*dpr)); cv.height=Math.max(1,Math.round(ch*dpr));
   cv.style.width=cw+'px'; cv.style.height=ch+'px';
@@ -1593,7 +1642,7 @@ function gainStars(n,x,y){
   else if(isHero('c-pirate')&&Math.random()<.2+.05*hL()){ v*=2; pop(x,y-30,'TREASURE x2!','#ffd23f',.8); }
   stars+=v; return v;
 }
-function burst(x,y,c,n,sp,cols){ for(let i=0;i<n;i++){ const an=Math.random()*TAU, v=Math.random()*sp; parts.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-60,life:rnd(.35,.8),c:cols?pick(cols):c,s:rnd(2,5)}); } }
+function burst(x,y,c,n,sp,cols){ if(SET.eco) n=Math.ceil(n/2); for(let i=0;i<n;i++){ const an=Math.random()*TAU, v=Math.random()*sp; parts.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-60,life:rnd(.35,.8),c:cols?pick(cols):c,s:rnd(2,5)}); } }
 function pop(x,y,s,c,life){ texts.push({x,y,s,c,life:life||1,age:0}); }
 function bigPop(x,y,s,c){ texts.push({x,y,s,c,life:1.2,age:0,big:true}); }
 let toastT=0;
@@ -1762,7 +1811,7 @@ function startRematch(k){
   shopOpen=false; $('shop').classList.remove('show'); if(tut){ tut=null; tutShow(false); }
   runW=A.w; runA0=ai;
   runHero=owned.has(outfit.hero)?outfit.hero:'c-zip'; heroXpStart();
-  resetWorld(); newMission(); runBanked=false; bankedRun=0; treatsBanked=0; runBest0=getBest(); saveT=0;
+  resetWorld(); newMission(); runBanked=false; bankedRun=0; treatsBanked=0; runBest0=getBest(); saveT=0; chanceN=0; chanceSpent=0;
   rm={k,sup:k>=55,t:0,wait:1.8,on:false,res:null};
   area=ai; areaStart=meters; evAt=Infinity; redecorate(); initCars(); setWeather(0,false); twReset();
   const p=player; if(bl('guard')||isHero('c-wizard')) p.shield=true;
@@ -2170,7 +2219,7 @@ function hurt(cause){
   hearts--; p.inv=1.5; buzz(hearts<=0?[120,60,220]:[70,40,70]); doShake(.38); hitstop=Math.max(hitstop,.08); lastCause=cause; sfx('hit'); burst(p.x,p.y,'#ff3c5a',16,240);
   combo=0; mult=1; comboT=0;
   try{ if(touchMode&&navigator.vibrate) navigator.vibrate(60); }catch(e){}
-  if(hearts<=0){ die(); return true; }
+  if(hearts<=0){ if(!offerChance()) die(); return true; }
   return false;
 }
 function bounceKick(p,base){
@@ -2208,6 +2257,37 @@ function streetHit(){
 }
 function endRun(){ if(runBanked) return; bankRun(); runBanked=true; updateBank(); questRunEnd(); }
 function questRunEnd(){ const dm=Math.floor(meters)-qMeters; if(dm>0) qAdd('meters',dm); qMeters=Math.floor(meters); if(meters>=50) qAdd('runs',1); qSave(); }
+// ---------- second chance: pay stars to keep going. 1,000 stars, doubling each time in the same run ----------
+const CHANCE_T=8;
+const chanceCost=()=>1000*2**chanceN;
+function offerChance(){
+  if(rm||won||tut) return false;
+  bankRun(); // this run's stars go in the bank first, so they count
+  const c=chanceCost(); if(bank<c) return false;
+  state='chance'; held=false; clearKeys(); ptrs.clear(); musicStop();
+  chanceT=CHANCE_T; chanceReady=performance.now()+900;
+  $('chCost').textContent=c.toLocaleString();
+  $('chYes').setAttribute('aria-label',`Keep going for ${c.toLocaleString()} stars`);
+  $('chHave').textContent=`You have ${bank.toLocaleString()} stars. The next one costs ${(c*2).toLocaleString()}.`;
+  $('chBar').style.width='100%';
+  const ov=$('chance'); ov.classList.add('wait'); setTimeout(()=>ov.classList.remove('wait'),900);
+  show('chance'); uiVis(); ov.querySelector('.card').focus({preventScroll:true});
+  return true;
+}
+function chanceTick(dt){
+  chanceT-=dt; $('chBar').style.width=Math.max(0,chanceT/CHANCE_T*100)+'%';
+  if(chanceT<=0) chanceNo();
+}
+function chanceYes(){
+  if(state!=='chance'||performance.now()<chanceReady) return;
+  const c=chanceCost(); if(bank<c){ chanceNo(); return; }
+  bank-=c; chanceSpent+=c; chanceN++; saveShop(); updateBank();
+  const p=player; hearts=maxHearts; p.dead=false; p.inv=3; p.att=null; p.ground=null; p.vy=Math.min(p.vy,-1100);
+  for(const s of shots) if(Math.hypot(s.x-p.x,s.y-p.y)<420) s.dead=true;
+  burst(p.x,p.y,'',30,320,['#ffd23f','#ffffff','#ff7fb0','#7df9ff']); pop(p.x,p.y-44,'Second chance!','#ffd23f',1.6); sfx('heart'); sfx('power');
+  state='play'; held=false; last=performance.now(); acc=0; show(null); musicStart(); uiVis(); updateHud(true);
+}
+function chanceNo(){ if(state!=='chance') return; show(null); die(); }
 function die(){
   if(tut){ tut=null; tutShow(false); }
   const p=player; state='over'; p.dead=true; p.att=null; p.rocket=0; p.ground=null; musicStop();
@@ -2224,7 +2304,7 @@ function die(){
   if(treats>0) cells.push([treats,'treats']);
   $('res').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
   $('rBest').textContent=isBest&&s>0?'New best score!':'Best: '+Math.max(best,s).toLocaleString();
-  $('rBank').textContent=(stars>0?`+${stars} stars for the shop (you have ${bank.toLocaleString()})`:`You have ${before.toLocaleString()} stars to spend in the shop`)+(treats>0?` · +${treats} treats for the Treat Shop (you have ${treatBank.toLocaleString()})`:'');
+  $('rBank').textContent=(stars>0?`+${stars} stars for the shop (you have ${bank.toLocaleString()})`:`You have ${before.toLocaleString()} stars to spend in the shop`)+(treats>0?` · +${treats} treats for the Treat Shop (you have ${treatBank.toLocaleString()})`:'')+(chanceSpent?` · ${chanceSpent.toLocaleString()} spent on ${chanceN>1?chanceN+' second chances':'a second chance'}`:'');
   $('overTip').textContent=pick(TIPS);
   { const it=findItem('hero',runHero), L=heroLv(runHero), x=heroXp[runHero]||0, mx=L>=HMAX, pct=mx?100:Math.round((x-HLV[L-1])/(HLV[L]-HLV[L-1])*100), el=$('rHero');
     el.classList.toggle('up',!!runLvUp);
@@ -3569,7 +3649,7 @@ function startGame(w){
   w=Math.max(0,Math.min(reach,Math.floor(w)||0)); runW=w; runA0=WORLDS[w].a0;
   shopOpen=false; $('shop').classList.remove('show');
   runHero=owned.has(outfit.hero)?outfit.hero:'c-zip'; heroXpStart();
-  resetWorld(); newMission(); runBanked=false; bankedRun=0; treatsBanked=0; runBest0=getBest(); saveT=0; rollEvent();
+  resetWorld(); newMission(); runBanked=false; bankedRun=0; treatsBanked=0; runBest0=getBest(); saveT=0; chanceN=0; chanceSpent=0; rollEvent();
   const p=player; if(bl('guard')||isHero('c-wizard')) p.shield=true;
   const hi=findItem('hero',runHero); if(hi&&hi.pow) pop(p.x+46,p.y-44,`Lv ${runLv} power: ${heroPow(runHero,runLv)}`,'#ffe066',2.6);
   state='play'; acc=0; last=performance.now();
@@ -3901,7 +3981,7 @@ function tidy(){
 }
 function fx(dt){
   for(const q of parts){ q.x+=q.vx*dt; q.y+=q.vy*dt; q.vy+=(q.g==null?500:q.g)*dt; q.life-=dt; }
-  parts=parts.filter(q=>q.life>0);
+  parts=parts.filter(q=>q.life>0); if(SET.eco&&parts.length>70) parts.splice(0,parts.length-70);
   for(const t of texts){ t.y-=(t.big?22:38)*dt; t.life-=dt; t.age+=dt; }
   texts=texts.filter(t=>t.life>0);
   for(const g of ghosts) g.life-=dt;
@@ -3912,7 +3992,7 @@ function fx(dt){
   shake=Math.max(0,shake-dt); flash=Math.max(0,flash-dt);
   const p=player; if(!p) return;
   if(p.catchT>0) p.catchT-=dt;
-  if(state==='play'&&(p.dashT>0||p.rocket>0||Math.hypot(p.vx,p.vy)>1050)) ghosts.push({x:p.x,y:p.y,life:.25});
+  if(state==='play'&&(p.dashT>0||p.rocket>0||Math.hypot(p.vx,p.vy)>1050)&&!(SET.eco&&ghosts.length>3)) ghosts.push({x:p.x,y:p.y,life:.25});
   if(state==='play'&&p.rocket>0) for(let i=0;i<2;i++) parts.push({x:p.x-14,y:p.y+4,vx:-rnd(150,300),vy:rnd(-60,60),life:rnd(.15,.35),c:pick(['#ffd23f','#ff7a1a','#fff3c4']),s:rnd(3,6)});
   if(state==='play'&&p.inWin&&Math.random()<dt*30) parts.push({x:p.x+rnd(-10,10),y:p.y+rnd(-14,10),vx:rnd(-40,40),vy:rnd(-90,-30),life:rnd(.2,.4),c:pick(['#ffd23f','#fff3a0']),s:rnd(2,3.5)});
   if(state==='play'&&OC&&OC.fx&&!p.dead&&Math.random()<dt*(OC.fx==='ghost'?12:20)){ const k=OC.fx; parts.push({x:p.x+rnd(-8,8),y:p.y+rnd(-12,10),vx:rnd(-50,10),vy:k==='ghost'?rnd(-50,-20):rnd(-40,20),g:k==='ghost'?-30:60,life:rnd(.4,.8),c:k==='sparkle'?pick(['#ffd23f','#fff3a0','#ffffff']):k==='stars'?pick(['#7df9ff','#ffffff','#ff9ad5','#c9a4ff']):'rgba(228,234,255,.75)',s:rnd(2,4)}); }
@@ -5394,7 +5474,7 @@ function musicTick(){
 }
 
 // ---------- HUD and menus ----------
-function show(id){ for(const o of ['menu','paused','over','choose']) $(o).classList.toggle('show',o===id); if(id==='menu') renderWorldsBtn(); const dim=id==='menu'; $('hud').classList.toggle('dim',dim); $('center').classList.toggle('dim',dim); $('trip').classList.toggle('dim',dim); }
+function show(id){ for(const o of ['menu','paused','over','choose','chance']) $(o).classList.toggle('show',o===id); if(id==='menu') renderWorldsBtn(); const dim=id==='menu'; $('hud').classList.toggle('dim',dim); $('center').classList.toggle('dim',dim); $('trip').classList.toggle('dim',dim); }
 function uiVis(){ const pl=touchMode&&state==='play'; $('dashBtn').classList.toggle('show',pl); $('flipBtn').classList.toggle('show',pl); $('pad').classList.toggle('show',pl); document.body.classList.toggle('touch',touchMode); if(state!=='play') $('saveBtn').classList.remove('show'); saveShown=false; }
 function buildTrip(){ const w=curA().w, WD=WORLDS[w], NA=WD.n, g=AREAS.slice(WD.a0,WD.a0+NA).map((a,i)=>`${a.trip} ${(i/NA*100).toFixed(3)}% ${((i+1)/NA*100).toFixed(3)}%`).join(','); $('tripBase').style.background=$('tripFill').style.background=`linear-gradient(90deg,${g})`; $('trip').style.setProperty('--n',NA); $('tripW').textContent=`World ${w+1} · ${WD.name}`; tripKey=''; }
 let hudKey='', comboShown=false, saveShown=false, perkKey='', tripKey='';
@@ -5794,6 +5874,7 @@ addEventListener('keydown',e=>{
   if(askOpen){ if(e.code==='Escape'){ e.preventDefault(); closeAsk(true); } return; }
   if(setOpen){ if(e.code==='Escape'){ e.preventDefault(); closeSet(); } return; }
   if(chestOpen){ if(e.code==='Enter'||e.code==='Space'||e.code==='Escape'||e.code==='NumpadEnter'){ e.preventDefault(); claimChest(); } return; }
+  if(state==='chance'){ if(e.target&&e.target.closest&&e.target.closest('#chance button')&&(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')) return; if(e.code!=='Tab') e.preventDefault(); if(e.repeat) return; if(e.code==='KeyY') chanceYes(); else if(e.code==='KeyN'||e.code==='Escape') chanceNo(); return; }
   if(state==='choose'){ const k={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code]; if(k!=null){ e.preventDefault(); pickChoice(k); } return; }
   if(shopOpen){ if(e.code==='Escape'){ closeShop(); } return; }
   if(codeOpen){ if(e.code==='Escape'){ e.preventDefault(); closeCode(); } return; }
@@ -5841,6 +5922,8 @@ $('shopTile').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur();
 $('treatTile').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('treat'); });
 $('shopBack').addEventListener('click',e=>{ e.currentTarget.blur(); closeShop(); });
 $('menuBtn').addEventListener('click',e=>{ e.currentTarget.blur(); goMenu(); });
+$('chYes').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); chanceYes(); });
+$('chNo').addEventListener('click',e=>{ e.currentTarget.blur(); chanceNo(); });
 $('overMenu').addEventListener('click',e=>{ e.currentTarget.blur(); const r=rm; goMenu(); if(r) openWorldList('b'); });
 $('muteBtn').addEventListener('click',e=>{ initAudio(); toggleMute(); e.currentTarget.blur(); });
 $('pauseBtn').addEventListener('click',e=>{ togglePause(); e.currentTarget.blur(); });
@@ -5855,6 +5938,7 @@ function renderSet(){
   for(const b of document.querySelectorAll('#setOv [data-shake]')){ const on=Math.abs(+b.dataset.shake-SET.shake)<.01; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }
   for(const b of document.querySelectorAll('#setOv [data-vib]')){ const on=canVib&&(b.dataset.vib==='1')===!!SET.vib; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); b.disabled=!canVib; }
   for(const b of document.querySelectorAll('#setOv [data-tips]')){ const on=(b.dataset.tips==='1')===!!SET.tips; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }
+  for(const b of document.querySelectorAll('#setOv [data-eco]')){ const on=(b.dataset.eco==='1')===!!SET.eco; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }
   $('vibNote').hidden=canVib;
 }
 function openSet(){
@@ -5875,6 +5959,7 @@ $('setOv').addEventListener('click',e=>{
   const b=e.target.closest('.seg button'); if(!b||b.disabled) return;
   if(b.dataset.shake!=null){ SET.shake=+b.dataset.shake; shake=0; doShake(.25); }
   if(b.dataset.vib!=null){ SET.vib=b.dataset.vib==='1'; if(SET.vib&&canVib) try{ navigator.vibrate(40); }catch(err){} }
+  if(b.dataset.eco!=null){ const was=!!SET.eco; SET.eco=b.dataset.eco==='1'; if(SET.eco!==was){ resize(); if(SET.eco&&parts.length>70) parts.splice(0,parts.length-70); } }
   if(b.dataset.tips!=null){ SET.tips=b.dataset.tips==='1'; if(SET.tips){ tipSeen={}; for(const k in hinted) delete hinted[k]; try{ localStorage.removeItem('ss-tips'); }catch(err){} } }
   saveSet(); renderSet(); initAudio(); sfx('equip');
 });
@@ -6049,6 +6134,7 @@ $('appBtn').addEventListener('click',e=>{
 
 // ---------- loop ----------
 function frame(now){
+  if(SET.eco&&now-last<14){ requestAnimationFrame(frame); return; } // battery saver: no more than about 60 frames a second
   const dt=Math.min(.05,(now-last)/1000); last=now;
   let sdt=dt;
   if(hitstop>0){ hitstop-=dt; sdt=dt*.12; }
@@ -6058,7 +6144,8 @@ function frame(now){
     while(acc>=STEP&&n<12&&state==='play'){ update(STEP); acc-=STEP; n++; }
     if(state==='play') tidy();
   }
-  if(state!=='paused'&&state!=='choose'){ time+=dt; fx(sdt); } else time+=dt*.3;
+  if(state!=='paused'&&state!=='choose'&&state!=='chance'){ time+=dt; fx(sdt); } else time+=dt*.3;
+  if(state==='chance') chanceTick(dt);
   if(state==='cine') cineUpdate(dt);
   if(state!=='menu') updateHud();
   if(state==='cine'&&cine) cineDraw(); else draw();
