@@ -1013,6 +1013,16 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @keyframes askUp{from{transform:translateY(40px);opacity:0}}
 @keyframes askIn{from{opacity:0}}
 @media (orientation:landscape) and (max-height:500px){.ask{align-items:center}.ask-card{width:min(460px,100%);padding:10px 16px 4px}.ask-ic{width:42px;height:42px;margin-bottom:4px;border-radius:11px}.ask-t{font-size:22px}.ask-sub{display:none}.ask-copy{margin-top:6px}.ask-note{font-size:12px;line-height:1.3}.ask-steps{gap:6px}.ask-steps li{padding:6px 10px;font-size:14px}.ask-note{margin-top:5px}}
+/* sideways phones in a boss fight: clear the screen. Only a slim boss health bar on the very top,
+   plus pause, hearts and dashes small in the corner */
+@media (orientation:landscape) and (max-height:600px){
+  body.bossfight .trip,body.bossfight #areaBox,body.bossfight .hud>div:first-child,body.bossfight .perks{display:none}
+  body.bossfight .hud{padding-top:max(4px,env(safe-area-inset-top))}
+  body.bossfight .center{top:max(4px,env(safe-area-inset-top))!important;width:min(440px,46vw)}
+  body.bossfight .bossbar.show{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;font-size:12px;line-height:1.2;white-space:nowrap}
+  body.bossfight .bossbar span{flex:0 1 auto;min-width:0;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+  body.bossfight .bossbar .bar{flex:1 1 auto;margin-top:0;height:10px}
+}
 @media (orientation:landscape) and (max-height:500px){
   .trip{top:max(4px,env(safe-area-inset-top))}
   .hud{padding-top:calc(max(4px,env(safe-area-inset-top)) + 26px)}
@@ -5380,7 +5390,7 @@ function show(id){ for(const o of ['menu','paused','over','choose']) $(o).classL
 function uiVis(){ const pl=touchMode&&state==='play'; $('dashBtn').classList.toggle('show',pl); $('flipBtn').classList.toggle('show',pl); $('pad').classList.toggle('show',pl); document.body.classList.toggle('touch',touchMode); if(state!=='play') $('saveBtn').classList.remove('show'); saveShown=false; }
 function buildTrip(){ const w=curA().w, WD=WORLDS[w], NA=WD.n, g=AREAS.slice(WD.a0,WD.a0+NA).map((a,i)=>`${a.trip} ${(i/NA*100).toFixed(3)}% ${((i+1)/NA*100).toFixed(3)}%`).join(','); $('tripBase').style.background=$('tripFill').style.background=`linear-gradient(90deg,${g})`; $('trip').style.setProperty('--n',NA); $('tripW').textContent=`World ${w+1} · ${WD.name}`; tripKey=''; }
 let hudKey='', comboShown=false, saveShown=false, perkKey='', tripKey='';
-let hudLay='';
+let hudLay='', bossFightOn=false;
 function layoutHud(){
   const c=$('center'), t=$('toast');
   if(innerWidth>760||(innerWidth>innerHeight&&innerHeight<=500)){ if(c.style.top){ c.style.top=''; t.style.top=''; } return; }
@@ -5435,7 +5445,8 @@ function updateHud(force){
   if(showC){ $('cMult').textContent='x'+mult; $('cCount').textContent=combo+' combo'; $('cBar').style.width=(comboT/comboTime()*100)+'%'; }
   const bb=$('bossBar'), bl=boss&&boss.alive;
   bb.classList.toggle('show',!!bl); if(!bl) bb.classList.remove('rage');
-  if(bl){ let hp=0,mx=0; for(const s of boss.spots){ hp+=Math.max(0,s.hp); mx+=s.max; } $('bName').textContent=`${rm?'Rematch':boss.sup?'SUPER BOSS':GT==='boss'?'Boss '+boss.num:'World boss'} · ${boss.name}`+(boss.rage?' · RAGE!':''); bb.classList.toggle('rage',!!boss.rage); $('bHp').style.width=(hp/mx*100)+'%'; }
+  const bf=!!bl&&state!=='menu'; if(bf!==bossFightOn){ bossFightOn=bf; document.body.classList.toggle('bossfight',bf); }
+  if(bl){ let hp=0,mx=0; for(const s of boss.spots){ hp+=Math.max(0,s.hp); mx+=s.max; } $('bName').textContent=`${rm?'Rematch':boss.sup?'SUPER BOSS':GT==='boss'?'Boss '+boss.num:'World boss'} · ${boss.name}`+(rm&&rm.on?` · ${fmtT(rm.t)}`:'')+(boss.rage?' · RAGE!':''); bb.classList.toggle('rage',!!boss.rage); $('bHp').style.width=(hp/mx*100)+'%'; }
   const sv=touchMode&&state==='play'&&!!saveTarget;
   if(sv!==saveShown){ saveShown=sv; $('saveBtn').classList.toggle('show',sv); }
   const pw=$('pw');
