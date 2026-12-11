@@ -267,6 +267,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <div class="hm-left">
       <button class="hm-tile daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Daily</span><i class="dot" id="dailyDot" hidden></i></button>
       <button class="hm-tile quest" id="questBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.8" width="16" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.6 8.2l1.5 1.5 2.6-2.8M7.6 14.2l1.5 1.5 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8.6h3M14 14.6h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Quests</span><i class="dot" id="questDot" hidden></i></button>
+      <button class="hm-tile shop" id="shopTile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 10.5h14.8v9.7a1.8 1.8 0 0 1-1.8 1.8H6.4a1.8 1.8 0 0 1-1.8-1.8z" fill="#ffe9c4"/><rect x="9.6" y="14.4" width="4.8" height="7.6" rx="1" fill="#2b63d9"/><path d="M3 5.6 4.8 2h14.4L21 5.6v2.2a2.9 2.9 0 0 1-4.5 2.4 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A2.9 2.9 0 0 1 3 7.8z" fill="#ff5c8a"/><path d="M7.5 2.2l-.6 6.9M12 2.2v6.9M16.5 2.2l.6 6.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span>Shop</span></button>
     </div>
     <div class="hm-mid">
       <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
@@ -699,6 +700,8 @@ body{position:fixed;inset:0}
 .hm-tile span,.hm-side b{font:400 clamp(12px,2.9vmin,17px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .hm-tile.daily svg{color:var(--teal)}
 .hm-tile.quest svg{color:var(--gold)}
+.hm-tile.shop{border-color:rgba(255,210,63,.75);box-shadow:var(--lift),0 0 18px -6px var(--gold)}
+.hm-tile.shop span{color:var(--gold)}
 .hm-tile.daily.ready{border-color:var(--teal);box-shadow:var(--lift),0 0 22px -4px var(--teal)}
 .hm-tile.quest.ready{border-color:var(--gold);box-shadow:var(--lift),0 0 22px -4px var(--gold)}
 .hm-tile .dot{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:8px;background:#ff3c5a;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 12px rgba(255,60,90,.7)}
@@ -750,9 +753,9 @@ body{position:fixed;inset:0}
 /* narrow landscape phones: icon-only top-right buttons (labels stay for screen readers) */
 @media (orientation:landscape) and (max-width:700px){.hm-bot{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr)}}
 @media (orientation:landscape) and (max-width:640px){.hm-sq{padding:4px}.hm-sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hm-sq svg{width:calc(var(--sq)*.5);height:calc(var(--sq)*.5)}.hm-pill{min-width:84px}.hm-cur{gap:16px}}
-/* phones held upright: tiles move into one row under the hero, panels stack */
+/* phones held upright: the six tiles sit in two rows of three under the hero, panels stack */
 @media (orientation:portrait){
-  .hm{--t:clamp(50px,14.5vw,72px);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "mid mid" "left right" "bot bot"}
+  .hm{--t:clamp(50px,14.5vw,72px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"top" "mid" "left" "right" "bot"}
   .hm{--sq:clamp(42px,12vw,54px)}
   .hm-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id sys" "cur cur";row-gap:14px}
   .hm-id{justify-self:stretch}
@@ -760,12 +763,10 @@ body{position:fixed;inset:0}
   .hm-sys{align-self:stretch;align-items:center}
   .hm-cur{gap:30px}
   .hm-pill{min-width:clamp(96px,30vw,140px)}
-  .hm-left,.hm-right{flex-direction:row;align-items:flex-end;gap:10px}
-  .hm-left{justify-content:flex-start}
-  .hm-right{justify-content:flex-end}
-  .hm-left,.hm-right{gap:6px}
-  .hm-tile,.hm-side{width:calc((100vw - 56px)/5);padding:4px 2px}
-  .hm-tile span,.hm-side b{font-size:min(14px,calc((100vw - 56px)/26.5 - 2px));letter-spacing:0}
+  .hm-left,.hm-right{flex-direction:row;align-items:stretch;justify-content:stretch;gap:8px}
+  .hm-tile,.hm-side{flex:1 1 0;width:auto;padding:4px 2px}
+  .hm-tile svg,.hm-side svg{width:calc(var(--t)*.42);height:calc(var(--t)*.42)}
+  .hm-tile span,.hm-side b{font-size:clamp(11px,3.4vw,15px);letter-spacing:.2px}
   .hm-bot{grid-template-columns:minmax(0,1fr);gap:10px}
   #menu .hm-play{height:auto;min-height:clamp(60px,9vh,84px)}
 }
@@ -776,6 +777,8 @@ body{position:fixed;inset:0}
   .mode-btn small,.gt-btn .gs{display:none}
   .mode-btn,.gt-btn{min-height:38px}
   .hm-bot{gap:8px}
+  .hm{--t:46px}
+  .hm-tile svg,.hm-side svg{width:18px;height:18px}
   #menu .hm-play{min-height:56px;font-size:clamp(30px,10vw,44px)}
 }
 .inv-card{width:min(720px,100%);display:flex;flex-direction:column;overflow:hidden}
@@ -1592,7 +1595,7 @@ let toastT=0;
 let toastAt=-1e9, tipAt=-1e9;
 function toast(s,tip){ const t=$('toast'); t.textContent=s; t.classList.add('show'); clearTimeout(toastT); if(!tip) toastAt=performance.now(); toastT=setTimeout(()=>t.classList.remove('show'),tip?Math.max(2600,s.length*50):Math.max(3200,s.length*62)); }
 function hint(k,s){
-  if(hinted[k]||tutOn()) return;
+  if(hinted[k]||tutOn()||(boss&&boss.alive)) return;
   if(!SET.tips||(tipSeen[k]||0)>=2){ hinted[k]=1; return; }
   const now=performance.now(); if(now-tipAt<12000||now-toastAt<2500) return;
   hinted[k]=1; tipAt=now; tipSeen[k]=(tipSeen[k]||0)+1; try{ localStorage.setItem('ss-tips',JSON.stringify(tipSeen)); }catch(e){}
@@ -3091,7 +3094,7 @@ function spawnBoss(kf,sup){
   boss={k,name:tpl.name,rx:tpl.rx,ry:tpl.ry,ext:tpl.ext,clr:tpl.clr,x:camX+W+260,y:200,t:0,phase:'cruise',phT:4,atkT:2.6,atkN:0,warn:0,flash:0,spots,bodies:[],segs:[],alive:true,dying:0,num:bossNum+1,laser:null,ly:200,sup:!!sup};
   bossNum++; bossWarned=false; layoutBoss(boss);
   for(const b of bots) if(b.x>camX+W*.5) b.dead=true;
-  sfx('siren'); toast(rm?`Go! Beat ${boss.name} as fast as you can!`:sup?`SUPER BOSS: ${boss.name}! This one is very tough. Dash into the glowing weak spots`:`${GT==='boss'?'Boss '+boss.num:'World boss'}: ${boss.name}! Dash into the glowing weak spots`);
+  sfx('siren'); toast(rm?`Go! Beat ${boss.name} as fast as you can!`:sup?`SUPER BOSS: ${boss.name}!`:`${GT==='boss'?'Boss '+boss.num:'World boss'}: ${boss.name}!`);
   hint('boss',touchMode?'Boss fight! Get close and tap DASH. Your dash aims for the glowing weak spots':'Boss fight! Get close and press Shift or X. Your dash aims for the glowing weak spots');
 }
 function layoutBoss(b){
@@ -5829,6 +5832,7 @@ $('items').addEventListener('click',e=>{ const b=e.target.closest('.item'); if(b
 $('picks').addEventListener('click',e=>{ const b=e.target.closest('.pick-btn'); if(b) pickChoice(+b.dataset.i); });
 $('shopBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('star'); });
 $('treatBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('treat'); });
+$('shopTile').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('star'); });
 $('shopBack').addEventListener('click',e=>{ e.currentTarget.blur(); closeShop(); });
 $('menuBtn').addEventListener('click',e=>{ e.currentTarget.blur(); goMenu(); });
 $('overMenu').addEventListener('click',e=>{ e.currentTarget.blur(); const r=rm; goMenu(); if(r) openWorldList('b'); });
