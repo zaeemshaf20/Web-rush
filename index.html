@@ -267,7 +267,8 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <div class="hm-left">
       <button class="hm-tile daily" id="dailyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="4.5" rx="1.2" fill="currentColor"/><rect x="4.8" y="13" width="14.4" height="8" rx="1.2" fill="currentColor" opacity=".7"/><path d="M12 8.5V21" stroke="#0b0d2e" stroke-width="2.2"/><path d="M12 8.5C10.2 4.6 6.4 4.4 6.4 6.8S9.8 8.5 12 8.5zm0 0c1.8-3.9 5.6-4.1 5.6-1.7S14.2 8.5 12 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Daily</span><i class="dot" id="dailyDot" hidden></i></button>
       <button class="hm-tile quest" id="questBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.8" width="16" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.6 8.2l1.5 1.5 2.6-2.8M7.6 14.2l1.5 1.5 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8.6h3M14 14.6h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Quests</span><i class="dot" id="questDot" hidden></i></button>
-      <button class="hm-tile shop" id="shopTile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 10.5h14.8v9.7a1.8 1.8 0 0 1-1.8 1.8H6.4a1.8 1.8 0 0 1-1.8-1.8z" fill="#ffe9c4"/><rect x="9.6" y="14.4" width="4.8" height="7.6" rx="1" fill="#2b63d9"/><path d="M3 5.6 4.8 2h14.4L21 5.6v2.2a2.9 2.9 0 0 1-4.5 2.4 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A2.9 2.9 0 0 1 3 7.8z" fill="#ff5c8a"/><path d="M7.5 2.2l-.6 6.9M12 2.2v6.9M16.5 2.2l.6 6.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span>Shop</span></button>
+      <button class="hm-tile shop" id="shopTile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.74-5.1 4.68 1.4 6.82L12 17.1l-6.1 3.4 1.4-6.82L2.2 9l6.9-.74z" fill="#ffd23f"/></svg><span>Star Shop</span></button>
+      <button class="hm-tile tshop" id="treatTile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12L2 7.5v9zM16.5 12L22 7.5v9z" fill="#ff5c8a"/><circle cx="12" cy="12" r="6" fill="#ffe1f0"/><path d="M8.6 8.4c1.5 2 1.5 5.2 0 7.2M12 6v12M15.4 8.4c-1.5 2-1.5 5.2 0 7.2" stroke="#ff5c8a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Treat Shop</span></button>
     </div>
     <div class="hm-mid">
       <p class="hint save-warn" id="saveWarn" hidden>This browser is not keeping saves (private mode or an app's built-in browser?), so stars vanish when you close it. Open the link in Chrome or Safari, or use a backup code.</p>
@@ -692,16 +693,18 @@ body{position:fixed;inset:0}
 .hm-sq:active,.hm-tile:active,.hm-side:active{transform:translateY(2px)}
 /* side columns */
 .hm-left,.hm-right{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3.4vmin,22px)}
-.hm-left{grid-area:left;align-items:flex-start}
+.hm-left{grid-area:left;display:grid;grid-template-columns:repeat(2,auto);align-content:center;justify-content:start}
 .hm-right{grid-area:right;align-items:flex-end}
 .hm-tile,.hm-side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--t);border-radius:16px;background:var(--pnl);border:var(--edge);box-shadow:var(--lift);color:var(--ink);transition:transform .1s}
-.hm-tile{width:var(--t);padding:4px 2px}
+.hm-tile{min-width:var(--t);padding:4px 7px}
 .hm-tile svg{width:46%;height:46%;flex:none}
 .hm-tile span,.hm-side b{font:400 clamp(12px,2.9vmin,17px)/1 "Lilita One",Nunito,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .hm-tile.daily svg{color:var(--teal)}
 .hm-tile.quest svg{color:var(--gold)}
 .hm-tile.shop{border-color:rgba(255,210,63,.75);box-shadow:var(--lift),0 0 18px -6px var(--gold)}
 .hm-tile.shop span{color:var(--gold)}
+.hm-tile.tshop{border-color:rgba(255,143,198,.75);box-shadow:var(--lift),0 0 18px -6px #ff8fc6}
+.hm-tile.tshop span{color:#ff9ad5}
 .hm-tile.daily.ready{border-color:var(--teal);box-shadow:var(--lift),0 0 22px -4px var(--teal)}
 .hm-tile.quest.ready{border-color:var(--gold);box-shadow:var(--lift),0 0 22px -4px var(--gold)}
 .hm-tile .dot{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:8px;background:#ff3c5a;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 12px rgba(255,60,90,.7)}
@@ -743,17 +746,19 @@ body{position:fixed;inset:0}
 @media (orientation:landscape){.hm{--t:clamp(40px,min(15vmin,calc((100vh - 200px)/3.5)),84px)}}
 @media (orientation:landscape) and (max-height:340px){
   .hm-left,.hm-right{gap:7px}
-  .hm-tile,.hm-side{flex-direction:row;justify-content:flex-start;gap:7px;width:auto;min-width:124px;height:32px;padding:3px 8px 3px 9px}
-  .hm-left .hm-tile{min-width:108px}
-  .hm-tile svg,.hm-side svg{width:19px;height:19px}
-  .hm-tile span,.hm-side b{font-size:13px}
+  .hm-side{flex-direction:row;justify-content:flex-start;gap:7px;width:auto;min-width:124px;height:32px;padding:3px 8px 3px 9px}
+  .hm-side svg{width:19px;height:19px}
+  .hm-side b{font-size:13px}
+  .hm-tile{gap:2px;padding:3px 6px}
+  .hm-tile svg{width:16px;height:16px}
+  .hm-tile span{font-size:11px}
   .hm-tile .dot{top:-7px;right:-7px}
   .hm-side .pn{position:static;order:3;margin-left:auto;min-width:0;padding:3px 6px 2px;font-size:11px;border-width:1.5px}
 }
 /* narrow landscape phones: icon-only top-right buttons (labels stay for screen readers) */
 @media (orientation:landscape) and (max-width:700px){.hm-bot{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr)}}
 @media (orientation:landscape) and (max-width:640px){.hm-sq{padding:4px}.hm-sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hm-sq svg{width:calc(var(--sq)*.5);height:calc(var(--sq)*.5)}.hm-pill{min-width:84px}.hm-cur{gap:16px}}
-/* phones held upright: the six tiles sit in two rows of three under the hero, panels stack */
+/* phones held upright: tiles sit in two rows under the hero (four on top, three below), panels stack */
 @media (orientation:portrait){
   .hm{--t:clamp(50px,14.5vw,72px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"top" "mid" "left" "right" "bot"}
   .hm{--sq:clamp(42px,12vw,54px)}
@@ -763,10 +768,10 @@ body{position:fixed;inset:0}
   .hm-sys{align-self:stretch;align-items:center}
   .hm-cur{gap:30px}
   .hm-pill{min-width:clamp(96px,30vw,140px)}
-  .hm-left,.hm-right{flex-direction:row;align-items:stretch;justify-content:stretch;gap:8px}
+  .hm-left,.hm-right{display:flex;flex-direction:row;align-items:stretch;justify-content:stretch;gap:8px}
   .hm-tile,.hm-side{flex:1 1 0;width:auto;padding:4px 2px}
   .hm-tile svg,.hm-side svg{width:calc(var(--t)*.42);height:calc(var(--t)*.42)}
-  .hm-tile span,.hm-side b{font-size:clamp(11px,3.4vw,15px);letter-spacing:.2px}
+  .hm-tile span,.hm-side b{font-size:clamp(10px,3.2vw,15px);letter-spacing:0}
   .hm-bot{grid-template-columns:minmax(0,1fr);gap:10px}
   #menu .hm-play{height:auto;min-height:clamp(60px,9vh,84px)}
 }
@@ -5833,6 +5838,7 @@ $('picks').addEventListener('click',e=>{ const b=e.target.closest('.pick-btn'); 
 $('shopBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('star'); });
 $('treatBtn').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('treat'); });
 $('shopTile').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('star'); });
+$('treatTile').addEventListener('click',e=>{ initAudio(); e.currentTarget.blur(); openShop('treat'); });
 $('shopBack').addEventListener('click',e=>{ e.currentTarget.blur(); closeShop(); });
 $('menuBtn').addEventListener('click',e=>{ e.currentTarget.blur(); goMenu(); });
 $('overMenu').addEventListener('click',e=>{ e.currentTarget.blur(); const r=rm; goMenu(); if(r) openWorldList('b'); });
