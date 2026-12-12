@@ -343,7 +343,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
     <h2 class="title lil" id="ht">How to play</h2>
       <div class="ctrl">
       <div class="row kb"><div class="k"><kbd>Space</kbd><kbd>Click</kbd></div><div><b>Hold</b> <span>to swing,</span> <b>let go on the upswing</b> <span>for a PERFECT boost. Tap on a roof to jump</span></div></div>
-      <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you). Hold ← or → while you dash to pick a side</span></div></div>
+      <div class="row kb"><div class="k"><kbd>Shift</kbd><kbd>X</kbd><kbd>Right-click</kbd></div><div><b>Dash</b> <span>to smash bots, crystals and boss weak spots (it aims for you). Swinging into them fast works too. Hold ← or → while you dash to pick a side</span></div></div>
       <div class="row kb"><div class="k"><kbd>C</kbd><kbd>Q</kbd></div><div><b>Flip</b> <span>to do your trick in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row kb"><div class="k"><kbd>E</kbd><kbd>F</kbd></div><div><b>Save</b> <span>a falling person when you are close</span></div></div>
       <div class="row kb"><div class="k"><kbd>→</kbd><kbd>←</kbd><kbd>↓</kbd></div><div><b>Hold → to run</b> <span>(Zip only moves when you do), ← to walk back, ↓ to dive</span></div></div>
@@ -351,7 +351,7 @@ body.touch .row.kb,body:not(.touch) .row.tc{display:none}
       <div class="row kb"><div class="k"><kbd>P</kbd><kbd>M</kbd><kbd>R</kbd></div><div><span>Pause · Mute · Restart</span></div></div>
       <div class="row tc"><div class="k"><kbd>Hold screen</kbd></div><div><b>Swing</b><span>, let go on the upswing for a PERFECT boost, tap on a roof to jump</span></div></div>
       <div class="row tc"><div class="k"><kbd>Auto run</kbd></div><div><b>You run forward by yourself.</b><span> Just swing, fly and flip. Your web lifts you over rooftops by itself</span></div></div>
-      <div class="row tc"><div class="k"><kbd>Swing fast</kbd></div><div><b>Smash</b> <span>bots and crystals by flying into them fast</span></div></div>
+      <div class="row tc"><div class="k"><kbd>Swing fast</kbd></div><div><b>Smash</b> <span>bots, crystals and a boss's glowing weak spots by flying into them fast</span></div></div>
       <div class="row tc"><div class="k"><kbd>FLIP</kbd></div><div><b>Trick</b> <span>in the air. Do a few before you land for bonus stars. Get new tricks in the Shop</span></div></div>
       <div class="row tc"><div class="k"><kbd>SAVE</kbd></div><div><b>Save</b> <span>falling people</span></div></div>
     </div>
@@ -1272,7 +1272,7 @@ const PERKS={
   heart:  {name:'Extra Hearts', short:'Hearts', col:'#ff4d8d',max:9,desc:'+2 hearts right now and 2 more heart slots'},
   swing:  {name:'Turbo Swing',  short:'Swing',  col:'#2ff3e0',max:5,desc:'Faster swings and a longer grapple line'},
   dash:   {name:'Power Dash',   short:'Dash',   col:'#ffd23f',max:3,desc:'+1 dash charge and faster recharge'},
-  boss:   {name:'Boss Buster',  short:'Boss dmg',col:'#ff5c8a',max:5,desc:'Your dashes hurt bosses 50% more',only:'boss'},
+  boss:   {name:'Boss Buster',  short:'Boss dmg',col:'#ff5c8a',max:5,desc:'Your hits hurt bosses 50% more',only:'boss'},
   magnet: {name:'Star Pull',    short:'Pull',   col:'#ff7fb0',max:4,desc:'Nearby stars always fly to you'},
   combo:  {name:'Combo Keeper', short:'Combo',  col:'#c9a4ff',max:4,desc:'Your combo lasts 50% longer'},
   shield: {name:'Bubble Guard', short:'Guard',  col:'#7df9ff',max:1,desc:'A free shield now and in every new area'},
@@ -2337,7 +2337,7 @@ function die(){
   $('res').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
   $('rBest').textContent=isBest&&s>0?'New best score!':'Best: '+Math.max(best,s).toLocaleString();
   $('rBank').textContent=(stars>0?`+${stars} stars for the shop (you have ${bank.toLocaleString()})`:`You have ${before.toLocaleString()} stars to spend in the shop`)+(treats>0?` · +${treats} treats for the Treat Shop (you have ${treatBank.toLocaleString()})`:'')+(chanceSpent?` · ${chanceSpent.toLocaleString()} spent on ${chanceN>1?chanceN+' second chances':'a second chance'}`:'');
-  $('overTip').textContent=pick(TIPS);
+  $('overTip').textContent=touchMode?pick(TIPS).replace('Tip: your dash aims at the closest boss weak spot, bot or crystal.','Tip: swing fast into bots, crystals and boss weak spots to smash them.'):pick(TIPS);
   { const it=findItem('hero',runHero), L=heroLv(runHero), x=heroXp[runHero]||0, mx=L>=HMAX, pct=mx?100:Math.round((x-HLV[L-1])/(HLV[L]-HLV[L-1])*100), el=$('rHero');
     el.classList.toggle('up',!!runLvUp);
     el.innerHTML=runLvUp?`<b>LEVEL UP! ${it.name} is now Level ${runLvUp}</b><span>New power: ${heroPow(runHero,runLvUp)}</span>`:`<b>${it.name} · Lv ${L}${runXp>0?` · +${runXp} XP`:''}</b><i><em style="width:${pct}%"></em></i><span>${mx?'Max level!':(HLV[L]-x)+' XP to Level '+(L+1)}</span>`;
@@ -2350,7 +2350,7 @@ function die(){
     $('rMode').textContent=`time · Rematch · ${nm} · ${MODE.name}`;
     $('res').innerHTML=[[R?'Won':'Lost','result'],[old?fmtT(old):'None yet','best time'],[stars,'stars'],[perfects,'perfects']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
     $('rBest').textContent=R?(R.nb?(R.old?`You beat your old best of ${fmtT(R.old)}! +${R.rew} stars`:`Your first best time! +${R.rew} stars`):`Best time is still ${fmtT(old)}. +${R.rew} stars`):(old?`Your best time is ${fmtT(old)}. Try again!`:'Beat it to set a best time!');
-    $('overTip').textContent='Tip: dash straight into the glowing weak spots to win faster.';
+    $('overTip').textContent=touchMode?'Tip: a PERFECT boost straight into the glowing weak spots wins faster.':'Tip: dash or swing fast straight into the glowing weak spots to win faster.';
   }
   overReady=performance.now()+800; uiVis();
   setTimeout(()=>{ if(state==='over') show('over'); },700);
@@ -3212,7 +3212,7 @@ function spawnBoss(kf,sup){
   bossNum++; bossWarned=false; layoutBoss(boss);
   for(const b of bots) if(b.x>camX+W*.5) b.dead=true;
   sfx('siren'); toast(rm?`Go! Beat ${boss.name} as fast as you can!`:sup?`SUPER BOSS: ${boss.name}!`:`${GT==='boss'?'Boss '+boss.num:'World boss'}: ${boss.name}!`);
-  hint('boss',touchMode?'Boss fight! Get close and tap DASH. Your dash aims for the glowing weak spots':'Boss fight! Get close and press Shift or X. Your dash aims for the glowing weak spots');
+  hint('boss',touchMode?'Boss fight! Swing fast into the glowing weak spots to hit them. A PERFECT boost works great':'Boss fight! Swing fast into the glowing weak spots, or press Shift or X to dash at them');
 }
 function layoutBoss(b){
   if(b.k>=7){ nbLay(b); return; }
@@ -3454,15 +3454,15 @@ function updateBoss(dt){
     if(L.t>=3.7){ b.laser=null; b.atkT=rnd(1.3,2)/Math.sqrt(botRateNow())*rageK(b); }
   } else if(b.sig){ /* special move running */ } else if(b.phase==='cruise'&&b.x<camX+W-20){ if(b.chain!=null){ b.chain-=dt; b.warn=b.chain<.4?1:0; if(b.chain<=0){ const A=b.chainA; b.chain=null; regAttack(b,A); } } else { b.atkT-=dt; b.warn=b.atkT<.45?1:0; if(b.atkT<=0){ bossAttack(b); b.atkT=rnd(1.9,2.7)/Math.sqrt(botRateNow())*rageK(b); } } } else b.warn=0;
   if(b.sig&&b.sig.type==='tele'&&b.sig.fd<.5) return false;
-  const strong=p.dashT>0||p.rocket>0;
-  if(strong){ for(const s of b.spots){ if(s.hp<=0||s.cd>0) continue; const dx=s.wx-p.x, dy=s.wy-p.y; if(dx*dx+dy*dy<(R+s.r+9)*(R+s.r+9)){ hitSpot(b,s); return false; } } return false; }
+  const strong=p.dashT>0||p.rocket>0, fast=Math.hypot(p.vx,p.vy)>SMASH_SP; // swinging into a weak spot fast hits it, like smashing a robot
+  if(strong||fast){ for(const s of b.spots){ if(s.hp<=0||s.cd>0) continue; const dx=s.wx-p.x, dy=s.wy-p.y; if(dx*dx+dy*dy<(R+s.r+9)*(R+s.r+9)){ hitSpot(b,s); return false; } } if(strong) return false; }
   const g=b.sig, ram=g&&((g.type==='charge'&&g.ph==='go')||(g.type==='burrow'&&g.ph==='erupt')||(g.type==='pound'&&g.ph==='slam')||(g.type==='beam'&&g.ph==='pull')); // special moves where the boss itself is the attack
   for(const e of b.bodies){
     const ex=(p.x-e.x)/(e.rx+R), ey=(p.y-e.y)/(e.ry+R), q=ex*ex+ey*ey;
     if(q>=1) continue;
     const d=Math.hypot(p.x-e.x,p.y-e.y)||1, nx=(p.x-e.x)/d, ny=(p.y-e.y)/d;
     if(ram&&p.inv<=0){ p.vx=nx*420-200; p.vy=ny*300-300; p.att=null; p.ground=null; if(hurt('boss')) return true; }
-    else if(!ram&&p.bump<=0){ p.bump=.6; p.vx=nx*380; p.vy=ny*300-180; p.ground=null; pop(p.x,p.y-26,'Bonk! Dash at the glowing spots','#c9d2ff',.9); sfx('pop'); }
+    else if(!ram&&p.bump<=0){ p.bump=.6; p.vx=nx*380; p.vy=ny*300-180; p.ground=null; pop(p.x,p.y-26,touchMode?'Bonk! Swing fast into the glowing spots':'Bonk! Swing fast or dash at the glowing spots','#c9d2ff',.9); sfx('pop'); }
     const s2=1/Math.sqrt(q); p.x=e.x+(p.x-e.x)*s2; p.y=e.y+(p.y-e.y)*s2;
     break;
   }
