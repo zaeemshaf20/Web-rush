@@ -582,8 +582,8 @@ body.touch .ch-keys{display:none}
 body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 160px);max-width:calc(100vw - 24px)}
 @media (max-width:760px){body .toast,body.touch .toast{top:calc(max(6px,env(safe-area-inset-top)) + 326px);bottom:auto;max-width:calc(100vw - 24px)}}
 .dash-btn,.save-btn{position:fixed;z-index:2;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:none;touch-action:none;cursor:pointer}
-.dash-btn{right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:86px;height:86px;background:radial-gradient(circle at 35% 30%,#ffb066,#ff7a1a 60%,#c4520c);color:#2a0f00;font-size:21px;box-shadow:0 6px 0 #8f3a06,0 10px 30px rgba(255,122,26,.4)}
-.save-btn{right:calc(max(18px,env(safe-area-inset-right)) + 100px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 8px);width:78px;height:78px;background:radial-gradient(circle at 35% 30%,#c8ffe0,#45e08c 60%,#1f9a58);color:#062a16;font-size:20px;box-shadow:0 6px 0 #146b3c,0 10px 30px rgba(69,224,140,.5);animation:pulse .7s ease-in-out infinite}
+.dash-btn{right:max(18px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:86px;height:86px;background:radial-gradient(circle at 35% 30%,#ffb066,#ff7a1a 60%,#c4520c);color:#2a0f00;font-size:21px;box-shadow:0 6px 0 #8f3a06,0 10px 30px rgba(255,122,26,.4)}
+.save-btn{right:calc(max(18px,env(safe-area-inset-right)) + 100px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 8px);width:78px;height:78px;background:radial-gradient(circle at 35% 30%,#c8ffe0,#45e08c 60%,#1f9a58);color:#062a16;font-size:20px;box-shadow:0 6px 0 #146b3c,0 10px 30px rgba(69,224,140,.5);animation:pulse .7s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .chest-ov .card{width:min(440px,100%);text-align:center;border-color:var(--pc,#ffd23f);box-shadow:0 0 40px -8px var(--pc,#ffd23f)}
 .chest-ov .lbl{color:var(--pc,#ffd23f)}
@@ -650,10 +650,10 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 160px);max
 .dash-btn.show,.save-btn.show{display:block}
 .dash-btn:active,.save-btn:active{transform:translateY(3px)}
 .dash-btn.empty{filter:grayscale(.75) brightness(.75)}
-.flip-btn{position:fixed;z-index:2;display:none;right:calc(max(18px,env(safe-area-inset-right)) + 11px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 100px);width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 35% 30%,#ecdfff,#a879ff 60%,#6a3fd1);color:#1c0a3e;font-size:17px;box-shadow:0 5px 0 #4a2a9a,0 10px 26px rgba(168,121,255,.45);touch-action:none;cursor:pointer}
+.flip-btn{position:fixed;z-index:2;display:none;right:calc(max(18px,env(safe-area-inset-right)) + 11px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 100px);width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 35% 30%,#ecdfff,#a879ff 60%,#6a3fd1);color:#1c0a3e;font-size:17px;box-shadow:0 5px 0 #4a2a9a,0 10px 26px rgba(168,121,255,.45);touch-action:none;cursor:pointer}
 .flip-btn.show{display:block}
 .flip-btn:active{transform:translateY(3px)}
-.pad{position:fixed;z-index:2;left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));display:none;gap:10px;align-items:flex-end;touch-action:none}
+.pad{position:fixed;z-index:2;left:max(16px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));display:none;gap:10px;align-items:flex-end;touch-action:none}
 .pad.show{display:flex}
 .pad-col{display:flex;flex-direction:column;gap:inherit}
 .joy{--js:150px;--jk:64px;position:relative;width:var(--js);height:var(--js);border-radius:50%;border:2px solid rgba(255,255,255,.32);background:radial-gradient(circle,rgba(14,16,52,.32) 0 42%,rgba(14,16,52,.7) 72%);box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 0 10px rgba(255,255,255,.04);touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -666,8 +666,13 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 160px);max
 .pad-btn{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.32);background:rgba(14,16,52,.66);color:#fff;display:grid;place-items:center;touch-action:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .pad-btn svg{width:26px;height:26px}
 .pad-btn.on{background:rgba(47,243,224,.38);border-color:#2ff3e0;transform:translateY(2px)}
-@media (max-width:600px){.flip-btn{right:calc(max(18px,env(safe-area-inset-right)) + 100px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 10px)}.pad-btn{width:56px;height:56px}.pad{gap:8px}.joy{--js:136px;--jk:58px}.save-btn{right:calc(max(18px,env(safe-area-inset-right)) + 4px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 100px)}}
-@media (max-width:389px){.flip-btn{right:calc(max(18px,env(safe-area-inset-right)) + 11px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 100px)}.save-btn{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 176px)}}
+@media (max-width:600px){.flip-btn{width:58px;height:58px;right:calc(max(18px,env(safe-area-inset-right)) + 88px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 10px)}.dash-btn{width:78px;height:78px}.pad-btn{width:56px;height:56px}.pad{gap:8px}.joy{--js:124px;--jk:54px}.save-btn{width:70px;height:70px;right:calc(max(18px,env(safe-area-inset-right)) + 4px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 88px)}}
+@media (max-width:389px){.flip-btn{width:54px;height:54px;font-size:15px;right:calc(max(14px,env(safe-area-inset-right)) + 80px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 9px)}.dash-btn{width:72px;height:72px;right:max(14px,env(safe-area-inset-right))}.joy{--js:116px;--jk:50px}.pad{left:max(12px,env(safe-area-inset-left))}.save-btn{width:64px;height:64px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 82px)}}
+/* how tall the controls strip is: the road sits just above it (read by the game through #ctlProbe) */
+:root{--ctl-band:calc(max(10px,env(safe-area-inset-bottom)) + 158px)}
+@media (max-width:600px){:root{--ctl-band:calc(max(10px,env(safe-area-inset-bottom)) + 132px)}}
+@media (max-width:389px){:root{--ctl-band:calc(max(10px,env(safe-area-inset-bottom)) + 124px)}}
+@media (orientation:landscape) and (max-height:500px){:root{--ctl-band:calc(max(6px,env(safe-area-inset-bottom)) + 84px)}}
 </style>
 <div class="cine" id="cine" aria-live="polite" hidden>
   <div class="cbar top"></div><div class="cbar bot"><p class="chint">Tap to go faster</p></div>
@@ -679,6 +684,7 @@ body.touch .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 160px);max
 <button class="save-btn lil" id="saveBtn" type="button">Save</button>
 <button class="dash-btn lil" id="dashBtn" type="button">Dash</button>
 <button class="flip-btn lil" id="flipBtn" type="button">Flip</button>
+<div id="ctlProbe" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:0;height:var(--ctl-band,0px);visibility:hidden;pointer-events:none"></div>
 <div class="pad" id="pad">
   <div class="joy" id="joy" role="group" aria-label="Joystick: push right to run, left to walk back, up to climb, down to dive">
     <svg class="joy-ar" viewBox="0 0 100 100" aria-hidden="true"><path class="au" d="M50 6l8 10H42z"/><path class="ad" d="M50 94l8-10H42z"/><path class="al" d="M6 50l10-8v16z"/><path class="ar" d="M94 50l-10-8v16z"/></svg>
@@ -824,6 +830,24 @@ body{position:fixed;inset:0}
   .hm-tile svg,.hm-side svg{width:18px;height:18px}
   #menu .hm-play{min-height:56px;font-size:clamp(30px,10vw,44px)}
 }
+/* bigger, easier to read home screen text */
+.hm-tile span,.hm-side b{font-size:clamp(14px,3.6vmin,20px)}
+.hm-sq span{font-size:clamp(11px,2.4vmin,14px)}
+.hm-cap{font-size:clamp(13px,3vmin,17px)}
+.mode-btn,.gt-btn{font-size:clamp(17px,4.4vmin,24px)}
+.mode-btn small,.gt-btn .gs{font-size:clamp(12px,2.9vmin,14px)}
+#menu .menuBest{font-size:clamp(13px,3vmin,16px)}
+.mtag{font-size:clamp(13.5px,3vmin,17px)}
+.hm-side .pn{font-size:15px}
+.hm-side{width:auto;min-width:calc(var(--t)*1.7)}
+@media (max-height:430px){.mode-btn small{font-size:0}.mode-btn small span:last-child{font-size:clamp(12px,2.9vmin,14px)}}
+@media (orientation:landscape) and (max-height:340px){.hm-side b{font-size:14.5px}.hm-tile span{font-size:13px}.hm-side .pn{font-size:12.5px}}
+@media (orientation:portrait){
+  .hm{--t:clamp(62px,17vw,82px)}
+  .hm-tile span,.hm-side b{font-size:clamp(13.5px,3.9vw,18px);white-space:normal;line-height:1.02;text-align:center}
+}
+@media (orientation:portrait){.hm-side{min-width:0}}
+@media (orientation:portrait) and (max-height:700px){.hm{--t:54px}.hm-tile,.hm-side{gap:2px}.hm-tile svg,.hm-side svg{width:16px;height:16px}#menu .menuBest{font-size:12.5px}}
 .inv-card{width:min(720px,100%);display:flex;flex-direction:column;overflow:hidden}
 .inv-head{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap}
 .inv-head .title{margin:0}
@@ -1092,12 +1116,12 @@ button.bc:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   .ui-btn{width:40px;height:40px}
   .hearts svg{width:19px;height:19px}
   .dashes svg{width:17px;height:17px}
-  .pad{gap:8px;bottom:max(12px,env(safe-area-inset-bottom))}
+  .pad{gap:8px;bottom:max(6px,env(safe-area-inset-bottom))}
   .pad-btn{width:54px;height:54px}
-  .joy{--js:122px;--jk:54px}
-  .dash-btn{width:74px;height:74px;bottom:max(12px,env(safe-area-inset-bottom))}
-  .save-btn{width:66px;height:66px;right:calc(max(18px,env(safe-area-inset-right)) + 86px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px)}
-  .flip-btn{width:58px;height:58px;font-size:15px;right:calc(max(18px,env(safe-area-inset-right)) + 8px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px)}
+  .joy{--js:108px;--jk:48px}
+  .dash-btn{width:66px;height:66px;font-size:18px;bottom:max(6px,env(safe-area-inset-bottom))}
+  .save-btn{width:60px;height:60px;font-size:17px;right:calc(max(18px,env(safe-area-inset-right)) + 3px);bottom:calc(max(6px,env(safe-area-inset-bottom)) + 74px)}
+  .flip-btn{width:54px;height:54px;font-size:15px;right:calc(max(18px,env(safe-area-inset-right)) + 74px);bottom:calc(max(6px,env(safe-area-inset-bottom)) + 6px)}
   body .toast,body.touch .toast{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);max-width:calc(100vw - 420px);font-size:13px;padding:7px 12px}
   .card{width:min(720px,100%);padding:10px 16px}
   .title{font-size:28px}
@@ -1510,7 +1534,7 @@ function resize(){
   const cw=innerWidth, ch=innerHeight;
   cv.width=Math.max(1,Math.round(cw*dpr)); cv.height=Math.max(1,Math.round(ch*dpr));
   cv.style.width=cw+'px'; cv.style.height=ch+'px';
-  liftF=touchMode?(cw>ch?.16:Math.min(.24,135/ch)):0; // share of the screen kept under the road for the controls
+  liftF=touchMode?Math.min(.3,(document.getElementById('ctlProbe').offsetHeight||0)/ch):0; // share of the screen kept under the road for the controls
   sc=Math.min(cv.height*(1-liftF)/BASE_H,cv.width/(cw/ch<.8?500:MIN_W)); W=cv.width/sc; VH=cv.height/sc;
   skyGrads=ALLT.map(a=>{ const g=mainCtx.createLinearGradient(0,0,0,cv.height); g.addColorStop(0,a.sky[0]); g.addColorStop(.55,a.sky[1]); g.addColorStop(.85,a.sky[2]); g.addColorStop(1,a.sky[3]); return g; });
   vign=mainCtx.createRadialGradient(cv.width/2,cv.height/2,Math.min(cv.width,cv.height)*.35,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.75);
